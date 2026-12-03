@@ -8,6 +8,8 @@
   <link rel="icon" type="image/png" href="logo.png?v=20260301" />
   <link rel="shortcut icon" type="image/png" href="logo.png?v=20260301" />
   <link rel="apple-touch-icon" href="logo.png?v=20260301" />
+  <link rel="stylesheet" href="/assets/site-header.css" />
+  <script src="/assets/site-header.js"></script>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -85,7 +87,7 @@
   </style>
 </head>
 
-<body class="bg-[#F8F9FC] text-[#13131A] dark:bg-darkbg dark:text-[#E8E8F2] antialiased min-h-screen flex flex-col transition-colors duration-300">
+<body class="hord-site bg-[#F8F9FC] text-[#13131A] dark:bg-darkbg dark:text-[#E8E8F2] antialiased min-h-screen flex flex-col transition-colors duration-300">
 
   <!-- ================= 背景顶级光晕 (Background Ambient Glows) ================= -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden" style="z-index: 0;">
@@ -94,108 +96,54 @@
     <div class="absolute top-[75%] -left-[200px] w-[500px] h-[500px] bg-cybercyan/8 blur-[160px] rounded-full pointer-events-none"></div>
   </div>
 
-  <!-- ================= 顶部科技感极简导航 (1500px Full Standard Header) ================= -->
-  <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-black/5 dark:border-white/10 transition-colors duration-300">
-    <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center gap-3 shrink-0 group">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl p-0.5 bg-gradient-to-br from-brand-500 via-purple-600 to-cybercyan shadow-glow flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-          <img src="assets/screenshot_v3/06-品牌素材-Brand/品牌素材-AI生成3D玻璃H图标.png" 
-               onerror="this.src='logo.png'" 
-               alt="HORD Logo" 
-               class="w-full h-full object-contain rounded-lg" />
-        </div>
-        <div class="leading-none">
-          <div class="flex items-center gap-1.5">
-            <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-600 via-purple-500 to-cybercyan bg-clip-text text-transparent dark:from-white dark:via-brand-300 dark:to-cybercyan">
-              HORD
-            </span>
-            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/20 font-mono-code">
-              3.0 Pro
-            </span>
-          </div>
-          <span class="block mt-1 text-[10px] text-slate-500 dark:text-slate-400 tracking-wider">
-            霍德英语学习管家
-          </span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Links (Clean, Aligned with index.html) -->
-      <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
-        <a href="index.html#web-capture" class="px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">
-          网页划词
-        </a>
-        <a href="index.html#ai-engine" class="px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">
-          AI 语境解析
-        </a>
-        <a href="index.html#video-companion" class="px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">
-          双语视频伴侣
-        </a>
-        <a href="index.html#reader-ai" class="px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">
-          3D阅读 & AI
-        </a>
-        <a href="index.html#manager-bento" class="px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">
-          单词中枢 Bento
-        </a>
-        <a href="index.html#pricing" class="px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">
-          早鸟定价
-        </a>
-        <span class="px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold border border-brand-500/20">
-          隐私政策
+  <!-- HORD 官网导航 -->
+  <header class="hord-header hord-header--full">
+    <div class="hord-header-row">
+      <a class="hord-header-brand" href="/">
+        <span class="hord-logo"><img src="/assets/hord-brand-glass.webp" alt="" width="36" height="36" /></span>
+        <span>
+          <span class="hord-brand-title"><span class="hord-brand-wordmark">HORD</span><span class="hord-brand-version">3.0 PRO</span></span>
+          <span class="hord-brand-subtitle">霍德英语学习管家</span>
         </span>
+      </a>
+      <nav id="hord-header-links" class="hord-header-links" aria-label="主导航">
+        <div class="hord-header-sections">
+          <a class="hord-header-control" href="/#web-capture">网页划词</a>
+          <a class="hord-header-control" href="/#ai-engine">AI 语境解析</a>
+          <a class="hord-header-control" href="/#video-companion">双语视频伴侣</a>
+          <a class="hord-header-control" href="/#reader-ai">3D阅读 &amp; AI</a>
+          <a class="hord-header-control" href="/#manager-bento">单词中枢</a>
+          <a class="hord-header-control" href="/#ebbinghaus-arcade">电玩复习</a>
+          <a class="hord-header-control" href="/#quote-export">金句工坊</a>
+          <a class="hord-header-control" href="/#pricing">早鸟定价</a>
+          <a class="hord-header-control" href="/#gallery">4K画廊</a>
+          <a class="hord-header-control" href="/xtoolkit/" aria-label="X-Threads 插件">X-Threads</a>
+        </div>
+        <div class="hord-header-actions">
+          <a class="hord-header-control" href="/activate.html">输入 License</a>
+          <a class="hord-header-control" href="/install.html">安装插件</a>
+          <a class="hord-header-control hord-header-primary" href="/buy.html">早鸟特惠 ¥88</a>
+        </div>
       </nav>
-
-      <!-- Action Buttons & Theme Switcher -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        
-        <!-- Theme Toggle (SVG Icons 100% matched with index.html) -->
-        <button id="themeToggleBtn" type="button" class="p-2 rounded-xl border border-black/10 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 transition" title="切换日夜间主题">
-          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
-
-        <a href="activate.html" class="hidden md:inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-xl border border-black/10 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 transition whitespace-nowrap">
-          输入 License
-        </a>
-
-        <a href="install.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-          安装插件
-        </a>
-
-        <a href="buy.html" class="relative group overflow-hidden rounded-xl p-px font-semibold text-xs text-white shadow-glow whitespace-nowrap">
-          <span class="absolute inset-0 bg-gradient-to-r from-brand-600 via-purple-500 to-cybercyan transition-all duration-300 group-hover:brightness-125"></span>
-          <span class="relative block px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-brand-600 to-purple-600 font-bold">
-            早鸟特惠 ¥88
-          </span>
-        </a>
-
-        <!-- Mobile Menu Trigger -->
-        <button id="mobileMenuBtn" type="button" class="xl:hidden p-2 rounded-xl border border-black/10 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5 transition" aria-label="打开菜单">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden xl:hidden border-t border-black/5 dark:border-white/10 px-4 py-4 space-y-2 bg-white/95 dark:bg-[#07070b]/95 backdrop-blur-xl">
-      <a href="index.html" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5">返回官网首页</a>
-      <a href="install.html" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5">安装扩展指南</a>
-      <a href="activate.html" class="block px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/5">激活 License</a>
-      <a href="buy.html" class="block px-3 py-2 rounded-lg text-xs font-semibold text-brand-600 dark:text-brand-400 font-bold">购买 Pro 授权</a>
+      <button class="hord-header-control hord-header-icon hord-menu-toggle" type="button" aria-label="打开菜单" aria-controls="hord-header-links" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <button class="hord-header-control hord-header-icon hord-theme-toggle" type="button" aria-label="切换至日间模式" title="切换至日间模式">
+        <svg class="hord-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" />
+        </svg>
+        <svg class="hord-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.35 15.35A9 9 0 0 1 8.65 3.65 9 9 0 1 0 20.35 15.35Z" />
+        </svg>
+      </button>
     </div>
   </header>
 
   <!-- ================= 主体内容区 (Hero + Segmented Switcher + Bento Articles) ================= -->
-  <main class="relative z-10 flex-1 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 w-full">
+  <main class="relative z-10 flex-1 max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-[72px] pb-20 w-full">
 
     <!-- Hero 区域与双语切换控制条 -->
     <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -562,7 +510,7 @@
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
       
       <div class="flex items-center gap-3">
-        <img src="assets/screenshot_v3/06-品牌素材-Brand/品牌素材-Logo图标-H红心.png" onerror="this.src='logo.png'" alt="HORD Logo" class="w-8 h-8 object-contain rounded-lg" />
+        <span class="hord-logo hord-footer-logo"><img src="/assets/hord-brand-glass.webp" alt="" width="28" height="28" /></span>
         <div>
           <div class="font-bold text-sm text-slate-900 dark:text-white">
             HORD · 霍德英语学习管家
@@ -599,33 +547,7 @@
 
   <!-- ================= 交互逻辑 (Theme & Bilingual Switcher) ================= -->
   <script>
-    // 1. 暗色/浅色主题同步系统（与官网保持同一事实源）
-    const rootEl = document.documentElement;
-    const themeBtn = document.getElementById('themeToggleBtn');
-    
-    if (localStorage.getItem('theme') === 'light') {
-      rootEl.classList.remove('dark');
-    } else {
-      rootEl.classList.add('dark');
-    }
-
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const isDark = rootEl.classList.toggle('dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      });
-    }
-
-    // 2. 移动端菜单切换
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
-
-    // 3. 双语切换系统（中文 / English）
+    // 双语切换系统（中文 / English）
     const zhBtn = document.getElementById('langZhBtn');
     const enBtn = document.getElementById('langEnBtn');
     const zhEls = document.querySelectorAll('.lang-zh');

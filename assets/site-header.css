@@ -1,0 +1,259 @@
+.hord-site {
+  --hord-header-height: 64px;
+  padding-top: var(--hord-header-height);
+}
+
+.hord-logo {
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  width: var(--hord-logo-size, 40px);
+  height: var(--hord-logo-size, 40px);
+  padding: 2px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8b5cf6, #9333ea 55%, #06b6d4);
+}
+
+.hord-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.hord-footer-logo {
+  --hord-logo-size: 32px;
+}
+
+.hord-header {
+  --header-surface: #fff;
+  --header-glass: rgba(255, 255, 255, .93);
+  --header-border: #dce0e7;
+  --header-ink: #334155;
+  --header-muted: #526179;
+  --header-accent: #6d28d9;
+  --header-hover: #f2edf9;
+  --header-wordmark: linear-gradient(100deg, #6d28d9, #9333ea 48%, #007e99);
+  --header-width: 1500px;
+  --header-gutter: 16px;
+  --control-height: 40px;
+  --control-width: 84px;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  background: var(--header-glass);
+  box-shadow: 0 1px 0 var(--header-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .hord-header {
+  --header-surface: #11111a;
+  --header-glass: rgba(7, 7, 11, .92);
+  --header-border: #353544;
+  --header-ink: #e2e8f0;
+  --header-muted: #a0aabd;
+  --header-accent: #c4b5fd;
+  --header-hover: #231935;
+  --header-wordmark: linear-gradient(100deg, #f5f3ff, #c4b5fd 55%, #67e8f9);
+}
+
+.hord-header-row {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: var(--header-width);
+  height: var(--hord-header-height);
+  margin-inline: auto;
+  padding-inline: var(--header-gutter);
+}
+
+.hord-header-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin-inline-end: auto;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hord-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--header-accent);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.hord-brand-wordmark {
+  background: var(--header-wordmark);
+  background-clip: text;
+  color: transparent;
+}
+
+.hord-brand-version {
+  padding: 2px 5px;
+  border: 1px solid var(--header-border);
+  border-radius: 6px;
+  background: var(--header-hover);
+  font: 700 10px/1.2 'JetBrains Mono', monospace;
+}
+
+.hord-brand-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: var(--header-muted);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.hord-header-links,
+.hord-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hord-header-sections {
+  display: flex;
+  gap: 2px;
+}
+
+.hord-header-control {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-width);
+  height: var(--control-height);
+  padding: 0;
+  border: 1px solid var(--header-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--header-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hord-header-control:hover,
+.hord-menu-toggle[aria-expanded="true"] {
+  background: var(--header-hover);
+  color: var(--header-accent);
+}
+
+.hord-header-control:focus-visible,
+.hord-header-brand:focus-visible {
+  outline: 2px solid var(--header-accent);
+  outline-offset: 2px;
+}
+
+.hord-header-sections .hord-header-control {
+  border-color: transparent;
+}
+
+.hord-header-primary {
+  border-color: #6d28d9;
+  background: #6d28d9;
+  color: #fff;
+}
+
+.hord-header-primary:hover {
+  background: #5b21b6;
+  color: #fff;
+}
+
+.hord-header-icon {
+  width: var(--control-height);
+}
+
+.hord-header-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hord-menu-toggle,
+.hord-theme-toggle .hord-icon-sun,
+.dark .hord-theme-toggle .hord-icon-moon {
+  display: none;
+}
+
+.dark .hord-theme-toggle .hord-icon-sun {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .hord-site { --hord-header-height: 72px; }
+  .hord-header { --header-gutter: 24px; }
+}
+
+@media (min-width: 1024px) {
+  .hord-header { --header-gutter: 32px; }
+}
+
+@media (width < 1440px) {
+  .hord-header--full .hord-menu-toggle { display: inline-flex; }
+
+  .hord-header--full .hord-header-sections {
+    position: absolute;
+    inset: 100% var(--header-gutter) auto auto;
+    display: none;
+    grid-template-columns: repeat(2, minmax(112px, 1fr));
+    max-height: calc(100dvh - var(--hord-header-height) - 16px);
+    overflow-y: auto;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--header-border);
+    border-radius: 12px;
+    background: var(--header-surface);
+    box-shadow: 0 12px 32px #0002;
+  }
+
+  .hord-header[data-menu-open] .hord-header-sections { display: grid; }
+  .hord-header-sections .hord-header-control { width: 100%; }
+}
+
+@media (width < 640px) {
+  .hord-header { --control-height: 44px; }
+  .hord-menu-toggle { display: inline-flex; }
+
+  .hord-header-links {
+    position: absolute;
+    inset: 100% var(--header-gutter) auto;
+    display: none;
+    max-height: calc(100dvh - var(--hord-header-height) - 16px);
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid var(--header-border);
+    border-radius: 12px;
+    background: var(--header-surface);
+    box-shadow: 0 12px 32px #0002;
+  }
+
+  .hord-header[data-menu-open] .hord-header-links { display: block; }
+
+  .hord-header--full .hord-header-sections {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 8px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .hord-header-actions > .hord-header-control { flex: 1 1 0; }
+}
