@@ -11,7 +11,8 @@
   height: var(--hord-logo-size, 40px);
   padding: 2px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #8b5cf6, #9333ea 55%, #06b6d4);
+  background: transparent;
+  overflow: visible;
 }
 
 .hord-logo img {
