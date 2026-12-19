@@ -176,6 +176,87 @@
   color: #fff;
 }
 
+
+.hord-header-products {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--header-border);
+}
+
+.hord-product-link {
+  width: auto;
+  min-width: 108px;
+  height: var(--control-height);
+  padding: 0 12px 0 8px;
+  gap: 7px;
+  border-color: rgba(255, 255, 255, .22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .025);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hord-product-link:hover {
+  border-color: var(--header-accent);
+  background: var(--header-hover);
+}
+
+.hord-product-logo {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.hord-product-logo--x {
+  padding: 2px;
+  background: #0d1117;
+}
+
+.hord-product-logo--comment {
+  background: transparent;
+}
+
+.hord-header-actions > .hord-header-control {
+  width: auto;
+  min-width: 104px;
+  padding-inline: 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hord-header-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 132px !important;
+  border: 1px solid rgba(221, 214, 254, .9);
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 48%, #06b6d4 150%);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, .32), inset 0 1px 0 rgba(255, 255, 255, .28);
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(47, 16, 91, .55);
+}
+
+.hord-header-primary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px 22% 1px -42%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .32), transparent);
+  opacity: .72;
+}
+
+.hord-header-primary:hover {
+  border-color: #fff;
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 48%, #22d3ee 150%);
+  box-shadow: 0 10px 30px rgba(124, 58, 237, .48), inset 0 1px 0 rgba(255, 255, 255, .34);
+  color: #fff;
+}
+
 .hord-header-icon {
   width: var(--control-height);
 }
