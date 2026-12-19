@@ -218,6 +218,9 @@
 }
 
 .hord-product-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
   width: auto;
   min-width: 176px;
   height: var(--control-height);
