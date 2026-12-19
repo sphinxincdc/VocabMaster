@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment Exporter by HORD — YouTube / Reddit / X / TikTok 评论导出</title>
+<meta name="description" content="一键导出 YouTube、Reddit、X、TikTok 的全部评论与嵌套回复，支持 Excel、Markdown、CSV、JSON。纯本地运行，数据不经过任何服务器。">
+<style>
+:root{--bg:#07070b;--card:#0e0e17;--card2:#101018;--line:rgba(255,255,255,.08);--text:#e8e8f2;--muted:#9a9ab0;--brand:#8b5cf6;--brand2:#7c3aed;--cyan:#06b6d4;--green:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+.glow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.glow::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:760px;height:440px;background:rgba(124,58,237,.22);filter:blur(130px);border-radius:50%}
+.glow::after{content:"";position:absolute;top:60%;left:-200px;width:480px;height:480px;background:rgba(6,182,212,.10);filter:blur(130px);border-radius:50%}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px -6px rgba(139,92,246,.55)}
+.brand .logo svg{width:22px;height:22px}
+.brand b{font-size:17px;letter-spacing:.02em}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:26px}
+nav a:hover{color:var(--text)}
+.hero{text-align:center;padding:72px 0 40px}
+.badge{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:#c4b5fd;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.18;margin:22px 0 16px}
+h1 .grad{background:linear-gradient(92deg,#a78bfa,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{max-width:640px;margin:0 auto;color:var(--muted);font-size:17px}
+.platforms{display:flex;justify-content:center;gap:14px;margin:36px 0 8px;flex-wrap:wrap}
+.pf{display:flex;align-items:center;gap:9px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-weight:600;font-size:15px}
+.pf svg{width:22px;height:22px}
+.cta{margin:34px 0 10px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:14px;font-size:16px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 0 44px -10px rgba(139,92,246,.6)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.hero .note{color:var(--muted);font-size:13px;margin-top:14px}
+section{padding:56px 0 8px}
+h2{font-size:30px;font-weight:800;letter-spacing:-.01em;text-align:center;margin-bottom:10px}
+.lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(139,92,246,.45),rgba(6,182,212,.22),rgba(255,255,255,.05));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card .ic{width:46px;height:46px;border-radius:13px;background:rgba(139,92,246,.14);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .ic svg{width:24px;height:24px;stroke:#a78bfa}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:26px}
+.step .num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--cyan));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14.5px}
+.fmt{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.fmt .f{flex:1 1 200px;max-width:250px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.fmt .ext{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:22px;font-weight:700;color:#c4b5fd}
+.fmt p{color:var(--muted);font-size:13.5px;margin-top:6px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+th,td{padding:17px 22px;text-align:left;font-size:15px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+td.price{font-weight:700}
+.free{color:var(--green);font-weight:700}
+.faq details{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:#a78bfa;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.final{text-align:center;padding:72px 0 40px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:32px 0 44px;color:var(--muted);font-size:13px}
+footer .links{margin-bottom:14px}
+footer a{color:var(--muted);text-decoration:none;margin-right:22px}
+footer a:hover{color:var(--text)}
+
+.lang-switch{display:inline-flex;margin-left:26px;border:1px solid var(--line);border-radius:999px;overflow:hidden;vertical-align:middle}
+.lang-switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer}
+.lang-switch button.active{background:rgba(139,92,246,.22);color:#fff}
+@media(max-width:640px){header nav{display:flex;align-items:center}header nav a{display:none}.lang-switch{margin-left:0}}
+@media(max-width:640px){nav{display:none}.hero{padding-top:44px}th,td{padding:14px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+<header>
+  <a class="brand" href="/">
+    <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+    <span><b>Comment Exporter</b><small>by HORD</small></span>
+  </a>
+  <nav>
+    <a href="#features" data-i18n="navFeatures">功能</a><a href="#formats" data-i18n="navFormats">格式</a><a href="#pricing" data-i18n="navPricing">价格</a><a href="#faq" data-i18n="navFaq">常见问题</a><a href="/" data-i18n="navHome">HORD 官网</a><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button></span>
+  </nav>
+</header>
+
+<div class="hero">
+  <span class="badge" data-i18n="badge">Chrome 扩展 · 纯本地运行</span>
+  <h1 data-i18n="h1">一个帖子的全部评论<br><span class="grad">一键导出带走</span></h1>
+  <p class="sub" data-i18n="heroSub">YouTube、Reddit、X、TikTok 的评论与嵌套回复，含折叠展开、帖子原文与媒体链接。导出成 Excel、Markdown、CSV 或 JSON，直接喂给 AI 或存进你的资料库。</p>
+  <div class="platforms">
+    <span class="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9.2v5.6L15 12z" fill="#fff"/></svg>YouTube</span>
+    <span class="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.8 15.4 3.6" stroke="#ff4500" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="3.2" r="1.7" fill="#ff4500"/><circle cx="12" cy="13.5" r="7.5" fill="#ff4500"/><circle cx="9.3" cy="12.8" r="1.25" fill="#fff"/><circle cx="14.7" cy="12.8" r="1.25" fill="#fff"/><path d="M8.8 16.2c1 1 5.4 1 6.4 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>Reddit</span>
+    <span class="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h3.2l4.3 5.8L16.6 3H20l-6.9 8.3L20.4 21h-3.2l-4.7-6.3L7 21H3.6l7.4-8.9z" fill="currentColor"/></svg>X</span>
+    <span class="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3c.4 2.3 1.9 3.8 4.2 4.2v3c-1.6 0-3-.5-4.2-1.3v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.6 2.4V3z" fill="#25f4ee" transform="translate(-.8 .8)"/><path d="M15 3c.4 2.3 1.9 3.8 4.2 4.2v3c-1.6 0-3-.5-4.2-1.3v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.6 2.4V3z" fill="#fe2c55" transform="translate(.8 -.8)"/><path d="M15 3c.4 2.3 1.9 3.8 4.2 4.2v3c-1.6 0-3-.5-4.2-1.3v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.6 2.4V3z" fill="currentColor"/></svg>TikTok</span>
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary" href="#" data-install data-i18n="ctaInstall">即将上架</a>
+    <a class="btn btn-ghost" href="#pricing" data-i18n="ctaPricing">查看价格</a>
+  </div>
+  <p class="note" data-i18n="heroNote">免费版单次导出 100 条 · 无需注册 · 数据不经过任何服务器</p>
+</div>
+
+<section id="features">
+  <h2 data-i18n="featTitle">为什么用它</h2>
+  <p class="lead" data-i18n="featLead">评论区是互联网最真实的声音。把它完整带走，而不是截图、复制、或者靠记忆。</p>
+  <div class="grid">
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div>
+      <h3 data-i18n="f1t">四平台全评论</h3>
+      <p data-i18n="f1d">YouTube、Reddit、X、TikTok 的评论与嵌套回复，折叠的楼中楼自动展开，附带帖子原文、原帖链接与媒体链接。实测单帖导出 1,900+ 条。</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3 data-i18n="f2t">纯本地运行</h3>
+      <p data-i18n="f2d">用你自己的登录态在浏览器里抓取，数据不经过任何服务器，不上传、不留存。关掉扩展，什么都没留下。</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg></div>
+      <h3 data-i18n="f3t">历史与缓存重导</h3>
+      <p data-i18n="f3d">每次导出自动进历史记录；抓过的数据有缓存，换个格式重新导出不用重新抓取，秒出文件。</p>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+      <h3 data-i18n="f4t">8 种界面语言</h3>
+      <p data-i18n="f4d">中文、繁體中文、English、日本語、한국어、Español、Português、العربية，自动跟随浏览器语言。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 data-i18n="stepsTitle">三步导出</h2>
+  <p class="lead" data-i18n="stepsLead">不用学，不用配。</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3 data-i18n="s1t">打开帖子</h3><p data-i18n="s1d">打开任意 YouTube 视频、Reddit 帖子、X 推文或 TikTok 视频页面。</p></div>
+    <div class="step"><div class="num">2</div><h3 data-i18n="s2t">点图标选格式</h3><p data-i18n="s2d">点击工具栏里的 Comment Exporter 图标，选择导出格式和最多抓取条数。</p></div>
+    <div class="step"><div class="num">3</div><h3 data-i18n="s3t">导出完成</h3><p data-i18n="s3d">进度实时可见，抓完自动下载文件。粘贴链接也能直接打开目标页面。</p></div>
+  </div>
+</section>
+
+<section id="formats">
+  <h2 data-i18n="fmtTitle">四种格式，各取所需</h2>
+  <p class="lead" data-i18n="fmtLead">同一份数据，想怎么用就怎么导。</p>
+  <div class="fmt">
+    <div class="f"><div class="ext">.xlsx</div><p data-i18n="fmtXlsx">Excel 表格<br>筛选、统计、做图表</p></div>
+    <div class="f"><div class="ext">.md</div><p data-i18n="fmtMd">Markdown<br>阅读，或直接喂给 AI</p></div>
+    <div class="f"><div class="ext">.csv</div><p data-i18n="fmtCsv">CSV<br>导入数据库与分析工具</p></div>
+    <div class="f"><div class="ext">.json</div><p data-i18n="fmtJson">JSON<br>给程序和脚本用</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2 data-i18n="priceTitle">免费与付费</h2>
+  <p class="lead" data-i18n="priceLead">免费版够日常用；需要大批量时再升级，月付可随时取消。</p>
+  <table>
+    <tr><th data-i18n="thPlan">版本</th><th data-i18n="thLimit">单次抓取上限</th><th data-i18n="thPrice">价格</th></tr>
+    <tr><td data-i18n="planFree">免费版</td><td data-i18n="limFree">100 条</td><td class="free" data-i18n="priceFree">免费</td></tr>
+    <tr><td>Pro 500</td><td data-i18n="limPro">500 条</td><td class="price" data-i18n="pricePro">¥9.9 / 月</td></tr>
+    <tr><td data-i18n="planLife">无限制买断</td><td data-i18n="limLife">无限制</td><td class="price" data-i18n="priceLife">$59.9 一次性</td></tr>
+  </table>
+</section>
+
+<section id="faq" class="faq">
+  <h2 data-i18n="faqTitle">常见问题</h2>
+  <p class="lead"></p>
+  <details><summary data-i18n="q1">需要注册账号吗？</summary><p data-i18n="a1">不需要。安装后打开帖子就能导出；付费版用激活码开通，同样不需要注册。</p></details>
+  <details><summary data-i18n="q2">我的数据会被上传吗？</summary><p data-i18n="a2">不会。抓取在你的浏览器里用你自己的登录态完成，导出文件直接下载到你的电脑，不经过任何服务器。</p></details>
+  <details><summary data-i18n="q3">为什么有些平台要先登录？</summary><p data-i18n="a3">X 和 Reddit 的完整评论需要登录态才能读取。扩展使用你浏览器里已有的登录状态，不会索取你的密码。</p></details>
+  <details><summary data-i18n="q4">免费版 100 条是什么意思？</summary><p data-i18n="a4">单次导出最多抓取 100 条评论（含回复）。帖子评论更多时，免费版导出前 100 条并提示升级；Pro 500 单次 500 条，买断版无限制。</p></details>
+  <details><summary data-i18n="q5">退款政策？</summary><p data-i18n="a5">付费后 7 天内，如激活码无法正常使用，联系 support@hord.asia 可申请退款。</p></details>
+</section>
+
+<div class="final">
+  <h2 data-i18n="finalTitle">把评论区，变成你的资料</h2>
+  <p class="lead" data-i18n="finalLead">免费安装，打开任意帖子试一次。</p>
+  <a class="btn btn-primary" href="#" data-install data-i18n="ctaInstall">即将上架</a>
+</div>
+
+<footer>
+  <div class="links">
+    <a href="/" data-i18n="navHome">HORD 官网</a><span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button></span><a href="/comment-exporter/privacy/" data-i18n="footPrivacy">隐私政策</a><a href="/comment-exporter/terms/" data-i18n="footTerms">服务条款</a><a href="mailto:support@hord.asia">support@hord.asia</a>
+  </div>
+  <p>YouTube、Reddit、X、TikTok 为其各自权利人的商标；本扩展与上述平台无隶属、背书或合作关系。YouTube, Reddit, X and TikTok are trademarks of their respective owners. This extension is not affiliated with or endorsed by them.</p>
+  <p style="margin-top:10px">© 2026 HORD · Comment Exporter by HORD</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var STR = { zh: {"navFeatures": "功能", "navFormats": "格式", "navPricing": "价格", "navFaq": "常见问题", "faqTitle": "常见问题", "navHome": "HORD 官网", "badge": "Chrome 扩展 · 纯本地运行", "h1": "一个帖子的全部评论<br><span class=\"grad\">一键导出带走</span>", "heroSub": "YouTube、Reddit、X、TikTok 的评论与嵌套回复，含折叠展开、帖子原文与媒体链接。导出成 Excel、Markdown、CSV 或 JSON，直接喂给 AI 或存进你的资料库。", "ctaInstall": "即将上架", "ctaPricing": "查看价格", "heroNote": "免费版单次导出 100 条 · 无需注册 · 数据不经过任何服务器", "featTitle": "为什么用它", "featLead": "评论区是互联网最真实的声音。把它完整带走，而不是截图、复制、或者靠记忆。", "f1t": "四平台全评论", "f1d": "YouTube、Reddit、X、TikTok 的评论与嵌套回复，折叠的楼中楼自动展开，附带帖子原文、原帖链接与媒体链接。实测单帖导出 1,900+ 条。", "f2t": "纯本地运行", "f2d": "用你自己的登录态在浏览器里抓取，数据不经过任何服务器，不上传、不留存。关掉扩展，什么都没留下。", "f3t": "历史与缓存重导", "f3d": "每次导出自动进历史记录；抓过的数据有缓存，换个格式重新导出不用重新抓取，秒出文件。", "f4t": "8 种界面语言", "f4d": "中文、繁體中文、English、日本語、한국어、Español、Português、العربية，自动跟随浏览器语言。", "stepsTitle": "三步导出", "stepsLead": "不用学，不用配。", "s1t": "打开帖子", "s1d": "打开任意 YouTube 视频、Reddit 帖子、X 推文或 TikTok 视频页面。", "s2t": "点图标选格式", "s2d": "点击工具栏里的 Comment Exporter 图标，选择导出格式和最多抓取条数。", "s3t": "导出完成", "s3d": "进度实时可见，抓完自动下载文件。粘贴链接也能直接打开目标页面。", "fmtTitle": "四种格式，各取所需", "fmtLead": "同一份数据，想怎么用就怎么导。", "fmtXlsx": "Excel 表格<br>筛选、统计、做图表", "fmtMd": "Markdown<br>阅读，或直接喂给 AI", "fmtCsv": "CSV<br>导入数据库与分析工具", "fmtJson": "JSON<br>给程序和脚本用", "priceTitle": "免费与付费", "priceLead": "免费版够日常用；需要大批量时再升级，月付可随时取消。", "thPlan": "版本", "thLimit": "单次抓取上限", "thPrice": "价格", "planFree": "免费版", "limFree": "100 条", "priceFree": "免费", "limPro": "500 条", "pricePro": "¥9.9 / 月", "planLife": "无限制买断", "limLife": "无限制", "priceLife": "$59.9 一次性", "q1": "需要注册账号吗？", "a1": "不需要。安装后打开帖子就能导出；付费版用激活码开通，同样不需要注册。", "q2": "我的数据会被上传吗？", "a2": "不会。抓取在你的浏览器里用你自己的登录态完成，导出文件直接下载到你的电脑，不经过任何服务器。", "q3": "为什么有些平台要先登录？", "a3": "X 和 Reddit 的完整评论需要登录态才能读取。扩展使用你浏览器里已有的登录状态，不会索取你的密码。", "q4": "免费版 100 条是什么意思？", "a4": "单次导出最多抓取 100 条评论（含回复）。帖子评论更多时，免费版导出前 100 条并提示升级；Pro 500 单次 500 条，买断版无限制。", "q5": "退款政策？", "a5": "付费后 7 天内，如激活码无法正常使用，联系 support@hord.asia 可申请退款。", "finalTitle": "把评论区，变成你的资料", "finalLead": "免费安装，打开任意帖子试一次。", "footPrivacy": "隐私政策", "footTerms": "服务条款"}, en: {"navFeatures": "Features", "navFormats": "Formats", "navPricing": "Pricing", "navFaq": "FAQ", "faqTitle": "Frequently asked questions", "navHome": "HORD home", "badge": "Chrome extension · Fully local", "h1": "Every comment on a post,<br><span class=\"grad\">exported in one click</span>", "heroSub": "Comments and nested replies from YouTube, Reddit, X and TikTok — folded threads expanded, post text and media links included. Export to Excel, Markdown, CSV or JSON, ready to feed an AI or file in your library.", "ctaInstall": "Coming soon", "ctaPricing": "See pricing", "heroNote": "Free plan: 100 comments per export · No sign-up · No data ever leaves your browser", "featTitle": "Why use it", "featLead": "Comment sections are the internet at its most honest. Take them home whole — not screenshots, not copy-paste, not memory.", "f1t": "All comments, 4 platforms", "f1d": "Comments and nested replies from YouTube, Reddit, X and TikTok, folded threads auto-expanded, with post text, source link and media links. Tested at 1,900+ comments from a single post.", "f2t": "Fully local", "f2d": "Fetches in your browser with your own login. Nothing is uploaded, nothing is stored on a server. Close the extension and nothing remains.", "f3t": "History & cached re-export", "f3d": "Every export lands in your history, and fetched data is cached — re-export in another format in seconds, no re-fetching.", "f4t": "8 interface languages", "f4d": "中文、繁體中文、English、日本語、한국어、Español、Português、العربية — follows your browser language automatically.", "stepsTitle": "Export in 3 steps", "stepsLead": "Nothing to learn, nothing to configure.", "s1t": "Open the post", "s1d": "Open any YouTube video, Reddit post, X post or TikTok video page.", "s2t": "Click the icon, pick a format", "s2d": "Click the Comment Exporter icon in your toolbar, choose a format and a fetch limit.", "s3t": "Done", "s3d": "Live progress while it fetches; the file downloads automatically. Pasting a link opens the target page too.", "fmtTitle": "Four formats, your pick", "fmtLead": "The same data, exported however you work.", "fmtXlsx": "Excel spreadsheet<br>Filter, count, chart", "fmtMd": "Markdown<br>Read it, or feed it to an AI", "fmtCsv": "CSV<br>Into databases and analysis tools", "fmtJson": "JSON<br>For code and scripts", "priceTitle": "Free & paid", "priceLead": "The free plan covers everyday use. Upgrade when you need volume — cancel the monthly plan anytime.", "thPlan": "Plan", "thLimit": "Per-export limit", "thPrice": "Price", "planFree": "Free", "limFree": "100 comments", "priceFree": "Free", "limPro": "500 comments", "pricePro": "¥9.9 / month", "planLife": "Unlimited lifetime", "limLife": "Unlimited", "priceLife": "$59.9 one-time", "q1": "Do I need an account?", "a1": "No. Install, open a post, export. Paid plans unlock with a license key — still no sign-up.", "q2": "Is my data uploaded anywhere?", "a2": "No. Fetching happens in your browser with your own login, and the file downloads straight to your computer. No servers involved.", "q3": "Why do some platforms require login?", "a3": "Full comment threads on X and Reddit are only readable when signed in. The extension uses the login already in your browser and never asks for your password.", "q4": "What does the free 100-comment limit mean?", "a4": "Each export fetches up to 100 comments including replies. On bigger threads the free plan exports the first 100 and offers an upgrade; Pro 500 raises it to 500, lifetime is unlimited.", "q5": "Refund policy?", "a5": "Within 7 days of purchase, if your license key does not work, contact support@hord.asia for a refund.", "finalTitle": "Turn comment sections into your archive", "finalLead": "Install free and try it on any post.", "footPrivacy": "Privacy", "footTerms": "Terms"} };
+  var META = {
+    zh: { lang:'zh-CN', title:'Comment Exporter by HORD — YouTube / Reddit / X / TikTok 评论导出',
+          desc:'一键导出 YouTube、Reddit、X、TikTok 的全部评论与嵌套回复，支持 Excel、Markdown、CSV、JSON。纯本地运行，数据不经过任何服务器。' },
+    en: { lang:'en', title:'Comment Exporter by HORD — Export YouTube, Reddit, X & TikTok comments',
+          desc:'Export all comments and nested replies from YouTube, Reddit, X and TikTok to Excel, Markdown, CSV or JSON. Fully local — no data leaves your browser.' }
+  };
+  function apply(lang){
+    if(!STR[lang]) lang = 'en';
+    document.documentElement.lang = META[lang].lang;
+    document.title = META[lang].title;
+    var m = document.querySelector('meta[name="description"]');
+    if(m) m.setAttribute('content', META[lang].desc);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = STR[lang][el.getAttribute('data-i18n')];
+      if(v != null) el.innerHTML = v;
+    });
+    document.querySelectorAll('.lang-switch button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    try{ localStorage.setItem('ce-lang', lang); }catch(e){}
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem('ce-lang'); }catch(e){}
+  var initial = (saved === 'zh' || saved === 'en') ? saved
+    : ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); });
+  });
+  apply(initial);
+})();
+</script>
+</body>
+</html>

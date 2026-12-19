@@ -1,3 +1,4 @@
+/comment-exporter.html /comment-exporter/ 301
 /mobile https://hord-mobile-web.pages.dev/ 301
 /mobile/ https://hord-mobile-web.pages.dev/ 301
 /mobile/* https://hord-mobile-web.pages.dev/:splat 301
