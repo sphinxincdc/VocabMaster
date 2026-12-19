@@ -178,19 +178,23 @@
           <a class="hord-header-control" href="#gallery">4K画廊</a>
         </div>
         <div class="hord-header-products" aria-label="其他产品入口">
-          <a class="hord-header-control hord-product-link" href="/xtoolkit/" aria-label="打开 X-Threads 产品页">
-            <img class="hord-product-logo hord-product-logo--x" src="/assets/product-logos/x-threads-logo.png" alt="" width="22" height="22" />
-            <span>X-Threads</span>
-          </a>
-          <a class="hord-header-control hord-product-link" href="/comment-exporter/" aria-label="打开 Comment Exporter 产品页">
-            <img class="hord-product-logo hord-product-logo--comment" src="/assets/product-logos/comment-exporter-logo.png" alt="" width="22" height="22" />
-            <span>Comment Exporter</span>
-          </a>
+          <button class="hord-header-control hord-more-products-toggle" type="button" aria-expanded="false" aria-controls="hord-product-menu">
+            <span>更多作品</span><span class="hord-more-products-by">by HORD</span>
+          </button>
+          <div id="hord-product-menu" class="hord-product-menu" hidden>
+            <a class="hord-product-link" href="/xtoolkit/" aria-label="打开 X-Threads 产品页">
+              <img class="hord-product-logo hord-product-logo--x" src="/assets/product-logos/x-threads-logo.png" alt="" width="22" height="22" />
+              <span>X-Threads</span>
+            </a>
+            <a class="hord-product-link" href="/comment-exporter/" aria-label="打开 Comment Exporter 产品页">
+              <img class="hord-product-logo hord-product-logo--comment" src="/assets/product-logos/comment-exporter-logo.png" alt="" width="22" height="22" />
+              <span>Comment Exporter</span>
+            </a>
+          </div>
         </div>
         <div class="hord-header-actions">
-          <a class="hord-header-control" href="/activate.html">输入 License</a>
           <a class="hord-header-control" href="/install.html">安装插件</a>
-          <a class="hord-header-control hord-header-primary" href="/buy.html">早鸟特惠 ¥88</a>
+          <a class="hord-header-control hord-header-primary" href="/buy.html">购买 / 激活</a>
         </div>
       </nav>
       <button class="hord-header-control hord-header-icon hord-menu-toggle" type="button" aria-label="打开菜单" aria-controls="hord-header-links" aria-expanded="false">

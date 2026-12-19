@@ -50,6 +50,13 @@
 
     const menu = header.querySelector('.hord-menu-toggle');
     const panel = document.getElementById(menu.getAttribute('aria-controls'));
+    const productsToggle = header.querySelector('.hord-more-products-toggle');
+    const productsPanel = productsToggle ? document.getElementById(productsToggle.getAttribute('aria-controls')) : null;
+    function setProducts(open) {
+      if (!productsToggle || !productsPanel) return;
+      productsPanel.hidden = !open;
+      productsToggle.setAttribute('aria-expanded', String(open));
+    }
     function setMenu(open) {
       header.toggleAttribute('data-menu-open', open);
       menu.setAttribute('aria-expanded', String(open));
@@ -62,12 +69,24 @@
       if (open) panel.querySelector('a').focus();
     });
 
+    if (productsToggle) {
+      productsToggle.addEventListener('click', () => {
+        setProducts(productsPanel.hidden);
+      });
+    }
+
     document.addEventListener('click', event => {
+      if (productsPanel && !header.contains(event.target)) setProducts(false);
+      if (productsPanel && event.target.closest('a')) setProducts(false);
       if (!header.hasAttribute('data-menu-open')) return;
       if (!header.contains(event.target) || event.target.closest('a')) setMenu(false);
     });
 
     document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && productsPanel && !productsPanel.hidden) {
+        setProducts(false);
+        productsToggle.focus();
+      }
       if (event.key === 'Escape' && header.hasAttribute('data-menu-open')) {
         setMenu(false);
         menu.focus();
