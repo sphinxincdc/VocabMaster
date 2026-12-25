@@ -54,12 +54,12 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    .tech-dots {
-      background-size: 28px 28px;
-      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    }
-    .light .tech-dots {
-      background-image: radial-gradient(circle, rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+    #cyberCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     /* 彻底重构的日间与夜间模式精修设计 */
@@ -71,14 +71,6 @@
     html.dark body {
       background-color: #080A0F;
       color: #F1F5F9;
-    }
-
-    .tech-dots {
-      background-size: 28px 28px;
-      background-image: radial-gradient(circle, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
-    }
-    html.dark .tech-dots {
-      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
     }
 
     .geek-panel {
@@ -156,24 +148,51 @@
       animation: pulseGuideGlow 2.2s infinite;
     }
 
-    header nav a,
-    header nav a span,
-    header > div > a,
-    header > div > a span,
-    header > div > div > a,
-    header > div > div > a span {
-      white-space: nowrap;
+    .toolkit-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      min-height: 72px;
+      padding-block: 10px;
+    }
+    .toolkit-header-actions, .toolkit-header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .toolkit-header-nav { gap: 6px 16px; }
+    .toolkit-header-nav a { padding-block: 4px; }
+    .toolkit-header-row a, .toolkit-header-row button { white-space: nowrap; }
+    .toolkit-header-row svg, .toolkit-header-row img { flex-shrink: 0; }
+    #langDropdownMenu { inset-inline-end: 0; }
+    @media (max-width: 1180px) {
+      .toolkit-header-nav { order: 1; width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .toolkit-header-row { gap: 6px 10px; }
+      #langDropdownBtn { width: 36px; padding-inline: 0; justify-content: center; }
+      #currentLangLabel, #langDropdownBtn svg:last-child { display: none; }
+      #langDropdownMenu { inset-inline-start: 0; inset-inline-end: auto; }
+    }
+    #dynamic-center-focus, #keyword-radar-focus, #pricing { scroll-margin-top: 165px; }
+    .toolkit-header-row a:focus-visible, .toolkit-header-row button:focus-visible {
+      outline: 2px solid #0070f3;
+      outline-offset: 2px;
     }
   </style>
 </head>
 
 <body class="bg-brand-black text-slate-100 light:bg-brand-lightBg light:text-brand-lightText font-sans antialiased min-h-screen selection:bg-brand-cyan selection:text-black transition-colors duration-300">
 
-  <div class="fixed inset-0 tech-dots pointer-events-none z-0"></div>
+  <canvas id="cyberCanvas" aria-hidden="true"></canvas>
 
   <!-- ================= 1. 顶部导航 (纯 SVG 图标、高度 h-16 严格统领、14 种语言下拉) ================= -->
   <header class="sticky top-0 z-50 border-b border-white/10 light:border-slate-200 backdrop-blur-xl bg-brand-black/90 light:bg-white/90">
-    <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
+    <div class="toolkit-header-row max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Brand Logo -->
       <a href="index.html" class="flex items-center gap-3 h-9 group shrink-0 whitespace-nowrap">
@@ -184,15 +203,11 @@
           <span class="font-extrabold text-base tracking-tight text-white light:text-slate-900 font-sans">
             HORD <span class="text-brand-cyan light:text-brand-blue">X-Threads</span>
           </span>
-          <span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
-          <span class="hidden sm:inline text-[11px] text-slate-400 light:text-slate-500 font-mono tracking-wider uppercase whitespace-nowrap">
-            X (formerly Twitter) · Threads
-          </span>
         </div>
       </a>
 
       <!-- 核心重点导航：首推广告屏蔽与关键词雷达 (全 SVG 图标，体面现代) -->
-      <nav class="hidden md:flex items-center gap-6 text-xs font-mono text-slate-300 light:text-slate-600 h-9">
+      <nav class="toolkit-header-nav text-xs font-mono text-slate-300 light:text-slate-600">
         <a href="#dynamic-center-focus" class="hover:text-brand-cyan light:hover:text-brand-blue transition flex items-center gap-1.5 font-bold text-white light:text-slate-900">
           <svg class="w-4 h-4 text-brand-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span data-i18n="nav.ad">AST Ad-Shield</span>
@@ -212,27 +227,25 @@
       </nav>
 
       <!-- 其他产品入口与右侧控制区 -->
-      <div class="flex items-center gap-2.5 h-9">
-        <div class="hidden lg:flex items-center gap-1.5 pl-3 border-l border-white/10 light:border-slate-200">
-          <a href="/" class="h-9 px-2.5 rounded-xl border border-white/10 light:border-slate-300 text-xs font-semibold text-slate-200 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center gap-1.5" title="HORD 英语管家">
+      <div class="toolkit-header-actions">
+        <div class="flex items-center gap-1.5">
+          <a href="/" class="h-9 px-2.5 rounded-xl border border-white/10 light:border-slate-300 text-xs font-semibold text-slate-200 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center gap-1.5" title="HORD English Companion" aria-label="HORD English Companion">
             <img src="/assets/hord-brand-glass.webp" alt="" class="w-5 h-5 rounded-md object-contain" />
-            <span data-i18n="nav.companion">英语管家</span>
           </a>
-          <a href="/comment-exporter/" class="h-9 px-2.5 rounded-xl border border-white/10 light:border-slate-300 text-xs font-semibold text-slate-200 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center gap-1.5" title="Comment Exporter">
+          <a href="/comment-exporter/" class="h-9 px-2.5 rounded-xl border border-white/10 light:border-slate-300 text-xs font-semibold text-slate-200 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center gap-1.5" title="Comment Exporter" aria-label="Comment Exporter">
             <img src="/assets/product-logos/comment-exporter-logo.png" alt="" class="w-5 h-5 rounded-md object-contain" />
-            <span>Comment Exporter</span>
           </a>
         </div>
 
         
         <!-- 14 种语言下拉菜单 -->
         <div class="relative">
-          <button id="langDropdownBtn" type="button" class="h-9 px-3 rounded-xl border border-white/10 light:border-slate-300 text-xs font-mono text-slate-200 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center gap-1.5" title="Switch Language">
+          <button id="langDropdownBtn" type="button" class="h-9 px-3 rounded-xl border border-white/10 light:border-slate-300 text-xs font-mono text-slate-200 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center gap-1.5" title="Switch language" aria-controls="langDropdownMenu" aria-expanded="false">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="currentLangLabel">English</span>
             <svg class="w-3 h-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div id="langDropdownMenu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-[#0E131F] light:bg-white border border-white/10 light:border-slate-200 shadow-2xl py-2 z-50 max-h-80 overflow-y-auto text-xs font-mono">
+          <div id="langDropdownMenu" class="hidden absolute mt-2 w-48 rounded-2xl bg-[#0E131F] light:bg-white border border-white/10 light:border-slate-200 shadow-2xl py-2 z-50 max-h-80 overflow-y-auto text-xs font-mono">
             <!-- 动态生成 14 种语言选项 -->
           </div>
         </div>
@@ -1163,6 +1176,163 @@
     </div>
   </footer>
 
+  <script>
+    (function initCyberGrid() {
+      const canvas = document.getElementById('cyberCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let frame = 0;
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(render);
+      }
+      let width, height;
+      let mouse = { x: -1000, y: -1000, active: false };
+      let lastMouse = { x: 0, y: 0, time: 0 };
+      const ripples = [];
+      const GRID_SIZE = 38;
+
+      function resize() {
+        const scale = Math.min(devicePixelRatio, 2);
+        width = innerWidth;
+        height = innerHeight;
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        schedule();
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // 仅当光标在纯背景上移动时，才激活动态涟漪波纹（绝不影响按钮与卡片！）
+      window.addEventListener('pointermove', (e) => {
+        if (reduced.matches || e.pointerType !== 'mouse') return;
+        schedule();
+        const isOverUI = e.target.closest('button, a, input, header, nav, footer, details, .geek-panel');
+        if (isOverUI) {
+          mouse.active = false;
+          return;
+        }
+
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+
+        const now = Date.now();
+        const dt = now - lastMouse.time;
+        const dx = e.clientX - lastMouse.x;
+        const dy = e.clientY - lastMouse.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 25 && dt > 40) {
+          ripples.push({
+            x: e.clientX,
+            y: e.clientY,
+            radius: 4,
+            maxRadius: Math.min(160, 45 + dist * 1.3),
+            strength: Math.min(0.85, dist / 65),
+            speed: 3 + dist * 0.04
+          });
+          if (ripples.length > 6) ripples.shift();
+          lastMouse = { x: e.clientX, y: e.clientY, time: now };
+        }
+      });
+
+      function reset() {
+        ripples.length = 0;
+        schedule();
+        mouse.x = -1000;
+        mouse.y = -1000;
+        mouse.active = false;
+      }
+      document.addEventListener('mouseleave', reset);
+      reduced.addEventListener('change', reset);
+      new MutationObserver(schedule).observe(document.documentElement, { attributeFilter: ['class'] });
+
+      function render() {
+        frame = 0;
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rip = ripples[i];
+          rip.radius += rip.speed;
+          rip.strength *= 0.955;
+          if (rip.radius > rip.maxRadius || rip.strength < 0.02) {
+            ripples.splice(i, 1);
+          }
+        }
+
+        const cols = Math.ceil(width / GRID_SIZE) + 1;
+        const rows = Math.ceil(height / GRID_SIZE) + 1;
+
+        for (let c = 0; c < cols; c++) {
+          for (let r = 0; r < rows; r++) {
+            const originX = c * GRID_SIZE;
+            const originY = r * GRID_SIZE;
+
+            let extraAlpha = 0;
+            let warpX = 0, warpY = 0;
+
+            // 涟漪波形扰动运算
+            for (let i = 0; i < ripples.length; i++) {
+              const rip = ripples[i];
+              const dist = Math.hypot(originX - rip.x, originY - rip.y);
+              const diff = Math.abs(dist - rip.radius);
+              if (diff < 32) {
+                const wave = Math.cos((diff / 32) * Math.PI * 0.5);
+                extraAlpha += wave * rip.strength * 0.7;
+                const angle = Math.atan2(originY - rip.y, originX - rip.x);
+                warpX += Math.cos(angle) * wave * rip.strength * 6;
+                warpY += Math.sin(angle) * wave * rip.strength * 6;
+              }
+            }
+
+            // 鼠标仅在背景区域时产生微点激活
+            if (mouse.active) {
+              const dMouse = Math.hypot(originX - mouse.x, originY - mouse.y);
+              if (dMouse < 140) {
+                const mFactor = 1 - dMouse / 140;
+                extraAlpha += mFactor * 0.4;
+              }
+            }
+
+            const finalX = originX + warpX;
+            const finalY = originY + warpY;
+
+            const baseAlpha = isDark ? 0.06 : 0.09;
+            const finalAlpha = Math.min(0.8, baseAlpha + extraAlpha);
+
+            ctx.fillStyle = isDark
+              ? `rgba(167, 139, 250, ${finalAlpha})`
+              : `rgba(124, 58, 237, ${finalAlpha})`;
+
+            ctx.beginPath();
+            ctx.arc(finalX, finalY, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 仅在背景波纹波峰时绘制细微激光十字星
+            if (extraAlpha > 0.25) {
+              ctx.strokeStyle = isDark
+                ? `rgba(6, 182, 212, ${extraAlpha * 0.5})`
+                : `rgba(139, 92, 246, ${extraAlpha * 0.45})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(finalX - 3, finalY);
+              ctx.lineTo(finalX + 3, finalY);
+              ctx.moveTo(finalX, finalY - 3);
+              ctx.lineTo(finalX, finalY + 3);
+              ctx.stroke();
+            }
+          }
+        }
+
+        if (ripples.length) schedule();
+      }
+    })();
+</script>
+
   <!-- ================= 核心交互逻辑与 14 语言数据库 ================= -->
   <script>
     const supportedLanguages = [
@@ -1193,7 +1363,7 @@
     "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
     "hero.title1": "Vaporize Ads. Shatter Keywords.",
     "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
+    "hero.desc": "Block sponsored posts, mute unwanted keywords and widen your feed for easier reading on X.",
     "hero.cta": "Limited Time Offer — $9.9 / Year",
     "hero.test": "Try Live Simulation",
     "stat.ads": "Sponsored Ads Residual",
@@ -1201,8 +1371,8 @@
     "stat.area": "Readable Area Expansion",
     "stat.media": "Lossless Media Sniffer",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "Center your feed and hide sidebars",
+    "dc.desc": "Try the controls below to adjust the feed width and see the ad blocker in action.",
     "dc.btn": "DYNAMIC CENTER: ON",
     "dc.adBtn": "AD-SHIELD: ACTIVE (2 ADS VAPORIZED)",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -1240,14 +1410,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "Join VIP Room",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "Keyword Radar",
+    "kw.desc": "Add a keyword to see matching posts disappear from the demo feed.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "Compare Free and Pro",
+    "p.desc": "Start with the free layout controls. Pro adds ad blocking, keyword filters and unlimited media downloads.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "FREE TIER",
@@ -1281,28 +1451,29 @@
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
     "foot.buy": "Limited Offer",
     "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.support": "Support",
+    "p.pro.buyoutDesc": "One payment for one year of Pro access. No automatic renewal."
   },
   "zh-CN": {
     "nav.ad": "AST 广告屏蔽",
-    "nav.companion": "HORD 英语学习管家",
+    "nav.companion": "英语管家",
     "nav.kw": "关键词雷达",
-    "nav.center": "动态居中",
-    "nav.price": "限时特惠 ($9.9)",
-    "nav.buyBtn": "限时特惠 $9.9/年",
-    "hero.badge": "核心引擎就绪 // 广告屏蔽 · 关键词雷达 · 动态居中",
-    "hero.title1": "粉碎恶俗广告，切片屏蔽关键词。",
-    "hero.title2": "挣脱 600px 狭窄枷锁。",
-    "hero.desc": "彻底告别 X 信息流中充斥的恶劣流氓推广与噪音推文。消除原生左右臃肿竖栏，畅享高达 1400px 的极客居中纯净巨幕。",
-    "hero.cta": "限时特惠 — $9.9 / 年 (~¥69)",
-    "hero.test": "体验实时交互模拟器",
-    "stat.ads": "商业赞助广告残留",
-    "stat.kw": "关键词雷达拦截精度",
-    "stat.area": "信息流阅读可视宽度",
-    "stat.media": "无损原生媒体嗅探",
+    "nav.center": "动态中心",
+    "nav.price": "限时优惠（$9.9）",
+    "nav.buyBtn": "限时优惠 $9.9/年",
+    "hero.badge": "核心功能 // 广告屏蔽 · 关键词雷达 · 动态中心",
+    "hero.title1": "粉碎广告，切片关键词。",
+    "hero.title2": "解锁 600px 阅读空间。",
+    "hero.desc": "屏蔽推广帖、过滤不想看的关键词，并拓宽 X 的信息流。",
+    "hero.cta": "限时优惠 — $9.9 / 年",
+    "hero.test": "试用实时模拟",
+    "stat.ads": "广告残留率",
+    "stat.kw": "关键词雷达精度",
+    "stat.area": "可读区域扩展",
+    "stat.media": "无损媒体提取",
     "dc.badge": "[ 原生 X 模式 VS HORD 动态居中 ]",
-    "dc.title": "动态居中排版：消灭臃肿双边栏",
-    "dc.desc": "官方 X 将推文死死夹在左右两块巨大的竖栏之间，视野极度逼仄。点击下方开关，体验左右臃肿竖栏秒级滑出消隐与推文巨幕居中。",
+    "dc.title": "居中显示信息流，隐藏侧栏",
+    "dc.desc": "用下方控件调整信息流宽度，体验广告屏蔽。",
     "dc.btn": "动态居中: 开启",
     "dc.adBtn": "广告盾牌: 生效中 (已粉碎 2 条广告)",
     "dc.adBlocked1": "1 则恶性推广广告 (永连VPN) 已由 AST 祖先节点引擎彻底粉碎 (已净化)",
@@ -1340,14 +1511,14 @@
     "ad2.t2": "前 200 名进群免费领 1,000 USDT 测试额度 · 99.8% 胜率无套路 · 立即进群",
     "ad2.link": "t.me/whale_insider_vip (限时免费通道)",
     "ad2.btn": "立即进群",
-    "kw.title": "关键词粉碎雷达",
-    "kw.desc": "精准锁定不需要的敏感词、剧透或营销垃圾，实时切片粉碎消除。",
+    "kw.title": "关键词雷达",
+    "kw.desc": "添加一个关键词，查看演示信息流如何隐藏匹配的帖子。",
     "kw.addBtn": "粉碎关键词",
     "kw.presets": "快捷切片目标:",
     "kw.active": "已激活规则:",
     "p.tag": "透明授权方案 · 释放阅读自由",
-    "p.title": "简单、透明、终身无套路",
-    "p.desc": "1 年买断授权，绝不暗中自动续费，激活即享完整极客套件。",
+    "p.title": "比较免费版和 Pro",
+    "p.desc": "免费版提供布局控制。Pro 增加广告屏蔽、关键词过滤和不限次数的媒体下载。",
     "p.free.name": "HORD X-Toolkit 免费版",
     "p.free.sub": "基础阅读与排版自由",
     "p.free.badge": "免费版",
@@ -1379,29 +1550,30 @@
     "p.pro.storeLink": "第 1 步: 前往 Chrome 商店免费预装插件",
     "p.pro.cta": "立即获取 PRO 尊贵授权 ($9.9)",
     "p.pro.foot": "密钥即时邮件送达 · 支持支付宝/微信/外卡",
-    "foot.buy": "限时特惠",
+    "foot.buy": "限时优惠",
     "foot.main": "官网主页",
-    "foot.support": "技术支持"
+    "foot.support": "技术支持",
+    "p.pro.buyoutDesc": "一次付款，开通一年 Pro，到期不会自动续费。"
   },
   "zh-TW": {
     "nav.ad": "AST 廣告屏蔽",
     "nav.kw": "關鍵詞雷達",
-    "nav.center": "動態居中",
-    "nav.price": "限時特惠 ($9.9)",
-    "nav.buyBtn": "限時特惠 $9.9/年",
-    "hero.badge": "核心引擎就緒 // 廣告屏蔽 · 關鍵詞雷達 · 動態居中",
-    "hero.title1": "粉碎惡俗廣告，切片屏蔽關鍵詞。",
-    "hero.title2": "掙脫 600px 狹窄枷鎖。",
-    "hero.desc": "徹底告別 X 資訊流中充斥的惡劣流氓推廣與噪音推文。消除原生左右臃腫豎欄，暢享高達 1400px 的極客居中純淨巨幕。",
-    "hero.cta": "限時特惠 — $9.9 / 年 (~¥69)",
-    "hero.test": "體驗即時互動模擬器",
-    "stat.ads": "商业赞助广告残留",
-    "stat.kw": "关键词雷达拦截精度",
-    "stat.area": "信息流阅读可视宽度",
-    "stat.media": "无损原生媒体嗅探",
+    "nav.center": "動態中心",
+    "nav.price": "限時優惠（$9.9）",
+    "nav.buyBtn": "限時優惠 $9.9/年",
+    "hero.badge": "核心功能 // 廣告屏蔽 · 關鍵詞雷達 · 動態中心",
+    "hero.title1": "粉碎廣告，切片關鍵詞。",
+    "hero.title2": "解鎖 600px 閱讀空間。",
+    "hero.desc": "封鎖推廣貼文、過濾不想看的關鍵字，並拓寬 X 的動態消息。",
+    "hero.cta": "限時優惠 — $9.9 / 年",
+    "hero.test": "試用即時模擬",
+    "stat.ads": "廣告殘留率",
+    "stat.kw": "關鍵詞雷達精度",
+    "stat.area": "可讀區域擴展",
+    "stat.media": "無損媒體提取",
     "dc.badge": "[ 原生 X 模式 VS HORD 动态居中 ]",
-    "dc.title": "动态居中排版：消灭臃肿双边栏",
-    "dc.desc": "官方 X 将推文死死夹在左右两块巨大的竖栏之间，视野极度逼仄。点击下方开关，体验左右臃肿竖栏秒级滑出消隐与推文巨幕居中。",
+    "dc.title": "置中顯示動態消息並隱藏側欄",
+    "dc.desc": "使用下方控制項調整寬度，體驗廣告封鎖效果。",
     "dc.btn": "動態居中: 開啟",
     "dc.adBtn": "廣告盾牌: 生效中 (已粉碎 2 條廣告)",
     "dc.adBlocked1": "1 則惡性推廣廣告 (永連VPN) 已由 AST 祖先節點引擎徹底粉碎 (已淨化)",
@@ -1439,14 +1611,14 @@
     "ad2.t2": "前 200 名進群免費領 1,000 USDT 測試額度 · 99.8% 勝率無套路 · 立即進群",
     "ad2.link": "t.me/whale_insider_vip (限時免費通道)",
     "ad2.btn": "立即進群",
-    "kw.title": "关键词粉碎雷达",
-    "kw.desc": "精准锁定不需要的敏感词、剧透或营销垃圾，实时切片粉碎消除。",
+    "kw.title": "關鍵字雷達",
+    "kw.desc": "加入關鍵字，查看示範動態如何隱藏符合的貼文。",
     "kw.addBtn": "粉碎关键词",
     "kw.presets": "快捷切片目标:",
     "kw.active": "已激活规则:",
     "p.tag": "透明授权方案 · 释放阅读自由",
-    "p.title": "简单、透明、终身无套路",
-    "p.desc": "1 年买断授权，绝不暗中自动续费，激活即享完整极客套件。",
+    "p.title": "比較免費版與 Pro",
+    "p.desc": "免費版提供版面配置。Pro 加入廣告封鎖、關鍵字過濾與不限次數的媒體下載。",
     "p.free.name": "HORD X-Toolkit 免費版",
     "p.free.sub": "基础阅读与排版自由",
     "p.free.badge": "免費版",
@@ -1478,29 +1650,31 @@
     "p.pro.storeLink": "第 1 步: 前往 Chrome 商店免費預裝插件",
     "p.pro.cta": "立即獲取 PRO 尊貴授權 ($9.9)",
     "p.pro.foot": "密钥即时邮件送达 · 支持支付宝/微信/外卡",
-    "foot.buy": "限时特惠",
-    "foot.main": "官网主页",
-    "foot.support": "技术支持"
+    "foot.buy": "限時優惠",
+    "foot.main": "官網主頁",
+    "foot.support": "技術支援",
+    "nav.companion": "英語管家",
+    "p.pro.buyoutDesc": "單次付款，開通一年 Pro，到期不會自動續約。"
   },
   "ja": {
-    "nav.ad": "AST 広告ブロック",
+    "nav.ad": "AST 広告シールド",
     "nav.kw": "キーワードレーダー",
-    "nav.center": "ダイナミック中央配置",
-    "nav.price": "限定オファー ($9.9)",
-    "nav.buyBtn": "限定 $9.9/年",
-    "hero.badge": "コア機能搭載 // 広告シールド · キーワードレーダー · 中央配置",
-    "hero.title1": "不快な広告を粉砕。キーワードを無効化。",
-    "hero.title2": "窮屈な 600px の檻から解放。",
-    "hero.desc": "Xのタイムラインを埋め尽くすプロモーションやスパムを一掃。不要な左右の邪魔なバーを排除し、最大1400pxの圧倒的に快適な読書空間を実現。",
+    "nav.center": "ダイナミックセンター",
+    "nav.price": "期間限定 $9.9",
+    "nav.buyBtn": "期間限定 $9.9/年",
+    "hero.badge": "コア機能 // 広告シールド · キーワードレーダー · ダイナミックセンター",
+    "hero.title1": "広告を消し、キーワードを断つ。",
+    "hero.title2": "600px の制約を解放。",
+    "hero.desc": "X の広告投稿をブロックし、不要なキーワードをミュートして、タイムラインを広く表示できます。",
     "hero.cta": "期間限定 — $9.9 / 年",
-    "hero.test": "シミュレーターを体験",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "hero.test": "ライブシミュレーション",
+    "stat.ads": "広告残留率",
+    "stat.kw": "キーワード精度",
+    "stat.area": "可読領域の拡大",
+    "stat.media": "ロスレスメディア抽出",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "サイドバーを隠してタイムラインを中央に",
+    "dc.desc": "下の操作でタイムラインの幅と広告ブロックをお試しください。",
     "dc.btn": "ダイナミック中央配置: ON",
     "dc.adBtn": "広告シールド: 有効 (2件広告を粉砕)",
     "dc.adBlocked1": "1件の悪質広告 (永連VPN) をASTエンジンで粉砕 (浄化完了)",
@@ -1538,14 +1712,14 @@
     "ad2.t2": "先着200名限定 1000 USDT枠を無料進呈 · 勝率99.8% 監査済 · 今すぐ参加",
     "ad2.link": "t.me/whale_insider_vip (無料限定パス)",
     "ad2.btn": "グループに参加",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "キーワードレーダー",
+    "kw.desc": "キーワードを追加すると、デモで一致する投稿が非表示になります。",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "無料版と Pro を比較",
+    "p.desc": "表示の調整は無料です。Pro では広告ブロック、キーワードフィルター、無制限のメディアダウンロードが使えます。",
     "p.free.name": "HORD X-Toolkit 無料版",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "無料版",
@@ -1577,29 +1751,31 @@
     "p.pro.storeLink": "ステップ1: 先にChrome拡張機能を無料インストール",
     "p.pro.cta": "ステップ2: PROライセンスを購入 ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "期間限定オファー",
+    "foot.main": "メインサイト",
+    "foot.support": "サポート",
+    "nav.companion": "英語コンパニオン",
+    "p.pro.buyoutDesc": "1 回の支払いで Pro を 1 年間利用できます。自動更新はありません。"
   },
   "ar": {
-    "nav.ad": "درع الإعلانات AST",
+    "nav.ad": "حجب إعلانات AST",
     "nav.kw": "رادار الكلمات المفتاحية",
-    "nav.center": "التوسيط الديناميكي",
+    "nav.center": "المركز الديناميكي",
     "nav.price": "عرض محدود ($9.9)",
-    "nav.buyBtn": "عرض خاص 9.9$/سنة",
-    "hero.badge": "المحرك جاهز // درع الإعلانات · رادار الكلمات · التوسيط",
-    "hero.title1": "سحق الإعلانات المزعجة. تفتيت الكلمات غير المرغوبة.",
-    "hero.title2": "تحرر من سجن 600 بكسل الضيق.",
-    "hero.desc": "تخلص تماماً من الإعلانات الترويجية المزعجة والمنشورات العشوائية. قم بإزالة الأشرطة الجانبية وافتح شاشة قراءة مركزية واسعة حتى 1400 بكسل.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.buyBtn": "عرض $9.9 سنوياً",
+    "hero.badge": "الميزات الأساسية // حجب الإعلانات · رادار الكلمات · المركز الديناميكي",
+    "hero.title1": "احذف الإعلانات. صفِّ الكلمات.",
+    "hero.title2": "حرّر مساحة قراءة 600px.",
+    "hero.desc": "احجب المنشورات المروّجة، وأخفِ الكلمات غير المرغوبة، ووسّع موجز X لتسهيل القراءة.",
+    "hero.cta": "عرض محدود — $9.9 سنوياً",
+    "hero.test": "جرّب المحاكاة المباشرة",
+    "stat.ads": "الإعلانات المتبقية",
+    "stat.kw": "دقة الرادار",
+    "stat.area": "توسيع مساحة القراءة",
+    "stat.media": "وسائط بلا فقدان",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "وسّط الموجز وأخفِ الأشرطة الجانبية",
+    "dc.desc": "استخدم عناصر التحكم أدناه لضبط عرض الموجز وتجربة حجب الإعلانات.",
     "dc.btn": "التوسيط الديناميكي: مفعل",
     "dc.adBtn": "درع الإعلانات: نشط (تم حظر إعلانين)",
     "dc.adBlocked1": "تم سحق إعلان مزعج (YongLian VPN) بواسطة محرك AST (منظف)",
@@ -1637,14 +1813,14 @@
     "ad2.t2": "أول 200 عضو يحصلون على 1000 USDT مجاناً · نسبة فوز 99.8% · انضم فوراً",
     "ad2.link": "t.me/whale_insider_vip (تصريح مجاني)",
     "ad2.btn": "انضم للغرفة",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "رادار الكلمات المفتاحية",
+    "kw.desc": "أضف كلمة مفتاحية لإخفاء المنشورات المطابقة في الموجز التجريبي.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "قارن بين الخطة المجانية وPro",
+    "p.desc": "تتيح الخطة المجانية ضبط التخطيط. وتضيف خطة Pro حجب الإعلانات وتصفية الكلمات وتنزيل الوسائط بلا حدود.",
     "p.free.name": "HORD X-Toolkit المجانية",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "النسخة المجانية",
@@ -1676,29 +1852,31 @@
     "p.pro.storeLink": "الخطوة 1: تثبيت الإضافة مجاناً من متجر Chrome أولاً",
     "p.pro.cta": "الخطوة 2: الحصول على ترخيص PRO المميز ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "عرض محدود",
+    "foot.main": "الموقع الرئيسي",
+    "foot.support": "الدعم",
+    "nav.companion": "رفيق HORD للإنجليزية",
+    "p.pro.buyoutDesc": "دفعة واحدة مقابل سنة من استخدام Pro. بدون تجديد تلقائي."
   },
   "ko": {
-    "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.ad": "AST 광고 차단",
+    "nav.kw": "키워드 레이더",
+    "nav.center": "다이내믹 센터",
+    "nav.price": "기간 한정 $9.9",
+    "nav.buyBtn": "기간 한정 $9.9/년",
+    "hero.badge": "핵심 기능 // 광고 차단 · 키워드 레이더 · 다이내믹 센터",
+    "hero.title1": "광고를 없애고 키워드를 차단하세요.",
+    "hero.title2": "600px 제약을 풀어보세요.",
+    "hero.desc": "X에서 광고 게시물을 차단하고 원치 않는 키워드를 숨기고 피드를 넓혀 읽기 편하게 만드세요.",
+    "hero.cta": "기간 한정 — $9.9 / 년",
+    "hero.test": "라이브 시뮬레이션",
+    "stat.ads": "광고 잔여율",
+    "stat.kw": "키워드 정확도",
+    "stat.area": "읽기 영역 확장",
+    "stat.media": "무손실 미디어 추출",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "사이드바를 숨기고 피드를 가운데로",
+    "dc.desc": "아래에서 피드 너비를 조절하고 광고 차단 기능을 체험해 보세요.",
     "dc.btn": "다이내믹 중앙 정렬: ON",
     "dc.adBtn": "광고 쉴드: 활성 (광고 2개 분쇄 완료)",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -1736,14 +1914,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "VIP 룸 참여",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "키워드 레이더",
+    "kw.desc": "키워드를 추가하면 데모 피드에서 일치하는 게시물이 숨겨집니다.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "무료와 Pro 비교",
+    "p.desc": "레이아웃 조절은 무료입니다. Pro는 광고 차단, 키워드 필터, 무제한 미디어 다운로드를 제공합니다.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "무료 티어",
@@ -1775,29 +1953,31 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "기간 한정 혜택",
+    "foot.main": "메인 사이트",
+    "foot.support": "지원",
+    "nav.companion": "영어 학습 도우미",
+    "p.pro.buyoutDesc": "한 번 결제하면 Pro를 1년간 이용할 수 있습니다. 자동 갱신되지 않습니다."
   },
   "es": {
     "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.kw": "Radar de palabras clave",
+    "nav.center": "Centro dinámico",
+    "nav.price": "Oferta limitada ($9.9)",
+    "nav.buyBtn": "Oferta limitada $9.9/año",
+    "hero.badge": "FUNCIONES PRINCIPALES // AD-SHIELD · RADAR · CENTRO DINÁMICO",
+    "hero.title1": "Elimina anuncios. Filtra palabras.",
+    "hero.title2": "Libera el espacio de lectura de 600px.",
+    "hero.desc": "Bloquea publicaciones patrocinadas, silencia palabras clave y amplía el feed de X para leer con más comodidad.",
+    "hero.cta": "Oferta limitada — $9.9 / año",
+    "hero.test": "Probar simulación en vivo",
+    "stat.ads": "Anuncios residuales",
+    "stat.kw": "Precisión del radar",
+    "stat.area": "Área legible ampliada",
+    "stat.media": "Medios sin pérdida",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "Centra el feed y oculta las barras laterales",
+    "dc.desc": "Ajusta el ancho del feed y prueba el bloqueo de anuncios con los controles de abajo.",
     "dc.btn": "CENTRO DINÁMICO: ON",
     "dc.adBtn": "ESCUDO DE ANUNCIOS: ACTIVO",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -1835,14 +2015,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "Unirse al Grupo",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "Radar de palabras clave",
+    "kw.desc": "Añade una palabra clave para ocultar las publicaciones que coincidan en el feed de prueba.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "Compara Gratis y Pro",
+    "p.desc": "El plan Gratis permite ajustar el diseño. Pro añade bloqueo de anuncios, filtros de palabras clave y descargas multimedia ilimitadas.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "NIVEL GRATUITO",
@@ -1874,29 +2054,31 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "Oferta limitada",
+    "foot.main": "Sitio principal",
+    "foot.support": "Soporte",
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "Un pago por un año de acceso a Pro. Sin renovación automática."
   },
   "fr": {
     "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.kw": "Radar de mots-clés",
+    "nav.center": "Centre dynamique",
+    "nav.price": "Offre limitée (9,9 $)",
+    "nav.buyBtn": "Offre limitée 9,9 $/an",
+    "hero.badge": "FONCTIONS CLÉS // AD-SHIELD · RADAR · CENTRE DYNAMIQUE",
+    "hero.title1": "Supprimez les publicités. Filtrez les mots.",
+    "hero.title2": "Libérez l’espace de lecture de 600 px.",
+    "hero.desc": "Bloquez les publications sponsorisées, filtrez les mots-clés et élargissez le fil de X pour lire plus confortablement.",
+    "hero.cta": "Offre limitée — 9,9 $ / an",
+    "hero.test": "Essayer la simulation",
+    "stat.ads": "Publicités restantes",
+    "stat.kw": "Précision du radar",
+    "stat.area": "Zone lisible étendue",
+    "stat.media": "Médias sans perte",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "Centrez le fil et masquez les barres latérales",
+    "dc.desc": "Utilisez les commandes ci-dessous pour régler la largeur du fil et tester le blocage des publicités.",
     "dc.btn": "CENTRE DYNAMIQUE: ON",
     "dc.adBtn": "BOUCLIER ANTI-PUB: ACTIF",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -1934,14 +2116,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "Rejoindre le Groupe",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "Radar de mots-clés",
+    "kw.desc": "Ajoutez un mot-clé pour masquer les publications correspondantes dans le fil de démonstration.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "Comparez les offres Gratuite et Pro",
+    "p.desc": "L’offre gratuite permet d’ajuster la mise en page. Pro ajoute le blocage des publicités, les filtres de mots-clés et les téléchargements multimédias illimités.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "OFFRE GRATUITE",
@@ -1973,29 +2155,31 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "Offre limitée",
+    "foot.main": "Site principal",
+    "foot.support": "Assistance",
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "Un paiement unique pour un an d’accès à Pro. Sans renouvellement automatique."
   },
   "de": {
     "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.kw": "Keyword-Radar",
+    "nav.center": "Dynamisches Zentrum",
+    "nav.price": "Zeitlich begrenzt ($9.9)",
+    "nav.buyBtn": "Angebot $9.9/Jahr",
+    "hero.badge": "KERNFUNKTIONEN // AD-SHIELD · KEYWORD-RADAR · DYNAMISCHES ZENTRUM",
+    "hero.title1": "Werbung entfernen. Keywords filtern.",
+    "hero.title2": "600px-Lesebereich freischalten.",
+    "hero.desc": "Blockiere Werbebeiträge, blende unerwünschte Stichwörter aus und verbreitere deinen X-Feed.",
+    "hero.cta": "Zeitlich begrenztes Angebot — $9.9 / Jahr",
+    "hero.test": "Live-Simulation testen",
+    "stat.ads": "Werbereste",
+    "stat.kw": "Keyword-Genauigkeit",
+    "stat.area": "Lesebereich erweitert",
+    "stat.media": "Medien ohne Qualitätsverlust",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "Feed zentrieren und Seitenleisten ausblenden",
+    "dc.desc": "Passe unten die Feed-Breite an und teste den Werbeblocker.",
     "dc.btn": "DYNAMISCHE ZENTRIERUNG: AN",
     "dc.adBtn": "WERBESCHILD: AKTIV",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -2033,14 +2217,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "Gruppe Beitreten",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "Keyword-Radar",
+    "kw.desc": "Füge ein Stichwort hinzu, um passende Beiträge im Demo-Feed auszublenden.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "Kostenlos und Pro vergleichen",
+    "p.desc": "Die Layout-Einstellungen sind kostenlos. Pro bietet Werbeblockierung, Stichwortfilter und unbegrenzte Mediendownloads.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "KOSTENLOSE VERSION",
@@ -2072,29 +2256,31 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "Angebot",
+    "foot.main": "Hauptseite",
+    "foot.support": "Support",
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "Einmal zahlen und Pro ein Jahr nutzen. Keine automatische Verlängerung."
   },
   "pt": {
     "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.kw": "Radar de palavras-chave",
+    "nav.center": "Centro dinâmico",
+    "nav.price": "Oferta limitada ($9.9)",
+    "nav.buyBtn": "Oferta limitada $9.9/ano",
+    "hero.badge": "RECURSOS PRINCIPAIS // AD-SHIELD · RADAR · CENTRO DINÂMICO",
+    "hero.title1": "Remova anúncios. Filtre palavras.",
+    "hero.title2": "Libere o espaço de leitura de 600px.",
+    "hero.desc": "Bloqueie publicações patrocinadas, silencie palavras-chave e amplie o feed do X para facilitar a leitura.",
+    "hero.cta": "Oferta limitada — $9.9 / ano",
+    "hero.test": "Testar simulação ao vivo",
+    "stat.ads": "Anúncios restantes",
+    "stat.kw": "Precisão do radar",
+    "stat.area": "Área legível ampliada",
+    "stat.media": "Mídia sem perdas",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "Centralize o feed e oculte as barras laterais",
+    "dc.desc": "Use os controles abaixo para ajustar a largura do feed e testar o bloqueio de anúncios.",
     "dc.btn": "CENTRO DINÂMICO: ATIVO",
     "dc.adBtn": "ESCUDO DE ANÚNCIOS: ATIVO",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -2132,14 +2318,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "Entrar no Grupo",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "Radar de palavras-chave",
+    "kw.desc": "Adicione uma palavra-chave para ocultar as publicações correspondentes no feed de demonstração.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "Compare os planos Gratuito e Pro",
+    "p.desc": "O plano Gratuito oferece ajustes de layout. O Pro adiciona bloqueio de anúncios, filtros de palavras-chave e downloads ilimitados de mídia.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "PLANO GRATUITO",
@@ -2171,29 +2357,31 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "Oferta limitada",
+    "foot.main": "Site principal",
+    "foot.support": "Suporte",
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "Pagamento único por um ano de acesso ao Pro. Sem renovação automática."
   },
   "ru": {
     "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.kw": "Радар ключевых слов",
+    "nav.center": "Динамический центр",
+    "nav.price": "Ограниченное предложение ($9.9)",
+    "nav.buyBtn": "Предложение $9.9/год",
+    "hero.badge": "ОСНОВНЫЕ ФУНКЦИИ // AD-SHIELD · РАДАР · ДИНАМИЧЕСКИЙ ЦЕНТР",
+    "hero.title1": "Уберите рекламу. Фильтруйте слова.",
+    "hero.title2": "Освободите пространство чтения 600px.",
+    "hero.desc": "Блокируйте рекламные публикации, скрывайте нежелательные слова и расширяйте ленту X для удобного чтения.",
+    "hero.cta": "Ограниченное предложение — $9.9 / год",
+    "hero.test": "Открыть симуляцию",
+    "stat.ads": "Остаток рекламы",
+    "stat.kw": "Точность радара",
+    "stat.area": "Расширение области чтения",
+    "stat.media": "Медиа без потерь",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "Расположите ленту по центру и скройте боковые панели",
+    "dc.desc": "Измените ширину ленты и проверьте блокировку рекламы с помощью элементов управления ниже.",
     "dc.btn": "ДИНАМИЧЕСКИЙ ЦЕНТР: ВКЛ",
     "dc.adBtn": "ЩИТ РЕКЛАМЫ: АКТИВЕН",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -2231,14 +2419,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "Вступить в группу",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "Радар ключевых слов",
+    "kw.desc": "Добавьте ключевое слово, чтобы скрыть подходящие публикации в демонстрационной ленте.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "Сравните бесплатный и Pro",
+    "p.desc": "В бесплатной версии можно менять компоновку. В Pro доступны блокировка рекламы, фильтры слов и неограниченные загрузки медиа.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "БЕСПЛАТНАЯ ВЕРСИЯ",
@@ -2270,29 +2458,31 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "Предложение",
+    "foot.main": "Главная",
+    "foot.support": "Поддержка",
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "Разовая оплата за год доступа к Pro. Без автопродления."
   },
   "hi": {
-    "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.ad": "AST विज्ञापन अवरोधक",
+    "nav.kw": "कीवर्ड रडार",
+    "nav.center": "डायनेमिक सेंटर",
+    "nav.price": "सीमित ऑफ़र ($9.9)",
+    "nav.buyBtn": "ऑफ़र $9.9/वर्ष",
+    "hero.badge": "मुख्य सुविधाएँ // विज्ञापन अवरोधक · कीवर्ड रडार · डायनेमिक सेंटर",
+    "hero.title1": "विज्ञापन हटाएँ। कीवर्ड फ़िल्टर करें।",
+    "hero.title2": "600px पढ़ने की सीमा हटाएँ।",
+    "hero.desc": "X पर प्रायोजित पोस्ट रोकें, अवांछित कीवर्ड छिपाएँ और आसानी से पढ़ने के लिए फ़ीड चौड़ी करें।",
+    "hero.cta": "सीमित ऑफ़र — $9.9 / वर्ष",
+    "hero.test": "लाइव सिमुलेशन आज़माएँ",
+    "stat.ads": "शेष विज्ञापन",
+    "stat.kw": "कीवर्ड सटीकता",
+    "stat.area": "पठनीय क्षेत्र विस्तार",
+    "stat.media": "लॉसलेस मीडिया",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "फ़ीड बीच में रखें और साइडबार छिपाएँ",
+    "dc.desc": "नीचे दिए नियंत्रणों से फ़ीड की चौड़ाई बदलें और विज्ञापन अवरोधक आज़माएँ।",
     "dc.btn": "डायनामिक सेंटर: ऑन",
     "dc.adBtn": "विज्ञापन शील्ड: सक्रिय",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -2330,14 +2520,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "ग्रुप में शामिल हों",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "कीवर्ड रडार",
+    "kw.desc": "डेमो फ़ीड में मिलती-जुलती पोस्ट छिपाने के लिए एक कीवर्ड जोड़ें।",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "मुफ़्त और Pro प्लान की तुलना करें",
+    "p.desc": "मुफ़्त प्लान में लेआउट नियंत्रण हैं। Pro में विज्ञापन अवरोधक, कीवर्ड फ़िल्टर और असीमित मीडिया डाउनलोड मिलते हैं।",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "मुफ़्त संस्करण",
@@ -2369,29 +2559,31 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "सीमित ऑफ़र",
+    "foot.main": "मुख्य वेबसाइट",
+    "foot.support": "सहायता",
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "एक बार भुगतान करके एक साल Pro इस्तेमाल करें। अपने आप नवीनीकरण नहीं होता।"
   },
   "it": {
     "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.kw": "Radar parole chiave",
+    "nav.center": "Centro dinamico",
+    "nav.price": "Offerta limitata ($9.9)",
+    "nav.buyBtn": "Offerta $9.9/anno",
+    "hero.badge": "FUNZIONI PRINCIPALI // AD-SHIELD · RADAR · CENTRO DINAMICO",
+    "hero.title1": "Rimuovi gli annunci. Filtra le parole.",
+    "hero.title2": "Libera lo spazio di lettura da 600px.",
+    "hero.desc": "Blocca i post sponsorizzati, silenzia le parole chiave indesiderate e allarga il feed di X per leggere meglio.",
+    "hero.cta": "Offerta limitata — $9.9 / anno",
+    "hero.test": "Prova la simulazione",
+    "stat.ads": "Annunci residui",
+    "stat.kw": "Precisione del radar",
+    "stat.area": "Area leggibile ampliata",
+    "stat.media": "Media senza perdita",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "Centra il feed e nascondi le barre laterali",
+    "dc.desc": "Usa i controlli qui sotto per regolare la larghezza del feed e provare il blocco degli annunci.",
     "dc.btn": "CENTRO DINAMICO: ON",
     "dc.adBtn": "SCUDO ANNUNCI: ATTIVO",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -2429,14 +2621,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "Unisciti al Gruppo",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "Radar delle parole chiave",
+    "kw.desc": "Aggiungi una parola chiave per nascondere i post corrispondenti nel feed dimostrativo.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "Confronta Gratis e Pro",
+    "p.desc": "Il piano Gratis offre i controlli del layout. Pro aggiunge il blocco degli annunci, i filtri per parole chiave e i download multimediali illimitati.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "LIVELLO GRATUITO",
@@ -2468,29 +2660,31 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "Offerta limitata",
+    "foot.main": "Sito principale",
+    "foot.support": "Supporto",
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "Un pagamento per un anno di accesso a Pro. Senza rinnovo automatico."
   },
   "pl": {
     "nav.ad": "AST Ad-Shield",
-    "nav.kw": "Keyword Radar",
-    "nav.center": "Dynamic Center",
-    "nav.price": "Limited Offer ($9.9)",
-    "nav.buyBtn": "Limited Offer $9.9/yr",
-    "hero.badge": "CORE WEAPONS // AD-SHIELD · KEYWORD RADAR · DYNAMIC CENTER",
-    "hero.title1": "Vaporize Ads. Shatter Keywords.",
-    "hero.title2": "Unchain The 600px Prison.",
-    "hero.desc": "Stop letting promoted ads and toxic spam ruin your timeline. Eliminate the ugly vertical sidebars of stock X and expand into an ultra-clean, centered reading sanctuary.",
-    "hero.cta": "Limited Time Offer — $9.9 / Year",
-    "hero.test": "Try Live Simulation",
-    "stat.ads": "Sponsored Ads Residual",
-    "stat.kw": "Keyword Radar Precision",
-    "stat.area": "Readable Area Expansion",
-    "stat.media": "Lossless Media Sniffer",
+    "nav.kw": "Radar słów kluczowych",
+    "nav.center": "Dynamiczne centrum",
+    "nav.price": "Oferta ograniczona ($9.9)",
+    "nav.buyBtn": "Oferta $9.9/rok",
+    "hero.badge": "NAJWAŻNIEJSZE FUNKCJE // AD-SHIELD · RADAR · DYNAMICZNE CENTRUM",
+    "hero.title1": "Usuń reklamy. Filtruj słowa.",
+    "hero.title2": "Odblokuj przestrzeń czytania 600px.",
+    "hero.desc": "Blokuj posty sponsorowane, wyciszaj zbędne słowa kluczowe i poszerzaj kanał X, by wygodniej czytać.",
+    "hero.cta": "Oferta ograniczona — $9.9 / rok",
+    "hero.test": "Wypróbuj symulację",
+    "stat.ads": "Pozostałe reklamy",
+    "stat.kw": "Precyzja radaru",
+    "stat.area": "Większy obszar czytania",
+    "stat.media": "Media bez utraty jakości",
     "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
-    "dc.title": "Dynamic Centering: Eliminate Ugly Sidebars",
-    "dc.desc": "Official X traps your reading in a tiny 600px slot between two massive vertical clutter bars. Click below to experience instant uncluttering and maximum centered reading.",
+    "dc.title": "Wyśrodkuj kanał i ukryj panele boczne",
+    "dc.desc": "Użyj poniższych elementów sterujących, by zmienić szerokość kanału i przetestować blokowanie reklam.",
     "dc.btn": "DYNAMICZNE CENTROWANIE: WŁ",
     "dc.adBtn": "TARCZA REKLAM: AKTYWNA",
     "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
@@ -2528,14 +2722,14 @@
     "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
     "ad2.link": "t.me/whale_insider_vip (Free Pass)",
     "ad2.btn": "Dołącz do Grupy",
-    "kw.title": "Keyword Vaporizer Radar",
-    "kw.desc": "Target unwanted keywords. Watch matching posts get shattered and eliminated in real-time.",
+    "kw.title": "Radar słów kluczowych",
+    "kw.desc": "Dodaj słowo kluczowe, aby ukryć pasujące posty w kanale demonstracyjnym.",
     "kw.addBtn": "SHATTER KEYWORD",
     "kw.presets": "CLICK TARGETS:",
     "kw.active": "ACTIVE RULES:",
     "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
-    "p.title": "Simple, Transparent Pricing",
-    "p.desc": "Experience foundational layout freedom for free, or unlock the full commercial ad-vaporizer weapon with Pro.",
+    "p.title": "Porównaj plan darmowy i Pro",
+    "p.desc": "Plan darmowy pozwala zmieniać układ. Pro zapewnia blokowanie reklam, filtry słów kluczowych i pobieranie multimediów bez limitu.",
     "p.free.name": "HORD X-Toolkit Free",
     "p.free.sub": "Essential Reading & Layout Freedom",
     "p.free.badge": "WERSJA DARMOWA",
@@ -2567,9 +2761,11 @@
     "p.pro.storeLink": "Step 1: Install Chrome Extension First",
     "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
     "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
-    "foot.buy": "Limited Offer",
-    "foot.main": "Main Website",
-    "foot.support": "Support"
+    "foot.buy": "Oferta ograniczona",
+    "foot.main": "Strona główna",
+    "foot.support": "Pomoc",
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "Jednorazowa płatność za rok dostępu do Pro. Bez automatycznego odnowienia."
   }
 };
 
@@ -2622,8 +2818,9 @@
     }
 
     function switchLanguage(langCode) {
-      currentSelectedLang = langCode;
       const targetLangMeta = supportedLanguages.find(l => l.code === langCode) || supportedLanguages[0];
+      langCode = currentSelectedLang = targetLangMeta.code;
+      rootEl.lang = langCode;
       if (currentLangLabel) currentLangLabel.textContent = targetLangMeta.label;
 
       if (langCode === 'ar') {
@@ -2660,7 +2857,8 @@
         opt.innerHTML = `<span>${item.label}</span><span class="text-[10px] text-slate-500 font-mono">${item.code}</span>`;
         opt.onclick = () => {
           switchLanguage(item.code);
-          langDropdownMenu.classList.add('hidden');
+          setLanguageMenuOpen(false);
+          langDropdownBtn.focus();
         };
         langDropdownMenu.appendChild(opt);
       });
@@ -2910,16 +3108,28 @@
     }
 
     // --- Wire Up Event Listeners ---
+    function setLanguageMenuOpen(open) {
+      langDropdownMenu.classList.toggle('hidden', !open);
+      langDropdownBtn.setAttribute('aria-expanded', String(open));
+    }
+
     if (langDropdownBtn) {
       langDropdownBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (langDropdownMenu) langDropdownMenu.classList.toggle('hidden');
+        setLanguageMenuOpen(langDropdownMenu.classList.contains('hidden'));
       });
     }
 
     document.addEventListener('click', (e) => {
       if (langDropdownMenu && langDropdownBtn && e && e.target && !langDropdownMenu.contains(e.target) && !langDropdownBtn.contains(e.target)) {
-        langDropdownMenu.classList.add('hidden');
+        setLanguageMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && langDropdownBtn.getAttribute('aria-expanded') === 'true') {
+        setLanguageMenuOpen(false);
+        langDropdownBtn.focus();
       }
     });
 
