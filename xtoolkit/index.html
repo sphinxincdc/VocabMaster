@@ -240,7 +240,7 @@
         
         <!-- 14 种语言下拉菜单 -->
         <div class="relative">
-          <button id="langDropdownBtn" type="button" class="h-9 px-3 rounded-xl border border-white/10 light:border-slate-300 text-xs font-mono text-slate-200 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center gap-1.5" title="Switch language" aria-controls="langDropdownMenu" aria-expanded="false">
+          <button id="langDropdownBtn" type="button" class="h-9 px-3 rounded-xl border border-white/10 light:border-slate-300 text-xs font-mono text-slate-200 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center gap-1.5" title="Switch language" data-i18n-title="ui.language" aria-controls="langDropdownMenu" aria-expanded="false">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="currentLangLabel">English</span>
             <svg class="w-3 h-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -251,7 +251,7 @@
         </div>
 
         <!-- 主题切换 (纯 SVG 太阳与月亮) -->
-        <button id="themeToggleBtn" type="button" class="h-9 w-9 rounded-xl border border-white/10 light:border-slate-300 text-slate-300 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center justify-center" title="Toggle Theme">
+        <button id="themeToggleBtn" type="button" class="h-9 w-9 rounded-xl border border-white/10 light:border-slate-300 text-slate-300 light:text-slate-700 hover:text-white light:hover:text-black hover:bg-white/5 light:hover:bg-slate-100 transition flex items-center justify-center" title="Toggle Theme" data-i18n-title="ui.theme">
           <svg class="w-4 h-4 dark:hidden text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           <svg class="w-4 h-4 hidden dark:inline text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -311,7 +311,7 @@
         <div class="text-[11px] text-slate-400 light:text-slate-500 mt-1 uppercase" data-i18n="stat.area">Readable Area Expansion</div>
       </div>
       <div class="geek-panel rounded-2xl p-4 text-center">
-        <div class="text-2xl sm:text-3xl font-extrabold text-white light:text-slate-900">4K RAW</div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-white light:text-slate-900" data-i18n="stat.raw">4K original</div>
         <div class="text-[11px] text-slate-400 light:text-slate-500 mt-1 uppercase" data-i18n="stat.media">Lossless Media Sniffer</div>
       </div>
     </div>
@@ -325,7 +325,7 @@
     <div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-4 mb-6">
       <div>
         <div class="flex items-center gap-2 mb-1">
-          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-cyan/20 text-brand-cyan light:bg-blue-100 light:text-brand-blue uppercase">
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-cyan/20 text-brand-cyan light:bg-blue-100 light:text-brand-blue uppercase" data-i18n="dc.section">
             LAYOUT REVOLUTION
           </span>
           <span class="text-xs font-mono text-slate-400 light:text-slate-500" data-i18n="dc.badge">
@@ -380,17 +380,17 @@
 
         <!-- 4 档常用宽度预设按钮 -->
         <div class="flex items-center flex-wrap gap-2 text-[11px]">
-          <span class="text-slate-500 mr-1 hidden sm:inline">PRESETS:</span>
-          <button type="button" onclick="setFeedWidth(600)" class="width-preset-btn px-2.5 py-1 rounded-lg border border-white/10 light:border-slate-300 hover:bg-white/10 light:hover:bg-slate-200 text-slate-400 transition" data-w="600">
+          <span class="text-slate-500 mr-1 hidden sm:inline" data-i18n="sim.presets">PRESETS:</span>
+          <button type="button" onclick="setFeedWidth(600)" class="width-preset-btn px-2.5 py-1 rounded-lg border border-white/10 light:border-slate-300 hover:bg-white/10 light:hover:bg-slate-200 text-slate-400 transition" data-w="600" data-i18n="sim.stockWidth">
             600px (Stock X)
           </button>
-          <button type="button" onclick="setFeedWidth(850)" class="width-preset-btn px-2.5 py-1 rounded-lg border border-white/10 light:border-slate-300 hover:bg-white/10 light:hover:bg-slate-200 text-slate-400 transition" data-w="850">
+          <button type="button" onclick="setFeedWidth(850)" class="width-preset-btn px-2.5 py-1 rounded-lg border border-white/10 light:border-slate-300 hover:bg-white/10 light:hover:bg-slate-200 text-slate-400 transition" data-w="850" data-i18n="sim.balanced">
             850px (Balanced)
           </button>
-          <button type="button" onclick="setFeedWidth(1050)" class="width-preset-btn px-2.5 py-1 rounded-lg border border-brand-cyan/40 bg-brand-cyan/20 text-brand-cyan light:bg-blue-100 light:text-brand-blue font-bold transition" data-w="1050">
+          <button type="button" onclick="setFeedWidth(1050)" class="width-preset-btn px-2.5 py-1 rounded-lg border border-brand-cyan/40 bg-brand-cyan/20 text-brand-cyan light:bg-blue-100 light:text-brand-blue font-bold transition" data-w="1050" data-i18n="sim.wide">
             1050px (Widescreen)
           </button>
-          <button type="button" onclick="setFeedWidth(1300)" class="width-preset-btn px-2.5 py-1 rounded-lg border border-white/10 light:border-slate-300 hover:bg-white/10 light:hover:bg-slate-200 text-slate-400 transition" data-w="1300">
+          <button type="button" onclick="setFeedWidth(1300)" class="width-preset-btn px-2.5 py-1 rounded-lg border border-white/10 light:border-slate-300 hover:bg-white/10 light:hover:bg-slate-200 text-slate-400 transition" data-w="1300" data-i18n="sim.ultrawide">
             1300px (Ultrawide)
           </button>
         </div>
@@ -407,7 +407,7 @@
           <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span class="text-slate-400 light:text-slate-600 ml-2 font-mono text-[11px]">x.com/home // simulated viewport</span>
+          <span class="text-slate-400 light:text-slate-600 ml-2 font-mono text-[11px]" data-i18n="sim.viewport">x.com/home // simulated viewport</span>
         </div>
         <div id="layoutStatusPill" class="text-brand-cyan light:text-brand-blue font-bold">
           HORD MODE: SIDEBARS COLLAPSED · FEED CENTERED &amp; EXPANDED
@@ -421,7 +421,7 @@
         <div id="stockLeftSidebar" class="layout-transition shrink-0 border-r border-white/10 light:border-slate-200 pr-4 w-60 space-y-3 font-sans text-xs">
           <div class="text-rose-400 font-mono text-[10px] font-bold pb-2 border-b border-white/10 light:border-slate-200 flex items-center justify-between">
             <span data-i18n="col.leftTag">[LEFT CLUTTER COLUMN]</span>
-            <span class="text-[9px] px-1 rounded bg-rose-500/10">STOCK X</span>
+            <span class="text-[9px] px-1 rounded bg-rose-500/10" data-i18n="sim.stock">STOCK X</span>
           </div>
           <div class="space-y-1.5 text-slate-300 light:text-slate-700 font-medium">
             <div class="p-2 rounded-xl bg-white/5 light:bg-slate-100 flex items-center gap-3">
@@ -476,26 +476,24 @@
                   <div class="flex items-center gap-1.5">
                     <span class="font-bold text-sm text-white light:text-slate-900">Elon Musk</span>
                     <svg class="w-4 h-4 text-brand-blue" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                    <span class="text-xs text-slate-400 light:text-slate-500 font-mono">@elonmusk · 3h</span>
+                    <span class="text-xs text-slate-400 light:text-slate-500 font-mono"><bdi>@elonmusk</bdi> · <span data-demo-age="-3" data-demo-unit="hour">3h</span></span>
                   </div>
-                  <span class="text-brand-cyan light:text-brand-blue text-[10px] font-mono font-bold">
+                  <span class="text-brand-cyan light:text-brand-blue text-[10px] font-mono font-bold" data-i18n="sim.expanded">
                     WIDESCREEN EXPANDED
                   </span>
                 </div>
-                <p id="elonTweetContent" class="mt-2 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans">
-                  Going to Mars is not about escaping Earth, it is about making life multiplanetary and consciousness eternal. Starship booster catch was incredible!
-                </p>
+                <p id="elonTweetContent" class="mt-2 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" data-i18n="elonTweet">Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.</p>
                 <!-- 配图 1: SpaceX 星舰发射真实大图 -->
                 <div class="mt-3 rounded-2xl overflow-hidden border border-white/10 light:border-slate-200 bg-black relative group">
-                  <img src="/assets/toolkit/feed_elon_starship.jpg" alt="SpaceX Starship Flight Test" class="w-full h-52 sm:h-64 object-cover" />
+                  <img src="/assets/toolkit/feed_elon_starship.jpg" alt="SpaceX Starship Flight Test" data-i18n-alt="sim.altStarship" class="w-full h-52 sm:h-64 object-cover" />
                   <div class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md text-[10px] font-mono text-brand-cyan flex items-center gap-1 border border-white/10">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>4K Raw Asset · 3840x2160</span>
+                    <span data-i18n="sim.raw">4K Raw Asset · 3840x2160</span>
                   </div>
                 </div>
 
-                <div class="mt-3 flex items-center gap-6 text-xs text-slate-400 light:text-slate-500 font-mono">
-                  <span>18.4K Replies</span> <span>52.8K Reposts</span> <span>410K Likes</span> <span>32.5M Views</span>
+                <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-slate-400 light:text-slate-500 font-mono">
+                  <span>18.4K <span data-i18n="sim.replies">Replies</span></span> <span>52.8K <span data-i18n="sim.reposts">Reposts</span></span> <span>410K <span data-i18n="sim.likes">Likes</span></span> <span>32.5M <span data-i18n="sim.views">Views</span></span>
                 </div>
               </div>
             </div>
@@ -547,7 +545,7 @@
 
                 <!-- 紧凑高度真实大图 (高度自适应不超过 150px) -->
                 <div class="mt-2 rounded-xl overflow-hidden border border-amber-500/40 bg-black relative group shadow-sm">
-                  <img src="/assets/toolkit/feed_ad_ugly_vpn.jpg" alt="永连VPN 恶劣骚扰广告真实截图" class="w-full h-32 sm:h-36 object-cover object-top" />
+                  <img src="/assets/toolkit/feed_ad_ugly_vpn.jpg" alt="永连VPN 恶劣骚扰广告真实截图" data-i18n-alt="sim.altAd" class="w-full h-32 sm:h-36 object-cover object-top" />
                   <div class="p-2 bg-slate-950/95 light:bg-slate-900 flex items-center justify-between border-t border-amber-500/30">
                     <span class="text-[10px] sm:text-xs font-bold text-amber-300 font-mono truncate" data-i18n="ad1.bannerText">永连加速器 · 线路180 · 节点已连接 · 低至2毛/天</span>
                     <button class="px-2.5 py-0.5 rounded bg-amber-400 text-black font-extrabold font-mono text-[10px] shrink-0" data-i18n="ad1.btn">点击安装</button>
@@ -587,26 +585,24 @@
                   <div class="flex items-center gap-1.5">
                     <span class="font-bold text-sm text-white light:text-slate-900">Cristiano Ronaldo</span>
                     <svg class="w-4 h-4 text-brand-blue" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                    <span class="text-xs text-slate-400 light:text-slate-500 font-mono">@Cristiano · 5h</span>
+                    <span class="text-xs text-slate-400 light:text-slate-500 font-mono"><bdi>@Cristiano</bdi> · <span data-demo-age="-5" data-demo-unit="hour">5h</span></span>
                   </div>
-                  <span class="text-brand-cyan light:text-brand-blue text-[10px] font-mono font-bold">
+                  <span class="text-brand-cyan light:text-brand-blue text-[10px] font-mono font-bold" data-i18n="sim.athlete">
                     VERIFIED ATHLETE
                   </span>
                 </div>
-                <p id="ronaldoTweetContent" class="mt-2 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans">
-                  Great team victory tonight! The hard work never stops. 7 is not just a number, it's a relentless mindset. Thank you to all fans worldwide! #CR7
-                </p>
+                <p id="ronaldoTweetContent" class="mt-2 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" data-i18n="ronaldoTweet">So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi</p>
                 <!-- 配图 2: C 罗经典庆祝姿态真实大图 -->
                 <div class="mt-3 rounded-2xl overflow-hidden border border-white/10 light:border-slate-200 bg-black relative group">
-                  <img src="/assets/toolkit/feed_cr7_messi_hug.jpg" alt="Cristiano Ronaldo and Lionel Messi historic embrace" class="w-full h-52 sm:h-64 object-cover" />
+                  <img src="/assets/toolkit/feed_cr7_messi_hug.jpg" alt="Cristiano Ronaldo and Lionel Messi historic embrace" data-i18n-alt="sim.altEmbrace" class="w-full h-52 sm:h-64 object-cover" />
                   <div class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md text-[10px] font-mono text-brand-cyan flex items-center gap-1 border border-white/10">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>HISTORIC EMBRACE · 4K RAW ASSET</span>
+                    <span data-i18n="sim.embrace">HISTORIC EMBRACE · 4K RAW ASSET</span>
                   </div>
                 </div>
 
-                <div class="mt-3 flex items-center gap-6 text-xs text-slate-400 light:text-slate-500 font-mono">
-                  <span>24.1K Replies</span> <span>68.3K Reposts</span> <span>890K Likes</span> <span>45.2M Views</span>
+                <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-slate-400 light:text-slate-500 font-mono">
+                  <span>24.1K <span data-i18n="sim.replies">Replies</span></span> <span>68.3K <span data-i18n="sim.reposts">Reposts</span></span> <span>890K <span data-i18n="sim.likes">Likes</span></span> <span>45.2M <span data-i18n="sim.views">Views</span></span>
                 </div>
               </div>
             </div>
@@ -680,25 +676,23 @@
                   <div class="flex items-center gap-1.5">
                     <span class="font-bold text-sm text-white light:text-slate-900">NASA Webb Telescope</span>
                     <svg class="w-4 h-4 text-brand-blue" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                    <span class="text-xs text-slate-400 light:text-slate-500 font-mono">@NASAWebb · 8h</span>
+                    <span class="text-xs text-slate-400 light:text-slate-500 font-mono"><bdi>@NASAWebb</bdi> · <span data-demo-age="-8" data-demo-unit="hour">8h</span></span>
                   </div>
-                  <span class="text-brand-cyan light:text-brand-blue text-[10px] font-mono font-bold">
+                  <span class="text-brand-cyan light:text-brand-blue text-[10px] font-mono font-bold" data-i18n="sim.telescope">
                     SPACE TELESCOPE
                   </span>
                 </div>
-                <p id="nasaTweetContent" class="mt-2 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans">
-                  Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.
-                </p>
+                <p id="nasaTweetContent" class="mt-2 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" data-i18n="nasaTweet">Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.</p>
                 <!-- 配图 3: NASA 深空星云真实大图 -->
                 <div class="mt-3 rounded-2xl overflow-hidden border border-white/10 light:border-slate-200 bg-black relative group">
-                  <img src="/assets/toolkit/feed_nasa_cosmos.jpg" alt="Deep Cosmic Nebula Discovery" class="w-full h-52 sm:h-64 object-cover" />
+                  <img src="/assets/toolkit/feed_nasa_cosmos.jpg" alt="Deep Cosmic Nebula Discovery" data-i18n-alt="sim.altNebula" class="w-full h-52 sm:h-64 object-cover" />
                   <div class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md text-[10px] font-mono text-brand-cyan flex items-center gap-1 border border-white/10">
                     <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>Webb NIRCam 4K RAW</span>
+                    <span data-i18n="sim.webb">Webb NIRCam 4K RAW</span>
                   </div>
                 </div>
-                <div class="mt-3 flex items-center gap-6 text-xs text-slate-400 light:text-slate-500 font-mono">
-                  <span>9.2K Replies</span> <span>31.4K Reposts</span> <span>188K Likes</span> <span>14.8M Views</span>
+                <div class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-slate-400 light:text-slate-500 font-mono">
+                  <span>9.2K <span data-i18n="sim.replies">Replies</span></span> <span>31.4K <span data-i18n="sim.reposts">Reposts</span></span> <span>188K <span data-i18n="sim.likes">Likes</span></span> <span>14.8M <span data-i18n="sim.views">Views</span></span>
                 </div>
               </div>
             </div>
@@ -713,10 +707,10 @@
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="font-bold text-sm text-white light:text-slate-900">Rust System Group</span>
-                  <span class="text-xs text-slate-400 light:text-slate-500 font-mono">@rust_sys · 10h</span>
+                  <span class="text-xs text-slate-400 light:text-slate-500 font-mono"><bdi>@rust_sys</bdi> · <span data-demo-age="-10" data-demo-unit="hour">10h</span></span>
                 </div>
                 <p class="mt-2 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans">
-                  Dynamic center layout and AST ad shielding transforms X into an engineer-friendly Substack. Maximum readability without noise.
+                  <span data-i18n="sim.rustPost">Feed centering and AST ad blocking make X easier to read by reducing clutter.</span>
                 </p>
               </div>
             </div>
@@ -728,7 +722,7 @@
         <div id="stockRightSidebar" class="layout-transition shrink-0 border-l border-white/10 light:border-slate-200 pl-4 w-72 space-y-3 font-sans text-xs">
           <div class="text-rose-400 font-mono text-[10px] font-bold pb-2 border-b border-white/10 light:border-slate-200 flex items-center justify-between">
             <span data-i18n="col.rightTag">[RIGHT CLUTTER COLUMN]</span>
-            <span class="text-[9px] px-1 rounded bg-rose-500/10">STOCK X</span>
+            <span class="text-[9px] px-1 rounded bg-rose-500/10" data-i18n="sim.stock">STOCK X</span>
           </div>
 
           <div class="p-3 rounded-2xl bg-white/5 light:bg-slate-100 border border-white/5 space-y-1.5">
@@ -742,18 +736,18 @@
           <div class="p-3 rounded-2xl bg-white/5 light:bg-slate-100 border border-white/5 space-y-2">
             <div class="font-bold text-white light:text-slate-900" data-i18n="col.trends">Trends for you</div>
             <div class="text-[11px] text-slate-400">
-              <div class="text-[10px] text-slate-500">Trending in Technology</div>
-              <div class="font-bold text-slate-300 light:text-slate-700">SpaceX Starship Booster Catch</div>
+              <div class="text-[10px] text-slate-500" data-i18n="sim.technology">Trending in Technology</div>
+              <div class="font-bold text-slate-300 light:text-slate-700" data-i18n="sim.starship">SpaceX Starship Booster Catch</div>
             </div>
             <div class="text-[11px] text-slate-400">
-              <div class="text-[10px] text-slate-500">Trending Worldwide</div>
-              <div class="font-bold text-slate-300 light:text-slate-700">UEFA Champions League Highlights</div>
+              <div class="text-[10px] text-slate-500" data-i18n="sim.worldwide">Trending Worldwide</div>
+              <div class="font-bold text-slate-300 light:text-slate-700" data-i18n="sim.uefa">UEFA Champions League Highlights</div>
             </div>
           </div>
 
           <div class="p-3 rounded-2xl bg-white/5 light:bg-slate-100 border border-white/5 space-y-1.5">
             <div class="flex items-center justify-between font-bold text-slate-300 light:text-slate-800 text-[11px]">
-              <span>NBA Sports Scores (Clutter)</span>
+              <span data-i18n="sim.nba">NBA Sports Scores (Clutter)</span>
               <svg class="w-3.5 h-3.5 text-slate-500 cursor-pointer hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </div>
             <div class="flex items-center justify-between text-[11px] text-slate-400">
@@ -818,7 +812,7 @@
 <section id="keyword-radar-focus" class="relative z-10 py-16 border-t border-white/10 light:border-slate-200 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
     
     <div class="text-center max-w-2xl mx-auto mb-8">
-      <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-crimson/20 text-brand-crimson border border-brand-crimson/30 uppercase">
+      <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-crimson/20 text-brand-crimson border border-brand-crimson/30 uppercase" data-i18n="kw.section">
         CORE FILTER WEAPON
       </span>
       <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-white light:text-slate-900 font-sans" data-i18n="kw.title">
@@ -834,7 +828,7 @@
       <div class="flex flex-col sm:flex-row items-center gap-3">
         <div class="relative flex-1 w-full">
           <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
-          <input id="radarKeywordInput" type="text" placeholder="Type keyword to shatter (e.g. giveaway, scam, gossip, spoil)..."
+          <input id="radarKeywordInput" type="text" placeholder="Type keyword to shatter (e.g. giveaway, scam, gossip, spoil)..." data-i18n-placeholder="kw.placeholder"
                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 light:bg-slate-100 border border-white/10 light:border-slate-300 text-white light:text-black font-mono text-xs sm:text-sm focus:outline-none focus:border-brand-blue transition" />
         </div>
         <button id="addRadarWordBtn" type="button" class="w-full sm:w-auto h-10 px-5 rounded-xl bg-brand-crimson hover:bg-red-600 text-white font-mono font-bold text-xs uppercase transition shadow-sm flex items-center justify-center gap-1.5">
@@ -846,18 +840,18 @@
       <div class="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs">
         <span class="text-slate-400 light:text-slate-500" data-i18n="kw.presets">CLICK TARGETS:</span>
         <button onclick="applyPresetWord('giveaway')" class="px-2.5 py-1 rounded-lg bg-white/5 light:bg-slate-100 hover:bg-white/10 light:hover:bg-slate-200 text-slate-300 light:text-slate-700 border border-white/5 light:border-slate-200 transition">
-          + giveaway
+          + <span data-keyword="giveaway">giveaway</span>
         </button>
         <button onclick="applyPresetWord('scam')" class="px-2.5 py-1 rounded-lg bg-white/5 light:bg-slate-100 hover:bg-white/10 light:hover:bg-slate-200 text-slate-300 light:text-slate-700 border border-white/5 light:border-slate-200 transition">
-          + scam
+          + <span data-keyword="scam">scam</span>
         </button>
         <button onclick="applyPresetWord('spoilers')" class="px-2.5 py-1 rounded-lg bg-white/5 light:bg-slate-100 hover:bg-white/10 light:hover:bg-slate-200 text-slate-300 light:text-slate-700 border border-white/5 light:border-slate-200 transition">
-          + spoilers
+          + <span data-keyword="spoilers">spoilers</span>
         </button>
         <button onclick="applyPresetWord('drama')" class="px-2.5 py-1 rounded-lg bg-white/5 light:bg-slate-100 hover:bg-white/10 light:hover:bg-slate-200 text-slate-300 light:text-slate-700 border border-white/5 light:border-slate-200 transition">
-          + drama
+          + <span data-keyword="drama">drama</span>
         </button>
-        <button onclick="resetRadarKeywords()" class="ml-auto text-rose-500 hover:underline text-[11px]">
+        <button onclick="resetRadarKeywords()" class="ml-auto text-rose-500 hover:underline text-[11px]" data-i18n="kw.reset">
           Reset All Targets
         </button>
       </div>
@@ -874,7 +868,7 @@
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10 light:border-slate-200 font-mono text-xs">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-brand-crimson animate-pulse"></span>
-          <span class="text-white light:text-slate-900 font-bold">RADAR LIVE FEED STREAM</span>
+          <span class="text-white light:text-slate-900 font-bold" data-i18n="kw.stream">RADAR LIVE FEED STREAM</span>
         </div>
         <div id="shatteredFeedCounter" class="text-slate-400 light:text-slate-500">
           0 TWEETS MUTED
@@ -890,13 +884,11 @@
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-white light:text-slate-900">Tech Prize Giveaway Bot</span>
-                <span class="text-xs text-slate-400 light:text-slate-500 font-mono">@daily_giveaways · 12m</span>
+                <span class="font-bold text-sm text-white light:text-slate-900" data-i18n="kw.giveawayBot">Tech Prize Giveaway Bot</span>
+                <span class="text-xs text-slate-400 light:text-slate-500 font-mono"><bdi>@daily_giveaways</bdi> · <span data-demo-age="-12" data-demo-unit="minute">12m</span></span>
               </div>
-              <p class="mt-1.5 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" id="kwTweet1Content">
-                HUGE TECH <span class="text-pink-400 font-bold">GIVEAWAY</span>! Repost and tag 3 friends to win a brand new 4K monitor and $500 gift cards!
-              </p>
-              <div class="mt-2 text-[10px] text-slate-500 font-mono">Matched: giveaway, scam</div>
+              <p class="mt-1.5 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" id="kwTweet1Content" data-i18n="kw.giveawayPost">Huge tech giveaway! Repost and tag three friends for a chance to win a new 4K monitor and $500 in gift cards.</p>
+              <div class="mt-2 text-[10px] text-slate-500 font-mono"><span data-keyword-match="giveaway scam">Matched: giveaway, scam</span></div>
             </div>
           </div>
         </div>
@@ -910,12 +902,10 @@
               <div class="flex items-center gap-1.5">
                 <span class="font-bold text-sm text-white light:text-slate-900">Taylor Swift</span>
                 <svg class="w-4 h-4 text-brand-blue" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                <span class="text-xs text-slate-400 light:text-slate-500 font-mono">@taylorswift13 · 1d</span>
+                <span class="text-xs text-slate-400 light:text-slate-500 font-mono"><bdi>@taylorswift13</bdi> · <span data-demo-age="-1" data-demo-unit="day">1d</span></span>
               </div>
-              <p class="mt-1.5 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" id="taylorTweetContent">
-                The Eras Tour was pure magic! Thank you all for singing every single bridge at the top of your lungs with me!
-              </p>
-              <div class="mt-2 text-[10px] text-brand-emerald font-mono"><svg class="w-3 h-3 text-brand-emerald inline-block mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>High signal-to-noise content</div>
+              <p class="mt-1.5 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" id="taylorTweetContent" data-i18n="kw.taylorPost">The Eras Tour was pure magic! Thank you for singing every bridge at the top of your lungs with me!</p>
+              <div class="mt-2 text-[10px] text-brand-emerald font-mono"><svg class="w-3 h-3 text-brand-emerald inline-block mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="kw.clean">High signal-to-noise content</span></div>
             </div>
           </div>
         </div>
@@ -927,13 +917,11 @@
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-white light:text-slate-900">Hollywood Gossip Wire</span>
-                <span class="text-xs text-slate-400 light:text-slate-500 font-mono">@celeb_spoilers · 40m</span>
+                <span class="font-bold text-sm text-white light:text-slate-900" data-i18n="kw.gossipWire">Hollywood Gossip Wire</span>
+                <span class="text-xs text-slate-400 light:text-slate-500 font-mono"><bdi>@celeb_spoilers</bdi> · <span data-demo-age="-40" data-demo-unit="minute">40m</span></span>
               </div>
-              <p class="mt-1.5 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" id="kwTweet3Content">
-                Unbelievable celebrity <span class="text-amber-400 font-bold">drama</span> behind the scenes! Full season finale <span class="text-amber-400 font-bold">spoilers</span> leaked online...
-              </p>
-              <div class="mt-2 text-[10px] text-slate-500 font-mono">Matched: drama, spoilers</div>
+              <p class="mt-1.5 text-sm text-slate-200 light:text-slate-800 leading-relaxed font-sans" id="kwTweet3Content" data-i18n="kw.dramaPost">Unbelievable celebrity drama behind the scenes! Spoilers for the season finale leaked online.</p>
+              <div class="mt-2 text-[10px] text-slate-500 font-mono"><span data-keyword-match="drama spoilers">Matched: drama, spoilers</span></div>
             </div>
           </div>
         </div>
@@ -986,14 +974,14 @@
               <span class="text-4xl font-extrabold font-sans text-slate-900 dark:text-white" data-i18n="p.free.price">$0</span>
               <span class="text-xs text-slate-500 dark:text-slate-400 font-mono" data-i18n="p.free.period">Free Forever</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-1">
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-1" data-i18n="p.free.note">
               No credit card required. Install directly from Chrome Web Store.
             </p>
           </div>
 
           <!-- 权益列表 -->
           <div class="space-y-3 font-mono text-xs">
-            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider" data-i18n="p.free.included">
               INCLUDED CAPABILITIES:
             </div>
             
@@ -1090,7 +1078,7 @@
           <div class="space-y-3 font-mono text-xs">
             <div class="text-[11px] font-bold text-blue-600 dark:text-brand-cyan uppercase tracking-wider flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>ALL UNLOCKED PRO CAPABILITIES:</span>
+              <span data-i18n="p.pro.included">ALL UNLOCKED PRO CAPABILITIES:</span>
             </div>
 
             <div class="flex items-center gap-2.5 text-slate-800 dark:text-slate-100 font-bold">
@@ -1172,7 +1160,7 @@
         <a href="../index.html" class="hover:text-brand-cyan light:hover:text-brand-blue transition" data-i18n="foot.main">Main Website</a>
         <a href="mailto:andyfreeman0919@gmail.com" class="hover:text-brand-cyan light:hover:text-brand-blue transition" data-i18n="foot.support">Support</a>
       </div>
-      <div>© 2026 HORD Ecosystem · All rights reserved</div>
+      <div data-i18n="foot.rights">© 2026 HORD Ecosystem · All rights reserved</div>
     </div>
   </footer>
 
@@ -1370,18 +1358,18 @@
     "stat.kw": "Keyword Radar Precision",
     "stat.area": "Readable Area Expansion",
     "stat.media": "Lossless Media Sniffer",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "Standard X vs HORD Dynamic Center",
     "dc.title": "Center your feed and hide sidebars",
     "dc.desc": "Try the controls below to adjust the feed width and see the ad blocker in action.",
-    "dc.btn": "DYNAMIC CENTER: ON",
-    "dc.adBtn": "AD-SHIELD: ACTIVE (2 ADS VAPORIZED)",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
+    "dc.btn": "Dynamic Center on",
+    "dc.adBtn": "Ad-Shield on: 2 ads blocked",
+    "dc.adBlocked1": "AST blocked the YongLian VPN ad.",
+    "dc.adBlocked2": "AST blocked the Telegram VIP spam ad.",
     "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
-    "ad.guideHint": "Obnoxious promoted ad detected! Tap button to cleanse feed →",
-    "ad.guideBtn": "Vaporize All Ads · Clean View",
-    "ad.quickPurge": "Purge Ad",
+    "dc.vaporizeAdBtn": "Block with AST Ad-Shield",
+    "ad.guideHint": "Promoted post detected. Use the button to block ads.",
+    "ad.guideBtn": "Block all ads",
+    "ad.quickPurge": "Block ad",
     "sim.widthLabel": "FEED WIDTH SLIDER:",
     "col.leftTag": "[LEFT CLUTTER COLUMN]",
     "col.home": "Home",
@@ -1412,14 +1400,14 @@
     "ad2.btn": "Join VIP Room",
     "kw.title": "Keyword Radar",
     "kw.desc": "Add a keyword to see matching posts disappear from the demo feed.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "Add keyword",
+    "kw.presets": "Suggested keywords:",
+    "kw.active": "Active filters:",
+    "p.tag": "Plans and features",
     "p.title": "Compare Free and Pro",
     "p.desc": "Start with the free layout controls. Pro adds ad blocking, keyword filters and unlimited media downloads.",
     "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.sub": "Reading and layout tools",
     "p.free.badge": "FREE TIER",
     "p.free.price": "$0",
     "p.free.period": "Free Forever",
@@ -1432,9 +1420,9 @@
     "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
     "p.free.cta": "Add to Chrome - Free",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
+    "p.pro.sub": "All Pro features",
     "p.pro.badge": "FLAGSHIP PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.buyout": "ONE YEAR OF ACCESS",
     "p.pro.price": "$9.9",
     "p.pro.period": "/ year (~¥69)",
     "p.pro.strike": "$19.9 / year",
@@ -1452,11 +1440,70 @@
     "foot.buy": "Limited Offer",
     "foot.main": "Main Website",
     "foot.support": "Support",
-    "p.pro.buyoutDesc": "One payment for one year of Pro access. No automatic renewal."
+    "p.pro.buyoutDesc": "One payment for one year of Pro access. No automatic renewal.",
+    "dc.section": "LAYOUT REVOLUTION",
+    "sim.presets": "PRESETS:",
+    "sim.stockWidth": "600 px (Standard X)",
+    "sim.balanced": "850 px (Balanced)",
+    "sim.wide": "1050 px (Widescreen)",
+    "sim.ultrawide": "1300 px (Ultrawide)",
+    "sim.viewport": "x.com/home // simulated viewport",
+    "sim.stock": "Standard X",
+    "sim.expanded": "WIDESCREEN EXPANDED",
+    "sim.athlete": "VERIFIED ATHLETE",
+    "sim.telescope": "SPACE TELESCOPE",
+    "sim.raw": "4K Raw Asset · 3840x2160",
+    "sim.embrace": "HISTORIC EMBRACE · 4K RAW ASSET",
+    "sim.webb": "Webb NIRCam 4K RAW",
+    "sim.technology": "Trending in Technology",
+    "sim.starship": "SpaceX Starship Booster Catch",
+    "sim.worldwide": "Trending Worldwide",
+    "sim.uefa": "UEFA Champions League Highlights",
+    "sim.nba": "NBA Sports Scores (Clutter)",
+    "kw.section": "CORE FILTER WEAPON",
+    "kw.reset": "Reset All Targets",
+    "kw.stream": "RADAR LIVE FEED STREAM",
+    "kw.giveawayBot": "Tech Prize Giveaway Bot",
+    "kw.gossipWire": "Hollywood Gossip Wire",
+    "p.free.note": "No credit card required. Install directly from Chrome Web Store.",
+    "p.free.included": "INCLUDED CAPABILITIES:",
+    "p.pro.included": "ALL UNLOCKED PRO CAPABILITIES:",
+    "foot.rights": "© 2026 HORD Ecosystem · All rights reserved",
+    "ui.language": "Switch language",
+    "ui.theme": "Toggle theme",
+    "kw.placeholder": "Enter a keyword to filter",
+    "sim.altStarship": "SpaceX Starship Flight Test",
+    "sim.altAd": "Example of a promoted YongLian VPN post",
+    "sim.altEmbrace": "Cristiano Ronaldo and Lionel Messi historic embrace",
+    "sim.altNebula": "Deep Cosmic Nebula Discovery",
+    "page.title": "HORD X-Threads: Ad blocking, keyword filters and feed centering",
+    "page.description": "Block sponsored posts, filter keywords and widen your feed on X. Try the interactive demos and compare Free and Pro.",
+    "dc.off": "Dynamic Center off",
+    "dc.adOff": "Ad-Shield off: ads visible",
+    "dc.centered": "HORD mode: sidebars hidden, feed centered and widened",
+    "dc.standard": "Standard X mode: 600px feed with sidebars",
+    "kw.empty": "No active filters",
+    "kw.count": "Posts muted: {count}",
+    "kw.remove": "Remove keyword: {word}",
+    "kw.matched": "Matching keywords: {words}",
+    "kw.clean": "High signal-to-noise content",
+    "kw.giveawayPost": "Huge tech giveaway! Repost and tag three friends for a chance to win a new 4K monitor and $500 in gift cards.",
+    "kw.taylorPost": "The Eras Tour was pure magic! Thank you for singing every bridge at the top of your lungs with me!",
+    "kw.dramaPost": "Unbelievable celebrity drama behind the scenes! Spoilers for the season finale leaked online.",
+    "sim.rustPost": "Feed centering and AST ad blocking make X easier to read by reducing clutter.",
+    "sim.replies": "Replies",
+    "sim.reposts": "Reposts",
+    "sim.likes": "Likes",
+    "sim.views": "Views",
+    "keyword.giveaway": "giveaway",
+    "keyword.scam": "scam",
+    "keyword.spoilers": "spoilers",
+    "keyword.drama": "drama",
+    "stat.raw": "4K original"
   },
   "zh-CN": {
     "nav.ad": "AST 广告屏蔽",
-    "nav.companion": "英语管家",
+    "nav.companion": "HORD English Companion",
     "nav.kw": "关键词雷达",
     "nav.center": "动态中心",
     "nav.price": "限时优惠（$9.9）",
@@ -1471,11 +1518,11 @@
     "stat.kw": "关键词雷达精度",
     "stat.area": "可读区域扩展",
     "stat.media": "无损媒体提取",
-    "dc.badge": "[ 原生 X 模式 VS HORD 动态居中 ]",
+    "dc.badge": "默认 X 与 HORD 动态居中对比",
     "dc.title": "居中显示信息流，隐藏侧栏",
     "dc.desc": "用下方控件调整信息流宽度，体验广告屏蔽。",
-    "dc.btn": "动态居中: 开启",
-    "dc.adBtn": "广告盾牌: 生效中 (已粉碎 2 条广告)",
+    "dc.btn": "动态居中已开启",
+    "dc.adBtn": "广告屏蔽已开启，已拦截 2 条",
     "dc.adBlocked1": "1 则恶性推广广告 (永连VPN) 已由 AST 祖先节点引擎彻底粉碎 (已净化)",
     "dc.adBlocked2": "1 则杀猪盘骚扰广告 (电报VIP) 已由 AST 祖先节点引擎彻底粉碎 (已净化)",
     "dc.revealRaw": "查看原始广告对比",
@@ -1499,7 +1546,7 @@
     "elonTweet": "星舰第五次试飞成功！机械臂筷子在发射台空中稳稳夹住超重型助推火箭！成为多行星物种是延续人类意识的关键。",
     "ronaldoTweet": "今晚伟大的团队胜利！努力永不停歇。7 号不仅是一个号码，更是一种永不放弃的心态。感谢全球所有支持我们的球迷！#CR7 #Messi",
     "nasaTweet": "穿越星尘与时光：韦伯太空望远镜最新红外观测揭示了大爆炸后仅 3 亿年形成的早期星系结构。无遮蔽的宇宙深空。",
-    "ad1.name": "永连vpn官方加速器",
+    "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "广告 ···",
     "ad1.t1": "[HOT] 强烈推荐好用 vpn 点击图片使用",
     "ad1.t2": "低至2毛/天 · 支持同时多设备 · 稳定运营11年 · 解锁AI与4K视频",
@@ -1522,7 +1569,7 @@
     "p.free.name": "HORD X-Toolkit 免费版",
     "p.free.sub": "基础阅读与排版自由",
     "p.free.badge": "免费版",
-    "p.free.price": "¥0",
+    "p.free.price": "$0",
     "p.free.period": "永久免费使用",
     "p.free.f1": "动态居中排版 · 消除左右臃肿竖栏",
     "p.free.f2": "时间线宽度无级调节 (600px - 1400px)",
@@ -1532,7 +1579,7 @@
     "p.free.l2": "关键词粉碎雷达 (需升级 Pro)",
     "p.free.l3": "无限次 4K 媒体高速批量导出 (需升级 Pro)",
     "p.free.cta": "直接免费安装",
-    "p.pro.name": "HORD X-Toolkit 尊贵 PRO",
+    "p.pro.name": "HORD X-Toolkit Pro",
     "p.pro.sub": "全功能商业降噪终极套件",
     "p.pro.badge": "尊贵旗舰 PRO",
     "p.pro.buyout": "1 年买断制",
@@ -1553,7 +1600,66 @@
     "foot.buy": "限时优惠",
     "foot.main": "官网主页",
     "foot.support": "技术支持",
-    "p.pro.buyoutDesc": "一次付款，开通一年 Pro，到期不会自动续费。"
+    "p.pro.buyoutDesc": "一次付款，开通一年 Pro，到期不会自动续费。",
+    "dc.section": "Layout 革命",
+    "sim.presets": "预告片:",
+    "sim.stockWidth": "600 px (默认 X)",
+    "sim.balanced": "850 px (均衡)",
+    "sim.wide": "1050 px (宽屏)",
+    "sim.ultrawide": "1300 px (超宽屏)",
+    "sim.viewport": "x.com/home // 模拟视图",
+    "sim.stock": "默认 X",
+    "sim.expanded": "广播扩展",
+    "sim.athlete": "经过验证的运动员",
+    "sim.telescope": "太空望远镜",
+    "sim.raw": "4K 原始资产 · 3840x2160",
+    "sim.embrace": "历史包装 · 4k 原料资产",
+    "sim.webb": "网页 NIRCAM 4K RAW",
+    "sim.technology": "技术中的趋势",
+    "sim.starship": "SpaceX 星际船 Booster 捕捉",
+    "sim.worldwide": "全球趋势",
+    "sim.uefa": "UEFA冠军联赛突出",
+    "sim.nba": "NBA体育成绩(Clutter)",
+    "kw.section": "核过滤器武器",
+    "kw.reset": "重新设定目标",
+    "kw.stream": "雷达直播电流",
+    "kw.giveawayBot": "技术奖 Giveaway Bot",
+    "kw.gossipWire": "好莱坞Gossip Wire",
+    "p.free.note": "无需信用卡，可直接从 Chrome 网上应用店安装。",
+    "p.free.included": "包括能力:",
+    "p.pro.included": "所有 解锁 Pro 能力:",
+    "foot.rights": "© 2026 HORD Ecosystem · 所有权利保留",
+    "ui.language": "切换语言",
+    "ui.theme": "切换主题",
+    "kw.placeholder": "输入一个关键词来过滤",
+    "sim.altStarship": "SpaceX Starship 飞行测试",
+    "sim.altAd": "永连 VPN 推广帖示例",
+    "sim.altEmbrace": "克里斯蒂亚诺·罗纳尔多和里昂内尔·梅西历史包围",
+    "sim.altNebula": "深空星云",
+    "page.title": "HORD X-Threads:广告封锁、关键词过滤器和 feed 中心",
+    "page.description": "阻止赞助的帖子,过滤关键字,并在X上扩展您的 feed。",
+    "dc.off": "动态居中已关闭",
+    "dc.adOff": "广告屏蔽已关闭，广告可见",
+    "dc.centered": "HORD 模式:侧面隐藏、营养中心和扩展",
+    "dc.standard": "標準 X 模式: 600px 與側板供應",
+    "kw.empty": "没有活跃过滤器",
+    "kw.count": "已隐藏 {count} 条帖子",
+    "kw.remove": "移除关键词：{word}",
+    "kw.matched": "匹配关键词：{words}",
+    "kw.clean": "高信号至噪音内容",
+    "kw.giveawayPost": "重复和标记三个朋友,有机会赢得一个新的4K显示器和500美元的礼品卡。",
+    "kw.taylorPost": "艾拉斯之旅是纯粹的魔法! 谢谢你和我一起在肺部顶部的每个桥梁歌唱!",
+    "kw.dramaPost": "令人难以置信的名人戏剧背后的场景!赛季决赛的垃圾邮件在线泄漏。",
+    "sim.rustPost": "营养中心和AST广告封锁使X通过减少粘膜更容易阅读。",
+    "sim.replies": "回复",
+    "sim.reposts": "回复",
+    "sim.likes": "喜欢",
+    "sim.views": "观点",
+    "keyword.giveaway": "抽奖",
+    "keyword.scam": "诈骗",
+    "keyword.spoilers": "剧透",
+    "keyword.drama": "八卦",
+    "stat.raw": "4K 原画"
   },
   "zh-TW": {
     "nav.ad": "AST 廣告屏蔽",
@@ -1571,11 +1677,11 @@
     "stat.kw": "關鍵詞雷達精度",
     "stat.area": "可讀區域擴展",
     "stat.media": "無損媒體提取",
-    "dc.badge": "[ 原生 X 模式 VS HORD 动态居中 ]",
+    "dc.badge": "預設 X 與 HORD 動態置中比較",
     "dc.title": "置中顯示動態消息並隱藏側欄",
     "dc.desc": "使用下方控制項調整寬度，體驗廣告封鎖效果。",
-    "dc.btn": "動態居中: 開啟",
-    "dc.adBtn": "廣告盾牌: 生效中 (已粉碎 2 條廣告)",
+    "dc.btn": "動態置中已開啟",
+    "dc.adBtn": "廣告封鎖已開啟，已攔截 2 則",
     "dc.adBlocked1": "1 則惡性推廣廣告 (永連VPN) 已由 AST 祖先節點引擎徹底粉碎 (已淨化)",
     "dc.adBlocked2": "1 則殺豬盤騷擾廣告 (電報VIP) 已由 AST 祖先節點引擎徹底粉碎 (已淨化)",
     "dc.revealRaw": "查看原始廣告對比",
@@ -1599,7 +1705,7 @@
     "elonTweet": "星舰第五次试飞成功！机械臂筷子在发射台空中稳稳夹住超重型助推火箭！成为多行星物种是延续人类意识的关键。",
     "ronaldoTweet": "今晚伟大的团队胜利！努力永不停歇。7 号不仅是一个号码，更是一种永不放弃的心态。感谢全球所有支持我们的球迷！#CR7 #Messi",
     "nasaTweet": "穿越星尘与时光：韦伯太空望远镜最新红外观测揭示了大爆炸后仅 3 亿年形成的早期星系结构。无遮蔽的宇宙深空。",
-    "ad1.name": "永連vpn官方加速器",
+    "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "廣告 ···",
     "ad1.t1": "[HOT] 強烈推薦好用 vpn 點擊圖片使用",
     "ad1.t2": "低至2毛/天 · 支持同時多設備 · 穩定運營11年 · 解鎖AI與4K視頻",
@@ -1622,7 +1728,7 @@
     "p.free.name": "HORD X-Toolkit 免費版",
     "p.free.sub": "基础阅读与排版自由",
     "p.free.badge": "免費版",
-    "p.free.price": "¥0",
+    "p.free.price": "$0",
     "p.free.period": "永久免费使用",
     "p.free.f1": "动态居中排版 · 消除左右臃肿竖栏",
     "p.free.f2": "时间线宽度无级调节 (600px - 1400px)",
@@ -1632,7 +1738,7 @@
     "p.free.l2": "关键词粉碎雷达 (需升级 Pro)",
     "p.free.l3": "无限次 4K 媒体高速批量导出 (需升级 Pro)",
     "p.free.cta": "直接免費安裝",
-    "p.pro.name": "HORD X-Toolkit 尊貴 PRO",
+    "p.pro.name": "HORD X-Toolkit Pro",
     "p.pro.sub": "全功能商业降噪终极套件",
     "p.pro.badge": "尊貴旗艦 PRO",
     "p.pro.buyout": "1 年买断制",
@@ -1653,8 +1759,67 @@
     "foot.buy": "限時優惠",
     "foot.main": "官網主頁",
     "foot.support": "技術支援",
-    "nav.companion": "英語管家",
-    "p.pro.buyoutDesc": "單次付款，開通一年 Pro，到期不會自動續約。"
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "單次付款，開通一年 Pro，到期不會自動續約。",
+    "dc.section": "Layout 革命",
+    "sim.presets": "預告片:",
+    "sim.stockWidth": "600 px (預設 X)",
+    "sim.balanced": "850 px (均衡)",
+    "sim.wide": "1050 px (寬螢幕)",
+    "sim.ultrawide": "1300 px (超寬螢幕)",
+    "sim.viewport": "x.com/home // 模擬檢視",
+    "sim.stock": "預設 X",
+    "sim.expanded": "廣播擴充套件",
+    "sim.athlete": "經過驗證的運動員",
+    "sim.telescope": "太空望遠鏡",
+    "sim.raw": "4K 原始資產 · 3840x2160",
+    "sim.embrace": "歷史包裝 · 4k 原料資產",
+    "sim.webb": "網頁 NIRCAM 4K RAW",
+    "sim.technology": "技術中的趨勢",
+    "sim.starship": "SpaceX 星際船 Booster 捕捉",
+    "sim.worldwide": "全球趨勢",
+    "sim.uefa": "UEFA冠軍聯賽突出",
+    "sim.nba": "NBA體育成績(Clutter)",
+    "kw.section": "核過濾器武器",
+    "kw.reset": "重新設定目標",
+    "kw.stream": "雷達直播電流",
+    "kw.giveawayBot": "技術獎 Giveaway Bot",
+    "kw.gossipWire": "好萊塢Gossip Wire",
+    "p.free.note": "無須信用卡，可直接從 Chrome 線上應用程式商店安裝。",
+    "p.free.included": "包括能力:",
+    "p.pro.included": "所有 解鎖 Pro 能力:",
+    "foot.rights": "© 2026 HORD Ecosystem · 所有權利保留",
+    "ui.language": "切換語言",
+    "ui.theme": "切換主題",
+    "kw.placeholder": "輸入一個關鍵詞來過濾",
+    "sim.altStarship": "SpaceX Starship 飛行測試",
+    "sim.altAd": "永連 VPN 推廣貼文範例",
+    "sim.altEmbrace": "克里斯蒂亞諾·羅納爾多和里昂內爾·梅西曆史包圍",
+    "sim.altNebula": "深空星雲",
+    "page.title": "HORD X-Threads:廣告封鎖、關鍵詞過濾器和 feed 中心",
+    "page.description": "阻止贊助的帖子,過濾關鍵字,並在X上擴充套件您的 feed。",
+    "dc.off": "動態置中已關閉",
+    "dc.adOff": "廣告封鎖已關閉，廣告可見",
+    "dc.centered": "HORD 模式:側面隱藏、營養中心和擴充套件",
+    "dc.standard": "標準 X 模式: 600px 與側板供應",
+    "kw.empty": "沒有活躍過濾器",
+    "kw.count": "已隱藏 {count} 則貼文",
+    "kw.remove": "移除關鍵字：{word}",
+    "kw.matched": "符合的關鍵字：{words}",
+    "kw.clean": "高訊號至噪音內容",
+    "kw.giveawayPost": "重複和標記三個朋友,有機會贏得一個新的4K顯示器和500美元的禮品卡。",
+    "kw.taylorPost": "艾拉斯之旅是純粹的魔法! 謝謝你和我一起在肺部頂部的每個橋樑歌唱!",
+    "kw.dramaPost": "令人難以置信的名人戲劇背後的場景!賽季決賽的垃圾郵件線上洩漏。",
+    "sim.rustPost": "營養中心和AST廣告封鎖使X透過減少粘膜更容易閱讀。",
+    "sim.replies": "回覆",
+    "sim.reposts": "回覆",
+    "sim.likes": "喜歡",
+    "sim.views": "觀點",
+    "keyword.giveaway": "抽獎",
+    "keyword.scam": "詐騙",
+    "keyword.spoilers": "劇透",
+    "keyword.drama": "八卦",
+    "stat.raw": "4K 原畫"
   },
   "ja": {
     "nav.ad": "AST 広告シールド",
@@ -1672,11 +1837,11 @@
     "stat.kw": "キーワード精度",
     "stat.area": "可読領域の拡大",
     "stat.media": "ロスレスメディア抽出",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "標準の X と HORD の動的センタリングを比較",
     "dc.title": "サイドバーを隠してタイムラインを中央に",
     "dc.desc": "下の操作でタイムラインの幅と広告ブロックをお試しください。",
-    "dc.btn": "ダイナミック中央配置: ON",
-    "dc.adBtn": "広告シールド: 有効 (2件広告を粉砕)",
+    "dc.btn": "動的センタリング：オン",
+    "dc.adBtn": "広告ブロック：オン（2 件をブロック）",
     "dc.adBlocked1": "1件の悪質広告 (永連VPN) をASTエンジンで粉砕 (浄化完了)",
     "dc.adBlocked2": "1件の高リスクスパム (VIPサロン) をASTエンジンで粉砕 (浄化完了)",
     "dc.revealRaw": "元の広告と比較する",
@@ -1684,23 +1849,23 @@
     "ad.guideHint": "不快な広告を検出！ボタンを押して即座に全画面浄化 →",
     "ad.guideBtn": "広告を一括ブロック · 快適表示",
     "ad.quickPurge": "即座に消去",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
-    "ad1.name": "永連VPN公式アクセラレータ",
+    "sim.widthLabel": "スライドスライドスライド:",
+    "col.leftTag": "(左のクルーターコラム)",
+    "col.home": "ホーム >",
+    "col.explore": "探検",
+    "col.notif": "通知",
+    "col.msg": "メッセージ",
+    "col.postBtn": "ポスト",
+    "col.rightTag": "(右のクローターコラム)",
+    "col.subTitle": "プレミアムにサインアップ",
+    "col.subDesc": "新しい機能を解除するためにサブスクリプションし、適切な場合、広告収入の割合を受け取ります。",
+    "col.subBtn": "サブスクリプション",
+    "col.trends": "あなたにとってのトレンド",
+    "feed.prompt": "何が起きているのか!?",
+    "elonTweet": "星船のフライトテストは機械兵器でブースターを捕まえました! 多惑星生活は意識を維持するために不可欠です。",
+    "ronaldoTweet": "ステージに戻ってきて、スコアシートに戻ってきて嬉しいです!! 古い友人たちを見るのも素敵です! 尊敬は無時間です。 #CR7 #Messi",
+    "nasaTweet": "塵と時間を通過する:新しいインフラの観測は、ビッグバンからわずか300万年後に形成された初期の銀河構造を明らかにします。",
+    "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "広告 ···",
     "ad1.t1": "[HOT] 業界最安値 月額わずか50円〜 爆速VPN",
     "ad1.t2": "帯域無制限 · 4K動画ゼロ遅延 · AIツール即時解除 · 全機種対応",
@@ -1714,48 +1879,107 @@
     "ad2.btn": "グループに参加",
     "kw.title": "キーワードレーダー",
     "kw.desc": "キーワードを追加すると、デモで一致する投稿が非表示になります。",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "キーワードを追加",
+    "kw.presets": "提案されたキーワード:",
+    "kw.active": "アクティブフィルター:",
+    "p.tag": "計画と特徴",
     "p.title": "無料版と Pro を比較",
     "p.desc": "表示の調整は無料です。Pro では広告ブロック、キーワードフィルター、無制限のメディアダウンロードが使えます。",
     "p.free.name": "HORD X-Toolkit 無料版",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.sub": "読書・レイアウトツール",
     "p.free.badge": "無料版",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "永遠の自由",
+    "p.free.f1": "ダイナミックセンター&サイドバークリーニング",
+    "p.free.f2": "タイムライン 幅スライダー (600px - 1400px)",
+    "p.free.f3": "劣化のない 4K メディアダウンロード（5 回まで）",
+    "p.free.f4": "リラックス・フリー・レッスン・モード",
+    "p.free.l1": "AST Ad-Shield エンジン(PRO 必要)",
+    "p.free.l2": "キーワード Vaporizer Radar (PRO Required)",
+    "p.free.l3": "無制限の4Kメディアダウンロード(PROが必要)",
     "p.free.cta": "Chromeストアから無料追加",
-    "p.pro.name": "HORD X-Toolkit 最高峰 PRO",
-    "p.pro.sub": "Full Commercial Weapon Suite",
+    "p.pro.name": "HORD X-Toolkit Pro",
+    "p.pro.sub": "すべてのプロ機能",
     "p.pro.badge": "最高峰 PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.buyout": "1年間のアクセス",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
+    "p.pro.period": "年間(～ ¥69)",
+    "p.pro.strike": "19.9ドル / 年",
+    "p.pro.save": "節約50%",
+    "p.pro.f1": "AST Ad-Shield エンジン(100%スポンサー&詐欺広告のブロック)",
+    "p.pro.f2": "キーワード Vaporizer Radar (Live Slice Shatter Filter)",
+    "p.pro.f3": "無制限の 4K Raw Media ダウンロード(Raw MP4/PNG)",
+    "p.pro.f4": "ダイナミック・センターリング&完全サイドバークリーニング",
+    "p.pro.f5": "超幅フィード スケール 最大 1400px",
+    "p.pro.f6": "最大 2 個のデバイスでアクティベート",
+    "p.pro.f7": "24/7 優先メール&技術サポート",
     "p.pro.storeLink": "ステップ1: 先にChrome拡張機能を無料インストール",
     "p.pro.cta": "ステップ2: PROライセンスを購入 ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.foot": "インスタントキーディスパッチ · マルチ支払いサポート",
     "foot.buy": "期間限定オファー",
     "foot.main": "メインサイト",
     "foot.support": "サポート",
-    "nav.companion": "英語コンパニオン",
-    "p.pro.buyoutDesc": "1 回の支払いで Pro を 1 年間利用できます。自動更新はありません。"
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "1 回の支払いで Pro を 1 年間利用できます。自動更新はありません。",
+    "dc.section": "Layout 革命",
+    "sim.presets": "プレゼント:",
+    "sim.stockWidth": "600 px (標準の X)",
+    "sim.balanced": "850 px (バランス)",
+    "sim.wide": "1050 px (ワイド)",
+    "sim.ultrawide": "1300 px (ウルトラワイド)",
+    "sim.viewport": "x.com/home // シミュレートビューポート",
+    "sim.stock": "標準の X",
+    "sim.expanded": "広範囲拡張",
+    "sim.athlete": "検証スポーツ選手",
+    "sim.telescope": "宇宙望遠鏡",
+    "sim.raw": "4K 原材料 · 3840x2160",
+    "sim.embrace": "歴史的な包装 · 4k 原材料",
+    "sim.webb": "ウェブ ニルカム 4K RAW",
+    "sim.technology": "技術におけるトレンド",
+    "sim.starship": "スペースX スターシップ ブースター キャッチ",
+    "sim.worldwide": "世界トレンド",
+    "sim.uefa": "UEFAチャンピオンズリーグの優勝",
+    "sim.nba": "NBA スポーツ スコア (Clutter)",
+    "kw.section": "核フィルター 武器",
+    "kw.reset": "すべてのターゲットを再設定",
+    "kw.stream": "ラダードライブフードストリーム",
+    "kw.giveawayBot": "テクノロジー賞 Giveaway Bot",
+    "kw.gossipWire": "ハリウッド Gossip Wire",
+    "p.free.note": "クレジットカードは必要ありません. Chrome Web Store から直接インストールします。",
+    "p.free.included": "容量を含む:",
+    "p.pro.included": "すべてのオフロックプロ機能:",
+    "foot.rights": "© 2026 HORD エコシステム · すべての権利を保有",
+    "ui.language": "言語を切り替える",
+    "ui.theme": "テーマを切り替える",
+    "kw.placeholder": "キーワードを入力してフィルタリング",
+    "sim.altStarship": "スペースX スターシップ フライトテスト",
+    "sim.altAd": "プロモーションされたYongLian VPNポストの例",
+    "sim.altEmbrace": "クリスティアーノ・ロナウドとリオネル・メッシの歴史的な包装",
+    "sim.altNebula": "深い宇宙雲の発見",
+    "page.title": "HORD X-Threads:広告ブロック、キーワードフィルター、フィードセンター",
+    "page.description": "スポンサーの投稿をブロックし、キーワードをフィルタリングし、Free と Pro のインタラクティブなデモを試してみてください。",
+    "dc.off": "動的センタリング：オフ",
+    "dc.adOff": "広告ブロック：オフ（広告を表示）",
+    "dc.centered": "HORD モード:サイドバーが隠され、フィードセンターと拡張",
+    "dc.standard": "標準Xモード:サイドバー付き600pxフィード",
+    "kw.empty": "アクティブフィルターなし",
+    "kw.count": "非表示の投稿：{count} 件",
+    "kw.remove": "キーワードを削除：{word}",
+    "kw.matched": "一致するキーワード：{words}",
+    "kw.clean": "シグナル・トゥ・騒音コンテンツ",
+    "kw.giveawayPost": "新しい4Kモニターとプレゼントカードで500ドルを獲得するチャンスを得るために3人の友人をリポストしてタグします。",
+    "kw.taylorPost": "エラツアーは純粋な魔法でした! あなたの肺の上のすべての橋を私と一緒に歌ってくれてありがとう!",
+    "kw.dramaPost": "不思議なセレブドラマが舞台の後ろに!シーズン決勝のためのスポイラーがオンラインで流れました。",
+    "sim.rustPost": "フィードセンターとAST広告ブロックは、クラッターを減らすことによってXを読みやすくなります。",
+    "sim.replies": "答え",
+    "sim.reposts": "レポスト",
+    "sim.likes": "好き",
+    "sim.views": "視点",
+    "keyword.giveaway": "プレゼント企画",
+    "keyword.scam": "詐欺",
+    "keyword.spoilers": "ネタバレ",
+    "keyword.drama": "騒動",
+    "stat.raw": "4K オリジナル"
   },
   "ar": {
     "nav.ad": "حجب إعلانات AST",
@@ -1773,10 +1997,10 @@
     "stat.kw": "دقة الرادار",
     "stat.area": "توسيع مساحة القراءة",
     "stat.media": "وسائط بلا فقدان",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "عرض X القياسي مقابل التوسيط الديناميكي من HORD",
     "dc.title": "وسّط الموجز وأخفِ الأشرطة الجانبية",
     "dc.desc": "استخدم عناصر التحكم أدناه لضبط عرض الموجز وتجربة حجب الإعلانات.",
-    "dc.btn": "التوسيط الديناميكي: مفعل",
+    "dc.btn": "توسيط الموجز مفعّل",
     "dc.adBtn": "درع الإعلانات: نشط (تم حظر إعلانين)",
     "dc.adBlocked1": "تم سحق إعلان مزعج (YongLian VPN) بواسطة محرك AST (منظف)",
     "dc.adBlocked2": "تم سحق إعلان احتيالي (Telegram VIP) بواسطة محرك AST (منظف)",
@@ -1785,23 +2009,23 @@
     "ad.guideHint": "تم اكتشاف إعلان مزعج! اضغط لتطهير التغريدات فوراً →",
     "ad.guideBtn": "حظر الإعلانات · العودة للعرض النقي",
     "ad.quickPurge": "حظر فوري",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
-    "ad1.name": "مسرع YongLian VPN الفائق",
+    "sim.widthLabel": "تداول الخيارات الثنائية الخيارات الثنائية:",
+    "col.leftTag": "[العمودية اليسرى من القماش]",
+    "col.home": "المنزل",
+    "col.explore": "استكشاف",
+    "col.notif": "الإشعارات",
+    "col.msg": "الرسائل",
+    "col.postBtn": "البريد",
+    "col.rightTag": "[العمود الأيمن من العمود الفقري]",
+    "col.subTitle": "الاشتراك في Premium",
+    "col.subDesc": "الاشتراك لإلغاء قفل الميزات الجديدة وإذا كان ذلك مؤهلاً، تحصل على حصة من الإيرادات الإعلانية.",
+    "col.subBtn": "الاشتراك",
+    "col.trends": "الاتجاهات بالنسبة لك",
+    "feed.prompt": "ماذا يحدث؟!",
+    "elonTweet": "اختبار رحلة النجوم التقى الحافز بأسلحة ميكانيكية!الحياة متعددة الكواكب ضرورية للحفاظ على الوعي.",
+    "ronaldoTweet": "سعيد جدا أن تكون مرة أخرى على المسرح، وعلى لوحة النتيجة!!وجميلة لرؤية بعض الأصدقاء القدامى!الامتنان بلا وقت. #CR7 #Messi",
+    "nasaTweet": "يمر عبر الغبار والوقت: تظهر الملاحظات تحت الحمراء الجديدة الهياكل المجرة المبكرة التي تشكلت بعد 300 مليون سنة فقط من الانفجار الكبير.",
+    "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "إعلان ···",
     "ad1.t1": "[HOT] خصم 90%: VPN فائق السرعة - 0.02$ في اليوم",
     "ad1.t2": "سرعة غير محدودة · بث 4K بدون تقطيع · فتح أدوات الذكاء الاصطناعي",
@@ -1815,48 +2039,107 @@
     "ad2.btn": "انضم للغرفة",
     "kw.title": "رادار الكلمات المفتاحية",
     "kw.desc": "أضف كلمة مفتاحية لإخفاء المنشورات المطابقة في الموجز التجريبي.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "إضافة كلمة مفتاحية",
+    "kw.presets": "الكلمات الرئيسية الموصى بها:",
+    "kw.active": "الفلاتر النشطة :",
+    "p.tag": "الخطة والخصائص",
     "p.title": "قارن بين الخطة المجانية وPro",
     "p.desc": "تتيح الخطة المجانية ضبط التخطيط. وتضيف خطة Pro حجب الإعلانات وتصفية الكلمات وتنزيل الوسائط بلا حدود.",
     "p.free.name": "HORD X-Toolkit المجانية",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.sub": "أدوات القراءة والتخطيط",
     "p.free.badge": "النسخة المجانية",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "مجانا إلى الأبد",
+    "p.free.f1": "مركز ديناميكي ونظافة الجانب",
+    "p.free.f2": "عرض التوقيت الشاشة (600px - 1400px)",
+    "p.free.f3": "4K Media Sniffer بدون خسارة (5 اختبارات فقط)",
+    "p.free.f4": "وضع القراءة المجاني",
+    "p.free.l1": "محرك الإعلانات AST (PRO Required)",
+    "p.free.l2": "كلمات مفتاحية Vaporizer Radar (PRO مطلوب)",
+    "p.free.l3": "تنزيلات 4K غير محدودة (PRO مطلوب)",
     "p.free.cta": "إضافة إلى Chrome مجاناً",
-    "p.pro.name": "HORD X-Toolkit الرائدة PRO",
-    "p.pro.sub": "Full Commercial Weapon Suite",
+    "p.pro.name": "HORD X-Toolkit Pro",
+    "p.pro.sub": "جميع الميزات المهنية",
     "p.pro.badge": "النسخة الرائدة PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.buyout": "سنة واحدة من الوصول",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
+    "p.pro.period": "/ سنة (~ ¥69)",
+    "p.pro.strike": "$19.9 / سنة",
+    "p.pro.save": "تخفيض 50%",
+    "p.pro.f1": "AST Ad-Shield Engine (مخالفات الإعلانات المانحة بنسبة 100٪ والخداع)",
+    "p.pro.f2": "كلمات مفتاحية Vaporizer Radar (Live Slice Shatter Filter)",
+    "p.pro.f3": "تحميل غير محدود 4K Raw Media (Raw MP4/PNG)",
+    "p.pro.f4": "التركيز الديناميكي والتنظيف الجانبي الكامل",
+    "p.pro.f5": "المواد الغذائية فوق البنفسجية تصل إلى 1400px",
+    "p.pro.f6": "تنشيط ما يصل إلى 2 أجهزة شخصية",
+    "p.pro.f7": "24/7 أولوية البريد الإلكتروني والدعم الفني",
     "p.pro.storeLink": "الخطوة 1: تثبيت الإضافة مجاناً من متجر Chrome أولاً",
     "p.pro.cta": "الخطوة 2: الحصول على ترخيص PRO المميز ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.foot": "إرسال مفتاح فوري · دعم الدفع المتعدد",
     "foot.buy": "عرض محدود",
     "foot.main": "الموقع الرئيسي",
     "foot.support": "الدعم",
-    "nav.companion": "رفيق HORD للإنجليزية",
-    "p.pro.buyoutDesc": "دفعة واحدة مقابل سنة من استخدام Pro. بدون تجديد تلقائي."
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "دفعة واحدة مقابل سنة من استخدام Pro. بدون تجديد تلقائي.",
+    "dc.section": "ثورة اللوحة",
+    "sim.presets": "المحاضرات :",
+    "sim.stockWidth": "600 px (عرض X القياسي)",
+    "sim.balanced": "850 px (متوازن)",
+    "sim.wide": "1050 px (عريض)",
+    "sim.ultrawide": "1300 px (فائق العرض)",
+    "sim.viewport": "x.com/home · معاينة تجريبية",
+    "sim.stock": "عرض X القياسي",
+    "sim.expanded": "توسيع الشاشة",
+    "sim.athlete": "الرياضة المعتمدة",
+    "sim.telescope": "الفضاء التلسكوب",
+    "sim.raw": "4K الأصول الخام · 3840x2160",
+    "sim.embrace": "الأصول الخام 4K",
+    "sim.webb": "موقع الويب NIRCAM 4K RAW",
+    "sim.technology": "الاتجاهات في التكنولوجيا",
+    "sim.starship": "SpaceX ستاركس بوستر القبض",
+    "sim.worldwide": "الاتجاهات العالمية",
+    "sim.uefa": "دوري أبطال أوروبا",
+    "sim.nba": "النتيجة الرياضية لـ NBA (Clutter)",
+    "kw.section": "الفلتر الأسلحة",
+    "kw.reset": "إعادة تعيين جميع الأهداف",
+    "kw.stream": "رادار المواد الغذائية الحية",
+    "kw.giveawayBot": "جائزة التكنولوجيا Giveaway Bot",
+    "kw.gossipWire": "هوليوود Gossip Wire",
+    "p.free.note": "لا تحتاج إلى بطاقة ائتمان.ثبت مباشرة من متجر Chrome Web Store.",
+    "p.free.included": "وقدرات متضمنة :",
+    "p.pro.included": "جميع الإمكانيات المطلوبة:",
+    "foot.rights": "© 2026 HORD Ecosystem · جميع الحقوق محفوظة",
+    "ui.language": "تغيير اللغة",
+    "ui.theme": "تبديل المظهر",
+    "kw.placeholder": "إدخال كلمة مفتاحية لتصفية",
+    "sim.altStarship": "SpaceX ستاركس اختبار الطيران",
+    "sim.altAd": "نموذج من موقع YongLian VPN المدعوم",
+    "sim.altEmbrace": "كريستيانو رونالدو و ليونيل ميسي التاريخية",
+    "sim.altNebula": "اكتشاف السحابة الكونية العميقة",
+    "page.title": "HORD X-Threads: حجب الإعلانات، تصفية الكلمات الرئيسية، وتركيز المواد الغذائية",
+    "page.description": "قفل المنشورات التي تم رعايةها، وتصفية الكلمات الرئيسية وتوسيع نطاق تغذيتها على X. جرب العروض الترويجية التفاعلية ومقارنة Free و Pro.",
+    "dc.off": "توسيط الموجز متوقف",
+    "dc.adOff": "حجب الإعلانات متوقف: الإعلانات ظاهرة",
+    "dc.centered": "وضع HORD: الجانبين مخفية، تركيز المواد الغذائية وتوسيع",
+    "dc.standard": "وضع X القياسي: 600px تغذية مع شريط الجانب",
+    "kw.empty": "لا تصفية نشطة",
+    "kw.count": "المنشورات المخفية: {count}",
+    "kw.remove": "إزالة الكلمة المفتاحية: {word}",
+    "kw.matched": "الكلمات المفتاحية المطابقة: {words}",
+    "kw.clean": "محتوى إشارة إلى ضوضاء عالية",
+    "kw.giveawayPost": "استرداد وتسمية ثلاثة أصدقاء للحصول على فرصة للفوز بشاشة 4K جديدة و 500 دولار في بطاقات الهدايا.",
+    "kw.taylorPost": "رحلة إيراس كانت سحرًا خالصًا!شكرا لك على اغنية كل جسر في أعلى رئتي معي!",
+    "kw.dramaPost": "مسرحية المشاهير لا تصدق وراء المشاهد!سبايلات الموسم النهائي تسرب على الانترنت.",
+    "sim.rustPost": "تركيز الأطعمة وحجب الإعلانات AST يجعل X أسهل في القراءة عن طريق تقليل التجاعيد.",
+    "sim.replies": "الردود",
+    "sim.reposts": "الردود",
+    "sim.likes": "يحبون",
+    "sim.views": "نظرة",
+    "keyword.giveaway": "مسابقة",
+    "keyword.scam": "احتيال",
+    "keyword.spoilers": "حرق الأحداث",
+    "keyword.drama": "جدل",
+    "stat.raw": "الوسائط الأصلية بدقة 4K"
   },
   "ko": {
     "nav.ad": "AST 광고 차단",
@@ -1874,93 +2157,152 @@
     "stat.kw": "키워드 정확도",
     "stat.area": "읽기 영역 확장",
     "stat.media": "무손실 미디어 추출",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "기본 X와 HORD 피드 가운데 정렬 비교",
     "dc.title": "사이드바를 숨기고 피드를 가운데로",
     "dc.desc": "아래에서 피드 너비를 조절하고 광고 차단 기능을 체험해 보세요.",
-    "dc.btn": "다이내믹 중앙 정렬: ON",
-    "dc.adBtn": "광고 쉴드: 활성 (광고 2개 분쇄 완료)",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "피드 가운데 정렬 켜짐",
+    "dc.adBtn": "광고 차단 켜짐 · 광고 2개 차단",
+    "dc.adBlocked1": "AST는 YongLian VPN 광고를 차단했습니다.",
+    "dc.adBlocked2": "AST는 Telegram VIP 스팸 광고를 차단했습니다.",
+    "dc.revealRaw": "Raw Ad 비교",
+    "dc.vaporizeAdBtn": "AST Ad-Shield을 사용하여 블록",
     "ad.guideHint": "불쾌한 스팸 광고 감지! 클릭하여 전체 피드 즉시 정화 →",
     "ad.guideBtn": "광고 일괄 차단 · 클린 뷰 복원",
     "ad.quickPurge": "즉시 차단",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
-    "ad1.name": "초고속 Ultra VPN",
+    "sim.widthLabel": "에피소드 넓은 슬라이더 :",
+    "col.leftTag": "[오른쪽 클러터 컬럼]",
+    "col.home": "가정",
+    "col.explore": "탐험",
+    "col.notif": "알림",
+    "col.msg": "메시지",
+    "col.postBtn": "포스트",
+    "col.rightTag": "[오른쪽 클러터 열]",
+    "col.subTitle": "프리미엄에 가입",
+    "col.subDesc": "새 기능을 해제 하려면 가입 하 고 자격이 있는 경우 광고 수입의 일부를 받게 됩니다.",
+    "col.subBtn": "서명",
+    "col.trends": "당신을 위한 트렌드",
+    "feed.prompt": "무슨 일이 일어나고 있는가?!",
+    "elonTweet": "스타 선박 비행 테스트는 기계적 무기로 부스터를 잡았습니다! 다행성 생명은 의식을 유지하는 데 필수적입니다.",
+    "ronaldoTweet": "너무 기쁘게 다시 경기장에, 그리고 점수에!!그리고 몇 가지 오래된 친구를 보는 것이 좋습니다!존경은 시간없습니다. #CR7 #Messi",
+    "nasaTweet": "먼지와 시간을 통과 : 새로운 인프라 관측은 빅 폭발 이후 300 백만 년 만에 형성 된 초기 은하 구조를 밝혀줍니다.",
+    "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "광고 ···",
     "ad1.t1": "[HOT] 90% 특가 할인: 하루 50원으로 무제한 속도",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "저렴한 $0.02/일 · 멀티 장치 동기화 · 11-yr 제로 로그 · 4K AI 끄기",
+    "ad1.bannerText": "YongLian Pro · 180 노드 연결 · $0.02/일",
     "ad1.btn": "클릭하여 설치",
     "ad2.name": "크립토 고래 내부자 VIP",
     "ad2.tag": "광고 ···",
     "ad2.t1": "[ALERT] 긴급 정보: 오늘 밤 100배 코인 펌핑 예정",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t2": "첫 번째 200 요구 $1,000 USDT 테스트 쿠폰 · 99.8% 승리율 검토 · 가입 방",
+    "ad2.link": "t.me/whale_insider_vip (무료 패스)",
     "ad2.btn": "VIP 룸 참여",
     "kw.title": "키워드 레이더",
     "kw.desc": "키워드를 추가하면 데모 피드에서 일치하는 게시물이 숨겨집니다.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "키워드 추가",
+    "kw.presets": "제안된 키워드 :",
+    "kw.active": "활성 필터 :",
+    "p.tag": "계획 및 특징",
     "p.title": "무료와 Pro 비교",
     "p.desc": "레이아웃 조절은 무료입니다. Pro는 광고 차단, 키워드 필터, 무제한 미디어 다운로드를 제공합니다.",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "HORD X-Toolkit 무료",
+    "p.free.sub": "읽기 및 레이아웃 도구",
     "p.free.badge": "무료 티어",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "영원히 무료",
+    "p.free.f1": "Dynamic Centering & Sidebar 청소",
+    "p.free.f2": "타임 라인 폭 슬라이더 (600px - 1400px)",
+    "p.free.f3": "4K 손실없는 미디어 스니퍼 (5 테스트 만)",
+    "p.free.f4": "Distraction-Free Reading 모드",
+    "p.free.l1": "AST Ad-Shield 엔진 (PRO 필요)",
+    "p.free.l2": "키워드 Vaporizer Radar (PRO 필요)",
+    "p.free.l3": "무제한 4K 미디어 다운로드 (PRO 필요)",
     "p.free.cta": "Chrome에 무료 추가",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
+    "p.pro.sub": "모든 프로 기능",
     "p.pro.badge": "플래그십 PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.buyout": "1년간의 접근",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ 년 (~ ¥69)",
+    "p.pro.strike": "$19.9 / 년",
+    "p.pro.save": "절약 50%",
+    "p.pro.f1": "AST Ad-Shield 엔진 (100% 스폰서 및 사기 광고를 차단)",
+    "p.pro.f2": "키워드 Vaporizer Radar (Live Slice Shatter 필터)",
+    "p.pro.f3": "무제한 4K 원료 미디어 다운로드 (Raw MP4/PNG)",
+    "p.pro.f4": "Dynamic Centering & Complete Sidebar 정화",
+    "p.pro.f5": "Ultrawide Feed 스케일링 최대 1400px",
+    "p.pro.f6": "최대 2개 개인 장치에서 활성화",
+    "p.pro.f7": "24/7 우선 순위 이메일 및 기술 지원",
+    "p.pro.storeLink": "1단계: 먼저 Chrome 확장 프로그램을 설치합니다.",
+    "p.pro.cta": "단계 2: Unlock Pro 라이센스 ($9.9)",
+    "p.pro.foot": "즉각 키 배송 · 멀티 지불 지원",
     "foot.buy": "기간 한정 혜택",
     "foot.main": "메인 사이트",
     "foot.support": "지원",
-    "nav.companion": "영어 학습 도우미",
-    "p.pro.buyoutDesc": "한 번 결제하면 Pro를 1년간 이용할 수 있습니다. 자동 갱신되지 않습니다."
+    "nav.companion": "HORD English Companion",
+    "p.pro.buyoutDesc": "한 번 결제하면 Pro를 1년간 이용할 수 있습니다. 자동 갱신되지 않습니다.",
+    "dc.section": "레이아웃 혁명",
+    "sim.presets": "프레젠테이션 :",
+    "sim.balanced": "850 px (균형)",
+    "sim.wide": "1050 px (와이드)",
+    "sim.ultrawide": "1300 px (울트라와이드)",
+    "sim.viewport": "x.com/home // 시뮬레이션 뷰포트",
+    "sim.stock": "기본 X",
+    "sim.expanded": "광범위한 확장",
+    "sim.athlete": "확인된 운동선수",
+    "sim.telescope": "우주 망원경",
+    "sim.raw": "4K 원료 자산 · 3840x2160",
+    "sim.embrace": "역사적 포장 · 4K 원료 자산",
+    "sim.webb": "웹 NIRCAM 4K RAW",
+    "sim.technology": "기술의 트렌드",
+    "sim.starship": "스페이스 엑스 스타시프 부스터 캡처",
+    "sim.worldwide": "전세계 트렌드",
+    "sim.uefa": "UEFA 챔피언스리그 우승",
+    "sim.nba": "NBA 스포츠 점수 (Clutter)",
+    "kw.section": "핵심 필터 무기",
+    "kw.reset": "모든 목표를 다시 설정",
+    "kw.stream": "라이브 라이브 리드 스트림",
+    "kw.giveawayBot": "기술 보너스 Giveaway Bot",
+    "kw.gossipWire": "할리우드 Gossip 와이어",
+    "p.free.note": "신용 카드가 필요하지 않습니다.Chrome 웹 스토어에서 직접 설치합니다.",
+    "p.free.included": "포함된 능력 :",
+    "p.pro.included": "모든 잠금 프로 능력:",
+    "foot.rights": "© 2026 HORD Ecosystem · 모든 권리 보유",
+    "ui.language": "언어 변경",
+    "ui.theme": "테마 전환",
+    "kw.placeholder": "필터를 위한 키워드 입력",
+    "sim.altStarship": "스페이스 엑스 스타시프 비행 테스트",
+    "sim.altAd": "홍보 된 YongLian VPN 게시물의 예",
+    "sim.altEmbrace": "크리스티아노 론도와 리오넬 메시 역사적인 포옹",
+    "sim.altNebula": "깊은 우주 구름 발견",
+    "page.title": "HORD X-Threads : 광고 차단, 키워드 필터 및 피드 센터",
+    "page.description": "후원된 게시물을 차단하고 키워드를 필터링하고 X에 피드를 확장하십시오.인터테인먼트 데모를 시도하고 무료와 프로를 비교하십시오.",
+    "dc.off": "피드 가운데 정렬 꺼짐",
+    "dc.adOff": "광고 차단 꺼짐 · 광고 표시",
+    "dc.centered": "HORD 모드: 숨겨진 측면, 피드 중심 및 확장",
+    "dc.standard": "표준 X 모드: 600px 측면 바와 함께 피드",
+    "kw.empty": "활성 필터 없음",
+    "kw.count": "숨긴 게시물: {count}개",
+    "kw.remove": "키워드 삭제: {word}",
+    "kw.matched": "일치하는 키워드: {words}",
+    "kw.clean": "높은 신호 - 소음 콘텐츠",
+    "kw.giveawayPost": "새로운 4K 모니터와 선물 카드에 500 달러를 얻을 수있는 기회를 위해 3 명의 친구를 포장하고 태그하십시오.",
+    "kw.taylorPost": "에라스 투어는 순수한 마법이었다!나와 함께 당신의 폐 꼭대기에있는 모든 다리를 노래해 주셔서 감사합니다!",
+    "kw.dramaPost": "놀라운 유명 인사 드라마 뒤에 장면! 시즌 결승전에 대한 스포일러가 온라인으로 유출되었습니다.",
+    "sim.rustPost": "영양 중심 및 AST 광고 차단은 X를 더 쉽게 읽을 수 있습니다.",
+    "sim.replies": "응답",
+    "sim.reposts": "리포트",
+    "sim.likes": "좋아하는",
+    "sim.views": "보기",
+    "keyword.giveaway": "경품 행사",
+    "keyword.scam": "사기",
+    "keyword.spoilers": "스포일러",
+    "keyword.drama": "논란",
+    "sim.stockWidth": "600 px (기본 X)",
+    "stat.raw": "4K 원본"
   },
   "es": {
-    "nav.ad": "AST Ad-Shield",
+    "nav.ad": "SiguienteSiguienteAd-Shield",
     "nav.kw": "Radar de palabras clave",
     "nav.center": "Centro dinámico",
     "nav.price": "Oferta limitada ($9.9)",
@@ -1975,93 +2317,152 @@
     "stat.kw": "Precisión del radar",
     "stat.area": "Área legible ampliada",
     "stat.media": "Medios sin pérdida",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "X estándar frente al centrado dinámico de HORD",
     "dc.title": "Centra el feed y oculta las barras laterales",
     "dc.desc": "Ajusta el ancho del feed y prueba el bloqueo de anuncios con los controles de abajo.",
-    "dc.btn": "CENTRO DINÁMICO: ON",
-    "dc.adBtn": "ESCUDO DE ANUNCIOS: ACTIVO",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "Centrado dinámico activado",
+    "dc.adBtn": "Bloqueo activo: 2 anuncios bloqueados",
+    "dc.adBlocked1": "AST bloqueó el anuncio de YongLian VPN.",
+    "dc.adBlocked2": "AST bloqueó el anuncio de spam VIP de Telegram.",
+    "dc.revealRaw": "Comparación de Raw Ad",
+    "dc.vaporizeAdBtn": "Bloqueo con AST Ad-Shield",
     "ad.guideHint": "¡Anuncio molesto detectado! Pulsa para limpiar todo el feed →",
     "ad.guideBtn": "Bloquear Todo · Vista Limpia",
     "ad.quickPurge": "Bloquear Ya",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
+    "sim.widthLabel": "Siguiente Siguiente Siguiente Siguiente:",
+    "col.leftTag": "[La columna de la columna de la izquierda]",
+    "col.home": "Casa",
+    "col.explore": "Explorar",
+    "col.notif": "Notificaciones",
+    "col.msg": "mensajes",
+    "col.postBtn": "El post",
+    "col.rightTag": "[La columna derecha de la columna de la columna]",
+    "col.subTitle": "Suscribirse a Premium",
+    "col.subDesc": "Suscribirse para desbloquear nuevas funciones y, si es elegible, recibir una parte de los ingresos de los anuncios.",
+    "col.subBtn": "Suscribirse",
+    "col.trends": "Las tendencias para ti",
+    "feed.prompt": "¿Qué está sucediendo?!",
+    "elonTweet": "El test de vuelo de la estrella capturó el booster con armas mecánicas!La vida multiplanetaria es esencial para preservar la conciencia.",
+    "ronaldoTweet": "¡Tanto feliz de estar de vuelta en el campo, y en la hoja de puntuación!!Y bueno ver a algunos viejos amigos!El respeto es sin tiempo. #CR7 #Messi",
+    "nasaTweet": "Pasando por la polvo y el tiempo: Nuevas observaciones infrarrojas revelan estructuras galácticas tempranas formadas sólo 300 millones de años después del Big Bang.",
     "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "Publicidad ···",
     "ad1.t1": "[HOT] 90% DCTO: Super VPN Rápido - $0.02/Día",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "Bajo a $0.02/día · Sync de múltiples dispositivos · 11-yr logs cero · Desbloqueo de 4K AI",
+    "ad1.bannerText": "YongLian Pro · 180 Nodes conectados · $0.02/Día",
     "ad1.btn": "Instalar Ahora",
     "ad2.name": "Grupo VIP Alpha Cripto",
     "ad2.tag": "Publicidad ···",
-    "ad2.t1": "[ALERT] URGENT WHALE LEAK: Tonight 100X Meme Pump scheduled!",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t1": "[Alerta] Emergency Wave Leak: Esta noche 100x Meme Pump está programado!",
+    "ad2.t2": "Primera 200 reclama $1,000 USDT voucher de prueba · 99.8% de la tasa de ganancia auditada · Salón de entrada",
+    "ad2.link": "T.me/whale_insider_vip (Vídeo gratuito)",
     "ad2.btn": "Unirse al Grupo",
     "kw.title": "Radar de palabras clave",
     "kw.desc": "Añade una palabra clave para ocultar las publicaciones que coincidan en el feed de prueba.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "Añadir palabras clave",
+    "kw.presets": "Palabras clave recomendadas:",
+    "kw.active": "Los filtros activos:",
+    "p.tag": "Planes y características",
     "p.title": "Compara Gratis y Pro",
     "p.desc": "El plan Gratis permite ajustar el diseño. Pro añade bloqueo de anuncios, filtros de palabras clave y descargas multimedia ilimitadas.",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "HORD X-Toolkit gratis",
+    "p.free.sub": "Las herramientas de lectura y layout",
     "p.free.badge": "NIVEL GRATUITO",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "Libre para siempre",
+    "p.free.f1": "El centro y la limpieza de laterales",
+    "p.free.f2": "Título: Timeline Width Slider (600px - 1400px)",
+    "p.free.f3": "Descarga de medios 4K sin pérdida (5 pruebas)",
+    "p.free.f4": "Modo de lectura libre",
+    "p.free.l1": "AST Ad-Shield Engine (PRO requerido)",
+    "p.free.l2": "Radar de vaporizador (PRO requerido)",
+    "p.free.l3": "Descarga de medios 4K ilimitada (PRO requerido)",
     "p.free.cta": "Añadir a Chrome Gratis",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
-    "p.pro.badge": "FLAGSHIP PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.sub": "Todas las características Pro",
+    "p.pro.badge": "La bandera de Pro",
+    "p.pro.buyout": "Un año de acceso",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ año (~ ¥69)",
+    "p.pro.strike": "$ 19,9 / año",
+    "p.pro.save": "ahorrar el 50%",
+    "p.pro.f1": "Motor AST Ad-Shield (bloquea el 100% de anuncios patrocinados y fraudulentos)",
+    "p.pro.f2": "Vaporizador Radar (Filter Shatter en vivo)",
+    "p.pro.f3": "Descarga ilimitada de 4K Raw Media (Raw MP4/PNG)",
+    "p.pro.f4": "Centro Dinámico y Puración de Sidebar Completa",
+    "p.pro.f5": "Extremamente extendido, hasta 1400px",
+    "p.pro.f6": "Activar en hasta 2 dispositivos personales",
+    "p.pro.f7": "24/7 prioridad correo electrónico y soporte técnico",
+    "p.pro.storeLink": "Paso 1: Instalar Chrome Extension primero",
+    "p.pro.cta": "Paso 2: Desbloquear la licencia Pro ($ 9.9)",
+    "p.pro.foot": "Instant Key Dispatch · Suporte Multi-Payment",
     "foot.buy": "Oferta limitada",
     "foot.main": "Sitio principal",
     "foot.support": "Soporte",
     "nav.companion": "HORD English Companion",
-    "p.pro.buyoutDesc": "Un pago por un año de acceso a Pro. Sin renovación automática."
+    "p.pro.buyoutDesc": "Un pago por un año de acceso a Pro. Sin renovación automática.",
+    "dc.section": "La Revolución Layout",
+    "sim.presets": "Los presetos:",
+    "sim.stockWidth": "600 px (X estándar)",
+    "sim.balanced": "850 px (Equilibrado)",
+    "sim.wide": "1050 px (Panorámico)",
+    "sim.viewport": "x.com/home // visualización simulada",
+    "sim.stock": "X estándar",
+    "sim.expanded": "Extensiones ampliadas",
+    "sim.athlete": "Los atletas verificados",
+    "sim.telescope": "Telescopio Espacial",
+    "sim.raw": "4K Activo Raw · 3840x2160",
+    "sim.embrace": "Activo histórico · 4k activo crudo",
+    "sim.webb": "Título: NIRCAM 4K RAW",
+    "sim.technology": "La tendencia en la tecnología",
+    "sim.starship": "El lanzamiento de SpaceX Starship Booster",
+    "sim.worldwide": "Tendencias en todo el mundo",
+    "sim.uefa": "Liga de Campeones de la UEFA",
+    "sim.nba": "Los resultados de la NBA Sports Scores (Clutter)",
+    "kw.section": "El filtro de armas",
+    "kw.reset": "Recuperar todos los objetivos",
+    "kw.stream": "Radar en vivo feed stream",
+    "kw.giveawayBot": "Premio Tecnológico Giveaway Bot",
+    "kw.gossipWire": "Los Gossip Wire de Hollywood",
+    "p.free.note": "No se requiere tarjeta de crédito. instalar directamente desde Chrome Web Store.",
+    "p.free.included": "Capacidades incluidas:",
+    "p.pro.included": "Todas las capacidades pro desbloqueadas:",
+    "foot.rights": "© 2026 HORD Ecosystem · Todos los derechos reservados",
+    "ui.language": "Cambiar idioma",
+    "ui.theme": "Cambiar tema",
+    "kw.placeholder": "Introduce una palabra clave para filtrar",
+    "sim.altStarship": "SpaceX estrella prueba de vuelo",
+    "sim.altAd": "Ejemplo de un post promocionado de YongLian VPN",
+    "sim.altEmbrace": "Cristiano Ronaldo y Lionel Messi en un abrazo histórico",
+    "sim.altNebula": "Descubrimiento de la nebulosa cósmica",
+    "page.title": "HORD X-Threads: bloqueo de anuncios, filtros de palabras clave y centro de alimentación",
+    "page.description": "Bloquear las publicaciones patrocinadas, filtrar las palabras clave y ampliar su feed en X. Probar las demostraciones interactivas y comparar Free y Pro.",
+    "dc.off": "Centrado dinámico desactivado",
+    "dc.adOff": "Bloqueo desactivado: anuncios visibles",
+    "dc.centered": "Modo HORD: laterales ocultos, centrados en la alimentación y ampliados",
+    "dc.standard": "Modo X estándar: 600px de alimentación con barras laterales",
+    "kw.empty": "No hay filtros activos",
+    "kw.count": "Publicaciones silenciadas: {count}",
+    "kw.remove": "Eliminar palabra clave: {word}",
+    "kw.matched": "Palabras clave coincidentes: {words}",
+    "kw.clean": "Contenido de alta señal a ruido",
+    "kw.giveawayPost": "Reposte y etiquete a tres amigos para una oportunidad de ganar un nuevo monitor 4K y $ 500 en tarjetas de regalo.",
+    "kw.taylorPost": "¡Gracias por cantar cada puente en la parte superior de sus pulmones conmigo!",
+    "kw.dramaPost": "Un increíble drama de celebridades detrás de las escenas! Spoilers para la final de la temporada huyeron en línea.",
+    "sim.rustPost": "El centro de alimentación y el bloqueo de anuncios de AST hacen que X sea más fácil de leer al reducir el columno.",
+    "sim.replies": "Respuestas",
+    "sim.reposts": "Repostas",
+    "sim.likes": "Me gustan",
+    "sim.views": "Vistas",
+    "keyword.giveaway": "sorteo",
+    "keyword.scam": "estafa",
+    "keyword.spoilers": "espóileres",
+    "keyword.drama": "polémica",
+    "sim.ultrawide": "1300 px (Ultrapanorámico)",
+    "stat.raw": "Original 4K"
   },
   "fr": {
-    "nav.ad": "AST Ad-Shield",
+    "nav.ad": "Avis sur Ad-Shield",
     "nav.kw": "Radar de mots-clés",
     "nav.center": "Centre dynamique",
     "nav.price": "Offre limitée (9,9 $)",
@@ -2076,93 +2477,152 @@
     "stat.kw": "Précision du radar",
     "stat.area": "Zone lisible étendue",
     "stat.media": "Médias sans perte",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "X standard et centrage dynamique de HORD",
     "dc.title": "Centrez le fil et masquez les barres latérales",
     "dc.desc": "Utilisez les commandes ci-dessous pour régler la largeur du fil et tester le blocage des publicités.",
-    "dc.btn": "CENTRE DYNAMIQUE: ON",
-    "dc.adBtn": "BOUCLIER ANTI-PUB: ACTIF",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "Centrage dynamique activé",
+    "dc.adBtn": "Blocage actif : 2 publicités bloquées",
+    "dc.adBlocked1": "AST a bloqué l'annonce YongLian VPN.",
+    "dc.adBlocked2": "AST a bloqué l'annonce de spam VIP Telegram.",
+    "dc.revealRaw": "Comparaison Raw Ad",
+    "dc.vaporizeAdBtn": "Un bloc avec AST Ad-Shield",
     "ad.guideHint": "Publicité intrusive détectée ! Cliquez pour purifier le fil →",
     "ad.guideBtn": "Bloquer les Pubs · Vue Pure",
     "ad.quickPurge": "Bloquer",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
+    "sim.widthLabel": "Mise à jour de Slider :",
+    "col.leftTag": "[La colonne de clutter gauche]",
+    "col.home": "Maison",
+    "col.explore": "Découvrir",
     "col.notif": "Notifications",
     "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
+    "col.postBtn": "Posté",
+    "col.rightTag": "[La colonne droite de clutter]",
+    "col.subTitle": "Inscrivez-vous au Premium",
+    "col.subDesc": "Inscrivez-vous pour désactiver de nouvelles fonctionnalités et, s’il est admissible, recevez une part des revenus publicitaires.",
+    "col.subBtn": "souscription",
+    "col.trends": "Les tendances pour vous",
+    "feed.prompt": "Qu’est-ce qui se passe ?",
+    "elonTweet": "Le test de vol de l'étoile a pris le booster avec des armes mécaniques ! la vie multiplanétaire est essentielle pour préserver la conscience.",
+    "ronaldoTweet": "Très heureux d'être de retour sur le terrain, et sur la feuille de score!! Et agréable de voir quelques vieux amis! Le respect est timide. #CR7 #Messi",
+    "nasaTweet": "En traversant la poussière et le temps : de nouvelles observations infrarouges révèlent des structures galactiques prématurées formées seulement 300 millions d'années après le Big Bang.",
     "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "Annonce ···",
     "ad1.t1": "[HOT] 90% DE RÉDUCTION: Super VPN Rapide",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "Moins que $0.02/jour · Synchronisation de multi-décorce · Logs zéro 11-yr · Déblocage d'IA 4K",
+    "ad1.bannerText": "YongLian Pro · 180 nœuds connectés · $0.02/jour",
     "ad1.btn": "Installer Maintenant",
     "ad2.name": "Groupe VIP Crypto Alpha",
     "ad2.tag": "Annonce ···",
-    "ad2.t1": "[ALERT] URGENT WHALE LEAK: Tonight 100X Meme Pump scheduled!",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t1": "[ALERT] L’urgence de l’éclairage : ce soir 100x Meme Pump prévu !",
+    "ad2.t2": "Première 200 revendications $1,000 USDT test voucher · 99.8% taux de victoire audité · Join room",
+    "ad2.link": "t.me/whale_insider_vip (passe libre)",
     "ad2.btn": "Rejoindre le Groupe",
     "kw.title": "Radar de mots-clés",
     "kw.desc": "Ajoutez un mot-clé pour masquer les publications correspondantes dans le fil de démonstration.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "Ajouter des mots clés",
+    "kw.presets": "Les mots clés recommandés :",
+    "kw.active": "Les filtres actifs :",
+    "p.tag": "Plans et caractéristiques",
     "p.title": "Comparez les offres Gratuite et Pro",
     "p.desc": "L’offre gratuite permet d’ajuster la mise en page. Pro ajoute le blocage des publicités, les filtres de mots-clés et les téléchargements multimédias illimités.",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "HORD X-Toolkit gratuit",
+    "p.free.sub": "Les outils de lecture et de layout",
     "p.free.badge": "OFFRE GRATUITE",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "Libre pour toujours",
+    "p.free.f1": "Centre dynamique et nettoyage sidebar",
+    "p.free.f2": "Slider de largeur timeline (600px - 1400px)",
+    "p.free.f3": "Sniffer de médias sans perte 4K (5 essais seulement)",
+    "p.free.f4": "Mode de lecture distraction libre",
+    "p.free.l1": "AST Ad-Shield Engine (PRO requis)",
+    "p.free.l2": "Résumé : Vaporizer Radar (PRO requis)",
+    "p.free.l3": "Téléchargements médiatiques 4K illimité (PRO requis)",
     "p.free.cta": "Ajouter à Chrome Gratuitement",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
-    "p.pro.badge": "FLAGSHIP PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.sub": "Toutes les fonctionnalités Pro",
+    "p.pro.badge": "Le drapeau pro",
+    "p.pro.buyout": "Un an d’accès",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ année (~ ¥69)",
+    "p.pro.strike": "$ 19,9 / année",
+    "p.pro.save": "Économisez 50%",
+    "p.pro.f1": "Moteur AST Ad-Shield (bloque 100 % des publicités sponsorisées et frauduleuses)",
+    "p.pro.f2": "Vaporizer Radar (Filtre de Shatter en direct)",
+    "p.pro.f3": "Téléchargements 4K sans limites (Raw MP4 / PNG)",
+    "p.pro.f4": "Réservation dynamique et nettoyage complet des sidebar",
+    "p.pro.f5": "Extrait d'une échelle jusqu'à 1400px",
+    "p.pro.f6": "Activer jusqu'à 2 appareils personnels",
+    "p.pro.f7": "24/7 Priorité E-mail & Support technique",
+    "p.pro.storeLink": "Étape 1 : Installez d’abord l’extension Chrome",
+    "p.pro.cta": "Étape 2 : Déconnecter la licence Pro ($ 9.9)",
+    "p.pro.foot": "Instant Key Dispatch · Soutien à plusieurs paiements",
     "foot.buy": "Offre limitée",
     "foot.main": "Site principal",
     "foot.support": "Assistance",
     "nav.companion": "HORD English Companion",
-    "p.pro.buyoutDesc": "Un paiement unique pour un an d’accès à Pro. Sans renouvellement automatique."
+    "p.pro.buyoutDesc": "Un paiement unique pour un an d’accès à Pro. Sans renouvellement automatique.",
+    "dc.section": "La révolution du layout",
+    "sim.presets": "Prédécesse :",
+    "sim.stockWidth": "600 px (X standard)",
+    "sim.balanced": "850 px (Équilibré)",
+    "sim.wide": "1050 px (Large)",
+    "sim.viewport": "x.com/home · aperçu simulé",
+    "sim.stock": "X standard",
+    "sim.expanded": "Le widescreen est élargi",
+    "sim.athlete": "Athlète vérifié",
+    "sim.telescope": "Le télescope spatial",
+    "sim.raw": "4K actif brut · 3840x2160",
+    "sim.embrace": "Actifs historiques · 4k actifs crus",
+    "sim.webb": "Résultats pour NIRCAM 4K RAW",
+    "sim.technology": "La tendance dans la technologie",
+    "sim.starship": "SpaceX StarShip Booster enregistré",
+    "sim.worldwide": "Trends dans le monde entier",
+    "sim.uefa": "Légion des champions de l'UEFA",
+    "sim.nba": "Les résultats sportifs de la NBA (Clutter)",
+    "kw.section": "Le filtre d'armes",
+    "kw.reset": "Récupérer tous les objectifs",
+    "kw.stream": "Le radar en direct",
+    "kw.giveawayBot": "Prix Tech Giveaway",
+    "kw.gossipWire": "Les Gossip Wire de Hollywood",
+    "p.free.note": "Aucune carte bancaire requise. Installez depuis le Chrome Web Store.",
+    "p.free.included": "Capacités comprises :",
+    "p.pro.included": "Toutes les fonctionnalités offertes :",
+    "foot.rights": "© 2026 HORD Ecosystem · Tous droits réservés",
+    "ui.language": "Changer de langue",
+    "ui.theme": "Changer de thème",
+    "kw.placeholder": "Saisissez un mot-clé à filtrer",
+    "sim.altStarship": "SpaceX StarShip Test de vol",
+    "sim.altAd": "Exemple d'un post promo YongLian VPN",
+    "sim.altEmbrace": "Cristiano Ronaldo et Lionel Messi, un embrassement historique",
+    "sim.altNebula": "Découverte de la nébuleuse cosmique",
+    "page.title": "HORD X-Threads : blocage des annonces, filtres de mots clés et centralisation des aliments",
+    "page.description": "Bloquer les messages sponsorisés, filtrer les mots-clés et étendre votre feed sur X. Essayez les démonstrations interactives et comparez Free et Pro.",
+    "dc.off": "Centrage dynamique désactivé",
+    "dc.adOff": "Blocage désactivé : publicités visibles",
+    "dc.centered": "Mode HORD : les sidebars cachés, focalisés et étendus",
+    "dc.standard": "Mode X standard: 600px de feed avec des barres latérales",
+    "kw.empty": "Pas de filtres actifs",
+    "kw.count": "Publications masquées : {count}",
+    "kw.remove": "Supprimer le mot-clé : {word}",
+    "kw.matched": "Mots-clés correspondants : {words}",
+    "kw.clean": "Contenu haut signal à bruit",
+    "kw.giveawayPost": "Reposez et marquez trois amis pour une chance de gagner un nouveau moniteur 4K et 500 $ dans les cartes cadeaux.",
+    "kw.taylorPost": "Merci de chanter chaque pont au sommet de vos poumons avec moi !",
+    "kw.dramaPost": "Un drame de célébrités incroyable derrière les scènes! Spoilers pour la finale de la saison ont été jetés en ligne.",
+    "sim.rustPost": "La concentration des aliments et le blocage des annonces AST rendent le X plus facile à lire en réduisant le clutter.",
+    "sim.replies": "Réponses",
+    "sim.reposts": "Republications",
+    "sim.likes": "J’aime",
+    "sim.views": "Les vues",
+    "keyword.giveaway": "concours",
+    "keyword.scam": "arnaque",
+    "keyword.spoilers": "révélations",
+    "keyword.drama": "polémique",
+    "sim.ultrawide": "1300 px (Ultralarge)",
+    "stat.raw": "Original 4K"
   },
   "de": {
-    "nav.ad": "AST Ad-Shield",
+    "nav.ad": "Anzeige für Ad-Shield",
     "nav.kw": "Keyword-Radar",
     "nav.center": "Dynamisches Zentrum",
     "nav.price": "Zeitlich begrenzt ($9.9)",
@@ -2177,93 +2637,152 @@
     "stat.kw": "Keyword-Genauigkeit",
     "stat.area": "Lesebereich erweitert",
     "stat.media": "Medien ohne Qualitätsverlust",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "Standard-X und dynamische Zentrierung von HORD",
     "dc.title": "Feed zentrieren und Seitenleisten ausblenden",
     "dc.desc": "Passe unten die Feed-Breite an und teste den Werbeblocker.",
-    "dc.btn": "DYNAMISCHE ZENTRIERUNG: AN",
-    "dc.adBtn": "WERBESCHILD: AKTIV",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "Dynamische Zentrierung an",
+    "dc.adBtn": "Werbeblocker an: 2 Anzeigen blockiert",
+    "dc.adBlocked1": "AST blockiert die YongLian VPN-Werbung.",
+    "dc.adBlocked2": "AST blockiert die Telegram VIP-Spam-Anzeige.",
+    "dc.revealRaw": "Verhältnis zu Raw Ad",
+    "dc.vaporizeAdBtn": "Block mit AST Ad-Shield",
     "ad.guideHint": "Aufdringliche Werbung erkannt! Klicken für sauberen Feed →",
     "ad.guideBtn": "Werbung blockieren · Reine Sicht",
     "ad.quickPurge": "Blockieren",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
+    "sim.widthLabel": "Fütterungswidth Slider:",
+    "col.leftTag": "[Letzte Klitterkolonne]",
+    "col.home": "Zuhause",
+    "col.explore": "Entdecken",
+    "col.notif": "Notifikationen",
+    "col.msg": "Nachrichten",
+    "col.postBtn": "Posten",
+    "col.rightTag": "[Rechts Clutter Kolumne]",
+    "col.subTitle": "Abonnieren Sie sich für Premium",
+    "col.subDesc": "Abonnieren Sie sich, um neue Funktionen zu enthüllen und, falls zulässig, erhalten Sie einen Anteil an Ads Einnahmen.",
+    "col.subBtn": "Abonnieren",
+    "col.trends": "Trends für Sie",
+    "feed.prompt": "Was geschieht?!",
+    "elonTweet": "StarShip-Flight-Test hat den Booster mit mechanischen Armen gefangen!Multiplanetäres Leben ist unerlässlich, um das Bewusstsein zu erhalten.",
+    "ronaldoTweet": "So glücklich, wieder auf dem Platz zu sein, und auf der Score!! Und schön, einige alte Freunde zu sehen! Respekt ist zeitlos. #CR7 #Messi",
+    "nasaTweet": "Durch Staub und Zeit: Neue Infrarotbeobachtungen enthüllen frühzeitige galaktische Strukturen, die erst 300 Millionen Jahre nach dem Big Bang gebildet wurden.",
     "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "Werbung ···",
     "ad1.t1": "[HOT] 90% RABATT: Ultraschnelles VPN",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "Niedrig als $0.02/Tag · Multi-Gerät Synchronisierung · 11-yr Zero Logs · 4K AI Unblock",
+    "ad1.bannerText": "YongLian Pro · 180 Node verbunden · $0.02/Tag",
     "ad1.btn": "Jetzt Installieren",
     "ad2.name": "Krypto-Insider VIP-Gruppe",
     "ad2.tag": "Werbung ···",
-    "ad2.t1": "[ALERT] URGENT WHALE LEAK: Tonight 100X Meme Pump scheduled!",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t1": "[ALERT] URGENT WALE LEAK: Heute Abend 100X Meme Pump gepland!",
+    "ad2.t2": "Erste 200 Ansprüche $1,000 USDT Test-Voucher · 99.8% Gewinnrate auditiert · Beteiligung",
+    "ad2.link": "t.me/whale_insider_vip (kostenloser Zugang)",
     "ad2.btn": "Gruppe Beitreten",
     "kw.title": "Keyword-Radar",
     "kw.desc": "Füge ein Stichwort hinzu, um passende Beiträge im Demo-Feed auszublenden.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "Keyword hinzufügen",
+    "kw.presets": "Empfohlene Schlüsselwörter:",
+    "kw.active": "Aktiver Filter sind:",
+    "p.tag": "Pläne und Merkmale",
     "p.title": "Kostenlos und Pro vergleichen",
     "p.desc": "Die Layout-Einstellungen sind kostenlos. Pro bietet Werbeblockierung, Stichwortfilter und unbegrenzte Mediendownloads.",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "HORD X-Toolkit kostenlos",
+    "p.free.sub": "Lesen und Layout Tools",
     "p.free.badge": "KOSTENLOSE VERSION",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "Freie für immer",
+    "p.free.f1": "Dynamic Centering und Sidebar Clearance",
+    "p.free.f2": "Schieberegler für Feedbreite (600px–1400px)",
+    "p.free.f3": "4K Verlustefreie Media Sniffer (5 Prüfungen nur)",
+    "p.free.f4": "Distraction-Free Reading-Modus",
+    "p.free.l1": "AST Ad-Shield Engine (PRO erforderlich)",
+    "p.free.l2": "Keyword Vaporizer Radar (PRO erforderlich)",
+    "p.free.l3": "Unlimited 4K Media Downloads (PRO erforderlich)",
     "p.free.cta": "Zu Chrome hinzufügen (Kostenlos)",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
-    "p.pro.badge": "FLAGSHIP PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.sub": "Alle Pro Funktionen",
+    "p.pro.badge": "Flaggschiff Pro",
+    "p.pro.buyout": "1 Jahr Zugang",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ Jahr (ca. ¥69)",
+    "p.pro.strike": "19,9 € / Jahr",
+    "p.pro.save": "Sparen Sie 50%",
+    "p.pro.f1": "AST Ad-Shield Engine (Block 100% Sponsored & Scam Ads)",
+    "p.pro.f2": "Keyword-Vaporizer-Radar (Filter für Live-Beiträge)",
+    "p.pro.f3": "Unbegrenzte 4K-Mediendownloads (MP4/PNG)",
+    "p.pro.f4": "Dynamic Centering & Complete Sidebar Reinigung",
+    "p.pro.f5": "Ultrawide Feed Scaling bis zu 1400px",
+    "p.pro.f6": "Aktivieren Sie auf bis zu 2 persönlichen Geräten",
+    "p.pro.f7": "24/7 Priorität E-Mail & technische Unterstützung",
+    "p.pro.storeLink": "Schritt 1: Installieren Sie Chrome Extension zuerst",
+    "p.pro.cta": "Schritt 2: Unlock Pro Lizenz (9,9 US-Dollar)",
+    "p.pro.foot": "Instant Key Dispatch - Multi-Payment-Support",
     "foot.buy": "Angebot",
     "foot.main": "Hauptseite",
-    "foot.support": "Support",
+    "foot.support": "Unterstützung",
     "nav.companion": "HORD English Companion",
-    "p.pro.buyoutDesc": "Einmal zahlen und Pro ein Jahr nutzen. Keine automatische Verlängerung."
+    "p.pro.buyoutDesc": "Einmal zahlen und Pro ein Jahr nutzen. Keine automatische Verlängerung.",
+    "dc.section": "Layout Revolution",
+    "sim.presets": "Präsetierungen :",
+    "sim.stockWidth": "600 px (Standard-X)",
+    "sim.balanced": "850 px (Ausgewogen)",
+    "sim.wide": "1050 px (Breit)",
+    "sim.ultrawide": "1300 px (Ultrabreit)",
+    "sim.viewport": "x.com/home // simulierte Viewport",
+    "sim.stock": "Standard-X",
+    "sim.expanded": "Widescreen erweitert",
+    "sim.athlete": "verifizierte Athleten",
+    "sim.telescope": "Weltraumteleskop",
+    "sim.raw": "4K-Medien ohne Qualitätsverlust · 3840x2160",
+    "sim.embrace": "historische Verpackung · 4K Rohmögenswerte",
+    "sim.webb": "Webb NIRCAM 4K RAW",
+    "sim.technology": "Trends in der Technologie",
+    "sim.starship": "SpaceX StarShip Booster Fassung",
+    "sim.worldwide": "Trends weltweit",
+    "sim.uefa": "Highlights der UEFA Champions League",
+    "sim.nba": "NBA Sports Scores (Schlagwort)",
+    "kw.section": "Kernfilter Waffen",
+    "kw.reset": "Wiederherstellen aller Ziele",
+    "kw.stream": "Radar Live Feed Stream",
+    "kw.giveawayBot": "Bot für Technik-Gewinnspiele",
+    "kw.gossipWire": "Die Hollywood Gossip Wire",
+    "p.free.note": "Keine Kreditkarte erforderlich. Installieren Sie direkt aus dem Chrome Web Store.",
+    "p.free.included": "Inbegriffen Kapazitäten:",
+    "p.pro.included": "Alle unlocked pro Kapazitäten:",
+    "foot.rights": "© 2026 HORD Ecosystem · Alle Rechte vorbehalten",
+    "ui.language": "Sprache wechseln",
+    "ui.theme": "Design wechseln",
+    "kw.placeholder": "Einführen Sie ein Schlüsselwort, um zu filtern",
+    "sim.altStarship": "SpaceX StarShip Flugtest",
+    "sim.altAd": "Beispiel eines promoten YongLian VPN-Posts",
+    "sim.altEmbrace": "Cristiano Ronaldo und Lionel Messi in historischer Umgebung",
+    "sim.altNebula": "Deep Cosmic Nebula Entdeckung",
+    "page.title": "HORD X-Threads: Ad-Blocking, Keyword-Filter und Feed-Centering",
+    "page.description": "Blockieren Sie gesponserte Beiträge, filtern Sie Schlüsselwörter und erweitern Sie Ihren Feed auf X. Versuchen Sie die interaktiven Demos und vergleichen Sie Free und Pro.",
+    "dc.off": "Dynamische Zentrierung aus",
+    "dc.adOff": "Werbeblocker aus: Anzeigen sichtbar",
+    "dc.centered": "HORD-Modus: Sidebars versteckt, Fütterung zentralisiert und erweitert",
+    "dc.standard": "Standard X-Modus: 600px mit Seitenbars",
+    "kw.empty": "Keine aktiven Filter",
+    "kw.count": "Ausgeblendete Beiträge: {count}",
+    "kw.remove": "Stichwort entfernen: {word}",
+    "kw.matched": "Passende Stichwörter: {words}",
+    "kw.clean": "High Signal-to-Soise-Inhalte",
+    "kw.giveawayPost": "Repost und tag drei Freunde für eine Chance, einen neuen 4K-Monitor und $500 in Geschenkkarten zu gewinnen.",
+    "kw.taylorPost": "Die Eras Tour war reine Magie! danke für die Sängung jeder Brücke an der Spitze Ihrer Lungen mit mir!",
+    "kw.dramaPost": "Unglaubliche Celebrity-Drama hinter den Szenen! Spoilers für die Saisonfinale fliegen online.",
+    "sim.rustPost": "Die Fütterzentrierung und die AST-Anzeigenblockierung machen X einfacher zu lesen, indem es den Schleier reduziert.",
+    "sim.replies": "Antworten",
+    "sim.reposts": "Nachrichten",
+    "sim.likes": "Genießen",
+    "sim.views": "Aussichten",
+    "keyword.giveaway": "Gewinnspiel",
+    "keyword.scam": "Betrug",
+    "keyword.spoilers": "Spoiler",
+    "keyword.drama": "Drama",
+    "stat.raw": "4K-Original"
   },
   "pt": {
-    "nav.ad": "AST Ad-Shield",
+    "nav.ad": "Apresentação Ad-Shield",
     "nav.kw": "Radar de palavras-chave",
     "nav.center": "Centro dinâmico",
     "nav.price": "Oferta limitada ($9.9)",
@@ -2278,93 +2797,152 @@
     "stat.kw": "Precisão do radar",
     "stat.area": "Área legível ampliada",
     "stat.media": "Mídia sem perdas",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "X padrão versus centralização dinâmica da HORD",
     "dc.title": "Centralize o feed e oculte as barras laterais",
     "dc.desc": "Use os controles abaixo para ajustar a largura do feed e testar o bloqueio de anúncios.",
-    "dc.btn": "CENTRO DINÂMICO: ATIVO",
-    "dc.adBtn": "ESCUDO DE ANÚNCIOS: ATIVO",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "Centralização dinâmica ativada",
+    "dc.adBtn": "Bloqueio ativo: 2 anúncios bloqueados",
+    "dc.adBlocked1": "AST bloqueou o YongLian VPN ad.",
+    "dc.adBlocked2": "AST bloqueou o anúncio de spam VIP do Telegram.",
+    "dc.revealRaw": "Comparação de anúncios Raw",
+    "dc.vaporizeAdBtn": "Bancos com AST Ad-Shield",
     "ad.guideHint": "Anúncio irritante detectado! Clique para limpar seu feed →",
     "ad.guideBtn": "Bloquear Anúncios · Vista Limpa",
     "ad.quickPurge": "Bloquear",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
+    "sim.widthLabel": "Apresentação do Slider:",
+    "col.leftTag": "[A coluna esquerda do clutter]",
+    "col.home": "Casa",
+    "col.explore": "Explorar",
+    "col.notif": "Notificações",
+    "col.msg": "Mensagens",
+    "col.postBtn": "Postado",
+    "col.rightTag": "[A coluna do clutter direito]",
+    "col.subTitle": "Inscreva-se no Premium",
+    "col.subDesc": "Inscreva-se para desbloquear novas funcionalidades e, se elegível, receba uma parte de receita de anúncios.",
+    "col.subBtn": "Subscrição",
+    "col.trends": "Tendências para você",
+    "feed.prompt": "O que está acontecendo?!",
+    "elonTweet": "O teste de voo da estrela capturou o booster com braços mecânicos!A vida multiplanetária é essencial para preservar a consciência.",
+    "ronaldoTweet": "Que alegria voltar ao campo e ao placar! É bom rever velhos amigos. O respeito é eterno. #CR7 #Messi",
+    "nasaTweet": "Passando por poeira e tempo: Novas observações infravermelhas revelam estruturas galácticas precoce formadas apenas 300 milhões de anos após o Big Bang.",
     "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "Anúncio ···",
     "ad1.t1": "[HOT] 90% OFF: Super VPN Ultra Rápido",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "Baixo a $0.02/dia · Sincronização de múltiplos dispositivos · Logs zero 11-yr · Desbloqueio de 4K AI",
+    "ad1.bannerText": "YongLian Pro · 180 Nodes conectados · $0.02/Dia",
     "ad1.btn": "Instalar Agora",
     "ad2.name": "Grupo VIP Cripto Alpha",
     "ad2.tag": "Anúncio ···",
-    "ad2.t1": "[ALERT] URGENT WHALE LEAK: Tonight 100X Meme Pump scheduled!",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t1": "[ALERT] URGENT WALE LEAK: Tonight 100X Meme Pump planejado!",
+    "ad2.t2": "Primeiro 200 reivindica $1,000 USDT voucher de teste · 99.8% taxa de ganho auditada · Junte-se à sala",
+    "ad2.link": "t.me/whale_insider_vip (passagem livre)",
     "ad2.btn": "Entrar no Grupo",
     "kw.title": "Radar de palavras-chave",
     "kw.desc": "Adicione uma palavra-chave para ocultar as publicações correspondentes no feed de demonstração.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "Adicionar palavras-chave",
+    "kw.presets": "Palavras-chave sugeridas para:",
+    "kw.active": "Filtros ativos:",
+    "p.tag": "Plano e características",
     "p.title": "Compare os planos Gratuito e Pro",
     "p.desc": "O plano Gratuito oferece ajustes de layout. O Pro adiciona bloqueio de anúncios, filtros de palavras-chave e downloads ilimitados de mídia.",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "HORD X-Toolkit Grátis",
+    "p.free.sub": "Ferramentas de leitura e layout",
     "p.free.badge": "PLANO GRATUITO",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "Livre para sempre",
+    "p.free.f1": "Centro Dinâmico e Clearance de Sidebar",
+    "p.free.f2": "Título: Timeline Width Slider (600px - 1400px)",
+    "p.free.f3": "4K Sniffer de mídia sem perda (só 5 tentativas)",
+    "p.free.f4": "Modo de Leitura Grátis",
+    "p.free.l1": "AST Ad-Shield Engine (PRO requerido)",
+    "p.free.l2": "Palavras-chave Vaporizer Radar (PRO Necessário)",
+    "p.free.l3": "Descarga de mídia 4K ilimitada (PRO requerido)",
     "p.free.cta": "Adicionar ao Chrome Grátis",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
-    "p.pro.badge": "FLAGSHIP PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.sub": "Todos os recursos Pro",
+    "p.pro.badge": "Bandeira Pro",
+    "p.pro.buyout": "Um ano de acesso",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ ano (~ ¥69)",
+    "p.pro.strike": "$ 19,9 / ano",
+    "p.pro.save": "Poupança 50%",
+    "p.pro.f1": "AST Ad-Shield Engine (bloqueia 100% de anúncios patrocinados e fraudulentos)",
+    "p.pro.f2": "Palavras-chave Vaporizer Radar (Live Slice Shatter Filter)",
+    "p.pro.f3": "Descarga de mídia 4K (Raw MP4 / PNG)",
+    "p.pro.f4": "Centro dinâmico e limpeza de lateral completa",
+    "p.pro.f5": "Ultra-bread feed escalando até 1400px",
+    "p.pro.f6": "Ativar até 2 dispositivos pessoais",
+    "p.pro.f7": "24/7 prioridade e-mail e suporte técnico",
+    "p.pro.storeLink": "Passo 1: Instale a extensão do Chrome primeiro",
+    "p.pro.cta": "Passo 2: Desbloquear a licença Pro ($ 9,9)",
+    "p.pro.foot": "Instant Key Dispatch - Suporte Multi-Payment",
     "foot.buy": "Oferta limitada",
     "foot.main": "Site principal",
     "foot.support": "Suporte",
     "nav.companion": "HORD English Companion",
-    "p.pro.buyoutDesc": "Pagamento único por um ano de acesso ao Pro. Sem renovação automática."
+    "p.pro.buyoutDesc": "Pagamento único por um ano de acesso ao Pro. Sem renovação automática.",
+    "dc.section": "Layout Revolução",
+    "sim.presets": "Apresentações :",
+    "sim.stockWidth": "600 px (X padrão)",
+    "sim.balanced": "850 px (Equilibrado)",
+    "sim.wide": "1050 px (Tela ampla)",
+    "sim.viewport": "x.com/home // visualização simulada",
+    "sim.stock": "X padrão",
+    "sim.expanded": "Extensão do widescreen",
+    "sim.athlete": "Atletas Verificados",
+    "sim.telescope": "Telescópio Espacial",
+    "sim.raw": "4K Ativos Rurais · 3840x2160",
+    "sim.embrace": "Histórico embraço · 4k ativos crus",
+    "sim.webb": "Informações sobre NIRCAM 4K RAW",
+    "sim.technology": "Tendência em Tecnologia",
+    "sim.starship": "SpaceX StarShip Booster é lançado",
+    "sim.worldwide": "Tendência em todo o mundo",
+    "sim.uefa": "Liga dos Campeões da UEFA",
+    "sim.nba": "Resultados da NBA Sports Scores (Clutter)",
+    "kw.section": "Filtro de arma",
+    "kw.reset": "Resetando todos os objetivos",
+    "kw.stream": "radar feed streaming",
+    "kw.giveawayBot": "Prêmio Tecnológico Giveaway Bot",
+    "kw.gossipWire": "Título: Hollywood Gossip Wire",
+    "p.free.note": "Não é necessário nenhum cartão de crédito. instalar diretamente da Chrome Web Store.",
+    "p.free.included": "Capacidades incluídas:",
+    "p.pro.included": "Todas as capacidades desbloqueadas:",
+    "foot.rights": "© 2026 HORD Ecosystem · Todos os direitos reservados",
+    "ui.language": "Alterar idioma",
+    "ui.theme": "Alternar tema",
+    "kw.placeholder": "Introduza uma palavra-chave para filtrar",
+    "sim.altStarship": "Testes de vôo do SpaceX Starship",
+    "sim.altAd": "Exemplo de um post promocionado YongLian VPN",
+    "sim.altEmbrace": "Cristiano Ronaldo e Lionel Messi em abraço histórico",
+    "sim.altNebula": "Descoberta da Nebulosa Cosmica Profunda",
+    "page.title": "HORD X-Threads: bloqueio de anúncios, filtros de palavras-chave e foco de feed",
+    "page.description": "Bloquear posts patrocinados, filtrar palavras-chave e expandir seu feed em X. Tente os demo interativos e compare Free e Pro.",
+    "dc.off": "Centralização dinâmica desativada",
+    "dc.adOff": "Bloqueio desativado: anúncios visíveis",
+    "dc.centered": "Modo HORD: laterais escondidos, focados no alimento e ampliados",
+    "dc.standard": "Modo X padrão: 600px de alimentação com barra lateral",
+    "kw.empty": "Não há filtros ativos",
+    "kw.count": "Publicações ocultadas: {count}",
+    "kw.remove": "Remover palavra-chave: {word}",
+    "kw.matched": "Palavras-chave correspondentes: {words}",
+    "kw.clean": "Conteúdo de alto sinal para ruído",
+    "kw.giveawayPost": "Reposte e etique três amigos para uma chance de ganhar um novo monitor 4K e US $ 500 em cartões de presente.",
+    "kw.taylorPost": "O Eras Tour foi pura magia!Obrigado por cantar cada ponte no topo dos seus pulmões comigo!",
+    "kw.dramaPost": "Incrível drama de celebridades por trás das cenas! Spoilers para o final da temporada vazou on-line.",
+    "sim.rustPost": "O foco de alimentação e o bloqueio de anúncios AST tornam o X mais fácil de ler, reduzindo o coágulo.",
+    "sim.replies": "Resposta",
+    "sim.reposts": "Repostas",
+    "sim.likes": "Gosto de",
+    "sim.views": "Visões",
+    "keyword.giveaway": "sorteio",
+    "keyword.scam": "golpe",
+    "keyword.spoilers": "spoilers",
+    "keyword.drama": "polêmica",
+    "sim.ultrawide": "1300 px (Tela ultra-ampla)",
+    "stat.raw": "Original 4K"
   },
   "ru": {
-    "nav.ad": "AST Ad-Shield",
+    "nav.ad": "АСТ Ad-Shield",
     "nav.kw": "Радар ключевых слов",
     "nav.center": "Динамический центр",
     "nav.price": "Ограниченное предложение ($9.9)",
@@ -2379,90 +2957,149 @@
     "stat.kw": "Точность радара",
     "stat.area": "Расширение области чтения",
     "stat.media": "Медиа без потерь",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "Обычный X и динамическое центрирование HORD",
     "dc.title": "Расположите ленту по центру и скройте боковые панели",
     "dc.desc": "Измените ширину ленты и проверьте блокировку рекламы с помощью элементов управления ниже.",
-    "dc.btn": "ДИНАМИЧЕСКИЙ ЦЕНТР: ВКЛ",
-    "dc.adBtn": "ЩИТ РЕКЛАМЫ: АКТИВЕН",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "Центрирование включено",
+    "dc.adBtn": "Блокировка включена: скрыто 2 объявления",
+    "dc.adBlocked1": "AST блокирует YongLian VPN-рекламу.",
+    "dc.adBlocked2": "АСТ блокировал Telegram VIP спам-рекламу.",
+    "dc.revealRaw": "Сравнение Raw Ad",
+    "dc.vaporizeAdBtn": "Блок с AST Ad-Shield",
     "ad.guideHint": "Навязчивая реклама обнаружена! Нажмите для очистки ленты →",
     "ad.guideBtn": "Заблокировать рекламу · Чистый вид",
     "ad.quickPurge": "Скрыть",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
+    "sim.widthLabel": "Слайдер Широкого Слайдера:",
+    "col.leftTag": "[Левая колонка кластера]",
+    "col.home": "Домой",
+    "col.explore": "Исследовать",
+    "col.notif": "уведомления",
+    "col.msg": "Послания",
+    "col.postBtn": "Пост",
+    "col.rightTag": "[Правая колонка кластера]",
+    "col.subTitle": "Подписаться на премию",
+    "col.subDesc": "Подпишитесь на отключение новых функций и, если это допустимо, получите долю доходов от рекламы.",
+    "col.subBtn": "Подписчик",
+    "col.trends": "Тренды для вас",
+    "feed.prompt": "Что происходит?!",
+    "elonTweet": "Тест на полеты звездного судна захватил бустер механическими оружиями!Мультипланетная жизнь необходима для сохранения сознания.",
+    "ronaldoTweet": "Рад снова выйти на поле и увидеть своё имя на табло! Приятно встретить старых друзей. Уважение вне времени. #CR7 #Messi",
+    "nasaTweet": "Новые инфракрасные наблюдения раскрывают ранние галактические структуры, образовавшиеся всего через 300 миллионов лет после Большого взрыва.",
     "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "Реклама ···",
     "ad1.t1": "[HOT] СКИДКА 90%: Сверхбыстрый VPN",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "Низкий до $0.02/дневный · Синхронизация множества устройств · 11-й нулевые записи · 4K AI отключение",
+    "ad1.bannerText": "YongLian Pro · 180 нод соединены · $0.02/День",
     "ad1.btn": "Установить",
     "ad2.name": "VIP-инсайд Крипто Кит",
     "ad2.tag": "Реклама ···",
-    "ad2.t1": "[ALERT] URGENT WHALE LEAK: Tonight 100X Meme Pump scheduled!",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t1": "[АЛЕРТ] УГРАННЫЙ ВАЛЫЙ ЛЕК: Сегодня вечером запланирована 100x Meme Pump!",
+    "ad2.t2": "Первые 200 претензий $1,000 USDT тест ваучер · 99.8% выигрышная ставка проверена · Присоединяйтесь к комнате",
+    "ad2.link": "t.me/whale_insider_vip (Свободный проход)",
     "ad2.btn": "Вступить в группу",
     "kw.title": "Радар ключевых слов",
     "kw.desc": "Добавьте ключевое слово, чтобы скрыть подходящие публикации в демонстрационной ленте.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "Добавить ключевые слова",
+    "kw.presets": "Предложенные ключевые слова:",
+    "kw.active": "Активные фильтры :",
+    "p.tag": "Планы и особенности",
     "p.title": "Сравните бесплатный и Pro",
     "p.desc": "В бесплатной версии можно менять компоновку. В Pro доступны блокировка рекламы, фильтры слов и неограниченные загрузки медиа.",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "HORD X-Toolkit бесплатно",
+    "p.free.sub": "Инструменты для чтения и распределения",
     "p.free.badge": "БЕСПЛАТНАЯ ВЕРСИЯ",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "Свободный навсегда",
+    "p.free.f1": "Динамическая централизация и уборка боковой панели",
+    "p.free.f2": "Временная ширина Slider (600px - 1400px)",
+    "p.free.f3": "4K Media Sniffer без потерь (5 испытаний только)",
+    "p.free.f4": "Дистракционный режим свободного чтения",
+    "p.free.l1": "АСТ Ad-Shield Engine (PRO требуется)",
+    "p.free.l2": "Ключевое слово Vaporizer Radar (PRO Required)",
+    "p.free.l3": "Неограниченные загрузки 4K (необходимые для PRO)",
     "p.free.cta": "Установить в Chrome бесплатно",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
+    "p.pro.sub": "Все про характеристики",
     "p.pro.badge": "ФЛАГМАН PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.buyout": "1 год доступа",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ год (~ ¥69)",
+    "p.pro.strike": "$19.9 / год",
+    "p.pro.save": "Сэкономить 50%",
+    "p.pro.f1": "AST Ad-Shield Engine (Block 100% Sponsored & Scam Ads)",
+    "p.pro.f2": "Ключевое слово Vaporizer Radar (Live Slice Shatter Filter)",
+    "p.pro.f3": "Неограниченные загрузки 4K Raw Media (Raw MP4/PNG)",
+    "p.pro.f4": "Динамическая централизация и полная сетевая чистка",
+    "p.pro.f5": "Ультрашипная мазь скалируется до 1400px",
+    "p.pro.f6": "Активировать до 2 персональных устройств",
+    "p.pro.f7": "24/7 Приоритетная электронная почта и техническая поддержка",
+    "p.pro.storeLink": "Шаг 1: сначала установите расширение Chrome",
+    "p.pro.cta": "Шаг 2: Разблокировать лицензию Pro ($9.9)",
+    "p.pro.foot": "Instant Key Dispatch · Мулти-платежная поддержка",
     "foot.buy": "Предложение",
     "foot.main": "Главная",
     "foot.support": "Поддержка",
     "nav.companion": "HORD English Companion",
-    "p.pro.buyoutDesc": "Разовая оплата за год доступа к Pro. Без автопродления."
+    "p.pro.buyoutDesc": "Разовая оплата за год доступа к Pro. Без автопродления.",
+    "dc.section": "Революция layout",
+    "sim.presets": "Презентация →",
+    "sim.stockWidth": "600 px (Обычный X)",
+    "sim.balanced": "850 px (Сбалансированный)",
+    "sim.wide": "1050 px (Широкий)",
+    "sim.viewport": "x.com/home // симулированный viewport",
+    "sim.stock": "Обычный X",
+    "sim.expanded": "Широкий экран расширен",
+    "sim.athlete": "проверенный спортсмен",
+    "sim.telescope": "космический телескоп",
+    "sim.raw": "Медиа 4K без потерь · 3840x2160",
+    "sim.embrace": "Историческая оболочка · 4K сырые активы",
+    "sim.webb": "Уеб NIRCAM 4K RAW",
+    "sim.technology": "Тренды в технологиях",
+    "sim.starship": "Скачать SpaceX Starship Booster Catch",
+    "sim.worldwide": "Тенденции по всему миру",
+    "sim.uefa": "Лига чемпионов УЕФА",
+    "sim.nba": "Результаты NBA Sports Scores (Clutter)",
+    "kw.section": "Фильтр оружия",
+    "kw.reset": "Реставрировать все цели",
+    "kw.stream": "Радар Live Feed Stream",
+    "kw.giveawayBot": "Техническая премия Giveaway Bot",
+    "kw.gossipWire": "Голливудский Gossip Wire",
+    "p.free.note": "Кредитная карта не требуется. установка напрямую из Chrome Web Store.",
+    "p.free.included": "Включенные возможности:",
+    "p.pro.included": "Все проблокированные возможности:",
+    "foot.rights": "© 2026 HORD Ecosystem · Все права защищены",
+    "ui.language": "Сменить язык",
+    "ui.theme": "Переключить тему",
+    "kw.placeholder": "Введите ключевое слово для фильтрации",
+    "sim.altStarship": "Тест на полеты SpaceX Starship",
+    "sim.altAd": "Пример продвинутого сайта YongLian VPN",
+    "sim.altEmbrace": "Кристиано Роналду и Лионель Месси в исторической обмороке",
+    "sim.altNebula": "Космическая глубокая облачность",
+    "page.title": "HORD X-Threads: блокирование рекламы, фильтры ключевых слов и централизация кормов",
+    "page.description": "Блокировать спонсированные сообщения, фильтровать ключевые слова и расширять свой feed на X. Попробуйте интерактивные демо и сравнить Free и Pro.",
+    "dc.off": "Центрирование выключено",
+    "dc.adOff": "Блокировка выключена: реклама видна",
+    "dc.centered": "Модуль HORD: страницы скрыты, корм центрированный и расширенный",
+    "dc.standard": "Стандартный X-режим: 600px feed с боковыми лентами",
+    "kw.empty": "Нет активных фильтров",
+    "kw.count": "Скрыто публикаций: {count}",
+    "kw.remove": "Удалить ключевое слово: {word}",
+    "kw.matched": "Совпадения по словам: {words}",
+    "kw.clean": "Высокий сигнал-на-шумный контент",
+    "kw.giveawayPost": "Откладывайте и ознакомьтесь с тремя друзьями с возможностью выиграть новый монитор 4K и 500 долларов в подарочных картах.",
+    "kw.taylorPost": "Путешествие в Эрас была чистой магией! спасибо за пение каждого моста на вершине ваших легких со мной!",
+    "kw.dramaPost": "Невероятная знаменитостская драма за сценами!Спуйлеры для финала сезона вылетели онлайн.",
+    "sim.rustPost": "Центрирование кормов и блокирование рекламы AST делают X проще читать, уменьшая сгустку.",
+    "sim.replies": "Ответы",
+    "sim.reposts": "Репортаж",
+    "sim.likes": "Любит",
+    "sim.views": "Виды",
+    "keyword.giveaway": "розыгрыш",
+    "keyword.scam": "мошенничество",
+    "keyword.spoilers": "спойлеры",
+    "keyword.drama": "скандал",
+    "sim.ultrawide": "1300 px (Сверхширокий)",
+    "stat.raw": "Оригинал 4K"
   },
   "hi": {
     "nav.ad": "AST विज्ञापन अवरोधक",
@@ -2480,93 +3117,152 @@
     "stat.kw": "कीवर्ड सटीकता",
     "stat.area": "पठनीय क्षेत्र विस्तार",
     "stat.media": "लॉसलेस मीडिया",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "मानक X और HORD की केंद्रित फ़ीड की तुलना",
     "dc.title": "फ़ीड बीच में रखें और साइडबार छिपाएँ",
     "dc.desc": "नीचे दिए नियंत्रणों से फ़ीड की चौड़ाई बदलें और विज्ञापन अवरोधक आज़माएँ।",
-    "dc.btn": "डायनामिक सेंटर: ऑन",
-    "dc.adBtn": "विज्ञापन शील्ड: सक्रिय",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "फ़ीड को बीच में रखना चालू है",
+    "dc.adBtn": "विज्ञापन अवरोधक चालू है: 2 विज्ञापन रोके गए",
+    "dc.adBlocked1": "एएसटी ने YongLian VPN विज्ञापन को अवरुद्ध किया है।",
+    "dc.adBlocked2": "एएसटी ने टेलीग्राम वीआईपी स्पैम विज्ञापन को अवरुद्ध किया।",
+    "dc.revealRaw": "Raw Ad की तुलना करें",
+    "dc.vaporizeAdBtn": "एएसटी Ad-Shield के साथ ब्लॉक",
     "ad.guideHint": "कष्टप्रद विज्ञापन मिला! फ़ीड को साफ़ करने के लिए टैप करें →",
     "ad.guideBtn": "विज्ञापन ब्लॉक करें · साफ़ दृश्य",
     "ad.quickPurge": "ब्लॉक करें",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
-    "ad1.name": "YongLian अल्ट्रा VPN",
+    "sim.widthLabel": "स्लाइड स्लाइडर:",
+    "col.leftTag": "[बाएं क्लॉटर स्तंभ]",
+    "col.home": "घर",
+    "col.explore": "खोजें",
+    "col.notif": "सूचनाएं",
+    "col.msg": "संदेश",
+    "col.postBtn": "पोस्टर",
+    "col.rightTag": "[सही स्लॉट स्लॉट]",
+    "col.subTitle": "प्रीमियम के लिए साइन अप",
+    "col.subDesc": "नई सुविधाओं को अनलॉक करने के लिए साइन अप करें और यदि योग्य है, तो विज्ञापन आय का एक हिस्सा प्राप्त करें।",
+    "col.subBtn": "सदस्यता",
+    "col.trends": "आपके लिए रुझान",
+    "feed.prompt": "क्या हो रहा है !",
+    "elonTweet": "सितारे जहाज उड़ान परीक्षण ने मैकेनिकल हथियारों के साथ बूस्टर को पकड़ लिया! मल्टीप्लांटिक जीवन जागरूकता को बनाए रखने के लिए आवश्यक है।",
+    "ronaldoTweet": "इतना खुशी है कि मैदान पर वापस आ रहा है, और स्कोर शीट पर! और कुछ पुराने दोस्तों को देखने के लिए अच्छा है! सम्मान समय के बिना है. #CR7 #Messi",
+    "nasaTweet": "धूल और समय के माध्यम से घूमते हुए: नए अंतर्दृष्टि अवलोकनों से पता चलता है कि बिग बैंग के 300 मिलियन साल बाद ही प्रारंभिक गैलेक्सी संरचनाएं बन गईं।",
+    "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "विज्ञापन ···",
     "ad1.t1": "[HOT] 90% की छूट: सुपर फास्ट VPN",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "$0.02/दिन के रूप में कम · मल्टी-डिवाइस सिंक्रनाइज़ेशन · 11-yr शून्य लॉग · 4K एआई अनब्लॉक",
+    "ad1.bannerText": "YongLian Pro · 180 नोड्स कनेक्ट · $0.02/दिन",
     "ad1.btn": "अभी इंस्टॉल करें",
     "ad2.name": "क्रिप्टो व्हेल्स VIP ग्रुप",
     "ad2.tag": "विज्ञापन ···",
-    "ad2.t1": "[ALERT] URGENT WHALE LEAK: Tonight 100X Meme Pump scheduled!",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t1": "[एलर्ट] आपातकालीन वॉल लीक: आज रात 100X मेम पंप योजना बनाई गई है!",
+    "ad2.t2": "पहले 200 दावा $1,000 USDT परीक्षण कूपन · 99.8% विजेता दर समीक्षा · सदस्यता कमरे",
+    "ad2.link": "t.me/whale_insider_vip (मुक्त पास)",
     "ad2.btn": "ग्रुप में शामिल हों",
     "kw.title": "कीवर्ड रडार",
     "kw.desc": "डेमो फ़ीड में मिलती-जुलती पोस्ट छिपाने के लिए एक कीवर्ड जोड़ें।",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "कुंजी शब्द जोड़ें",
+    "kw.presets": "अनुशंसित कुंजी शब्द:",
+    "kw.active": "सक्रिय फ़िल्टर:",
+    "p.tag": "योजनाएं और विशेषताएं",
     "p.title": "मुफ़्त और Pro प्लान की तुलना करें",
     "p.desc": "मुफ़्त प्लान में लेआउट नियंत्रण हैं। Pro में विज्ञापन अवरोधक, कीवर्ड फ़िल्टर और असीमित मीडिया डाउनलोड मिलते हैं।",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "हार्ड एक्स टूलकिट मुफ्त",
+    "p.free.sub": "पढ़ने और लेआउट उपकरण",
     "p.free.badge": "मुफ़्त संस्करण",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "हमेशा के लिए मुक्त",
+    "p.free.f1": "डायनामिक सेंटरिंग और साइडबार क्लीरेंस",
+    "p.free.f2": "टाइमलाइन चौड़ा स्लाइडर (600px - 1400px)",
+    "p.free.f3": "4K हानि-मुक्त मीडिया Sniffer (केवल 5 परीक्षण)",
+    "p.free.f4": "विश्राम-मुक्त पढ़ने का तरीका",
+    "p.free.l1": "एएसटी विज्ञापन शिल्ड इंजन (प्रो आवश्यक)",
+    "p.free.l2": "Keyword Vaporizer Radar (प्रो आवश्यक)",
+    "p.free.l3": "अनगिनत 4K मीडिया डाउनलोड (प्रो आवश्यक)",
     "p.free.cta": "Chrome में निःशुल्क जोड़ें",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
+    "p.pro.sub": "सभी प्रो सुविधाएँ",
     "p.pro.badge": "फ्लैगशिप PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.buyout": "एक साल तक पहुंच",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ वर्ष (~ ¥69)",
+    "p.pro.strike": "$ 19.9 / वर्ष",
+    "p.pro.save": "50% बचत",
+    "p.pro.f1": "AST Ad-Shield इंजन (100% प्रायोजित और धोखाधड़ी विज्ञापनों को अवरुद्ध करता है)",
+    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter फ़िल्टर)",
+    "p.pro.f3": "अनगिनत 4K Raw Media डाउनलोड (Raw MP4 / PNG)",
+    "p.pro.f4": "गतिशील केंद्र और पूर्ण साइडबार सफाई",
+    "p.pro.f5": "अल्ट्राविड फ़ीड स्केलिंग 1400px तक",
+    "p.pro.f6": "2 व्यक्तिगत उपकरणों पर सक्रिय करें",
+    "p.pro.f7": "24/7 प्राथमिकता ईमेल और तकनीकी सहायता",
+    "p.pro.storeLink": "चरण 1: पहले Chrome एक्सटेंशन स्थापित करें",
+    "p.pro.cta": "चरण 2: अनलॉक प्रो लाइसेंस ($ 9.9)",
+    "p.pro.foot": "Instant Key Dispatch · Multi-Payment समर्थन",
     "foot.buy": "सीमित ऑफ़र",
     "foot.main": "मुख्य वेबसाइट",
     "foot.support": "सहायता",
     "nav.companion": "HORD English Companion",
-    "p.pro.buyoutDesc": "एक बार भुगतान करके एक साल Pro इस्तेमाल करें। अपने आप नवीनीकरण नहीं होता।"
+    "p.pro.buyoutDesc": "एक बार भुगतान करके एक साल Pro इस्तेमाल करें। अपने आप नवीनीकरण नहीं होता।",
+    "dc.section": "लेआउट क्रांति",
+    "sim.presets": "प्रीमियम :",
+    "sim.stockWidth": "600 px (मानक X)",
+    "sim.balanced": "850 px (संतुलित)",
+    "sim.wide": "1050 px (चौड़ा)",
+    "sim.ultrawide": "1300 px (अत्यधिक चौड़ा)",
+    "sim.viewport": "x.com/home // सिमुलेटेड दृश्य पोर्ट",
+    "sim.stock": "मानक X",
+    "sim.expanded": "विस्तारित विंडोज",
+    "sim.athlete": "अनुमोदित एथलीट",
+    "sim.telescope": "अंतरिक्ष टेलीस्कोप",
+    "sim.raw": "4K कच्चे माल · 3840x2160",
+    "sim.embrace": "ऐतिहासिक कब्जा · 4K कच्चे संपत्ति",
+    "sim.webb": "वेब NIRCAM 4K RAW",
+    "sim.technology": "प्रौद्योगिकी में रुझान",
+    "sim.starship": "स्पेसएक्स स्टारशिप बूस्टर कैच",
+    "sim.worldwide": "दुनिया भर में रुझान",
+    "sim.uefa": "UEFA चैंपियंस लीग की शुरुआत",
+    "sim.nba": "NBA स्पोर्ट्स स्कोर (Clutter)",
+    "kw.section": "हथियार फ़िल्टर",
+    "kw.reset": "सभी लक्ष्यों को पुनर्स्थापित करें",
+    "kw.stream": "रेडार लाइव फूड स्ट्रीम",
+    "kw.giveawayBot": "टेक्नोलॉजी पुरस्कार Giveaway Bot",
+    "kw.gossipWire": "हॉलीवुड गोसिप वायर",
+    "p.free.note": "कोई क्रेडिट कार्ड की आवश्यकता नहीं है. Chrome वेब स्टोर से सीधे स्थापित करें.",
+    "p.free.included": "क्षमताओं में शामिल हैं:",
+    "p.pro.included": "सभी अनलॉक प्रो क्षमताओं:",
+    "foot.rights": "© 2026 HORD Ecosystem · सभी अधिकार सुरक्षित",
+    "ui.language": "भाषा बदलें",
+    "ui.theme": "थीम बदलें",
+    "kw.placeholder": "फ़िल्टर करने के लिए एक कुंजी शब्द दर्ज करें",
+    "sim.altStarship": "स्पेसएक्स स्टारशिप उड़ान परीक्षण",
+    "sim.altAd": "एक प्रचारित YongLian VPN पोस्ट का उदाहरण",
+    "sim.altEmbrace": "क्रिस्टियानो रोनाल्डो और लिओनेल मेसी का ऐतिहासिक कब्जा",
+    "sim.altNebula": "Deep Cosmic Nebula के बारे में जानकारी",
+    "page.title": "HORD X-Threads: विज्ञापन अवरोध, कीवर्ड फ़िल्टर और फ़ीड सेंटरिंग",
+    "page.description": "समर्थित पोस्ट को अवरुद्ध करें, कुंजी शब्दों को फ़िल्टर करें और X पर फ़ीड का विस्तार करें. इंटरैक्टिव डेमो का प्रयास करें और मुफ्त और प्रो की तुलना करें.",
+    "dc.off": "फ़ीड को बीच में रखना बंद है",
+    "dc.adOff": "विज्ञापन अवरोधक बंद है: विज्ञापन दिख रहे हैं",
+    "dc.centered": "HORD मोड: साइडबर्स छिपे हुए, फूड केंद्रित और विस्तारित",
+    "dc.standard": "स्टैंडर्ड एक्स मोड: 600px फ़ीड साइडबार्स के साथ",
+    "kw.empty": "कोई सक्रिय फ़िल्टर",
+    "kw.count": "छिपाई गई पोस्ट: {count}",
+    "kw.remove": "कीवर्ड हटाएँ: {word}",
+    "kw.matched": "मेल खाने वाले कीवर्ड: {words}",
+    "kw.clean": "उच्च सिग्नल-टू-डॉयस सामग्री",
+    "kw.giveawayPost": "एक नया 4K मॉनिटर और $ 500 उपहार कार्ड जीतने का मौका के लिए तीन दोस्तों को रिपोस्ट करें और टैग करें।",
+    "kw.taylorPost": "आपके फेफड़ों के शीर्ष पर हर पुल को मेरे साथ गाने के लिए धन्यवाद!",
+    "kw.dramaPost": "दृश्यों के पीछे अविश्वसनीय सेलिब्रिटी ड्रामा! सीजन फाइनल के लिए स्पॉलर ऑनलाइन लीक हो गए।",
+    "sim.rustPost": "फूड सेंटरिंग और एएसटी विज्ञापन ब्लॉकिंग X को क्लाउटर को कम करके पढ़ने में आसान बनाती है।",
+    "sim.replies": "जवाब",
+    "sim.reposts": "रिपोर्टर",
+    "sim.likes": "पसंद",
+    "sim.views": "दृष्टि",
+    "keyword.giveaway": "इनाम की प्रतियोगिता",
+    "keyword.scam": "धोखाधड़ी",
+    "keyword.spoilers": "कहानी का खुलासा",
+    "keyword.drama": "विवाद",
+    "stat.raw": "मूल 4K"
   },
   "it": {
-    "nav.ad": "AST Ad-Shield",
+    "nav.ad": "di Ad-Shield",
     "nav.kw": "Radar parole chiave",
     "nav.center": "Centro dinamico",
     "nav.price": "Offerta limitata ($9.9)",
@@ -2581,93 +3277,152 @@
     "stat.kw": "Precisione del radar",
     "stat.area": "Area leggibile ampliata",
     "stat.media": "Media senza perdita",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "X standard e centratura dinamica di HORD",
     "dc.title": "Centra il feed e nascondi le barre laterali",
     "dc.desc": "Usa i controlli qui sotto per regolare la larghezza del feed e provare il blocco degli annunci.",
-    "dc.btn": "CENTRO DINAMICO: ON",
-    "dc.adBtn": "SCUDO ANNUNCI: ATTIVO",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "Centratura dinamica attiva",
+    "dc.adBtn": "Blocco attivo: 2 annunci bloccati",
+    "dc.adBlocked1": "AST ha bloccato l'annuncio YongLian VPN.",
+    "dc.adBlocked2": "AST ha bloccato l'annuncio spam VIP di Telegram.",
+    "dc.revealRaw": "Risultati di Raw Ad Comparison",
+    "dc.vaporizeAdBtn": "Blocco con AST Ad-Shield",
     "ad.guideHint": "Annuncio invadente rilevato! Clicca per ripulire il feed →",
     "ad.guideBtn": "Blocca Tutti gli Annunci",
     "ad.quickPurge": "Blocca",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
+    "sim.widthLabel": "Fai un slider di larghezza:",
+    "col.leftTag": "[La colonna del clutter sinistro]",
+    "col.home": "La casa",
+    "col.explore": "esplorare",
+    "col.notif": "notifiche",
+    "col.msg": "Messaggi",
+    "col.postBtn": "Postato",
+    "col.rightTag": "[La colonna destra del clutter]",
+    "col.subTitle": "Iscriviti al Premium",
+    "col.subDesc": "Iscriviti per sbloccare nuove funzionalità e, se elettiva, riceverai una quota di reddito pubblicitario.",
+    "col.subBtn": "sottoscritto",
+    "col.trends": "Le tendenze per te",
+    "feed.prompt": "Cosa sta accadendo?!",
+    "elonTweet": "Il test di volo della nave stellare ha catturato il booster con le armi meccaniche! la vita multiplanetaria è essenziale per preservare la coscienza.",
+    "ronaldoTweet": "Sono felice di essere tornato in campo e sul tabellino! È bello rivedere vecchi amici. Il rispetto non passa mai. #CR7 #Messi",
+    "nasaTweet": "Passando per la polvere e il tempo: nuove osservazioni infrarossi rivelano le prime strutture galattiche formate solo 300 milioni di anni dopo il Big Bang.",
     "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "Pubblicità ···",
     "ad1.t1": "[HOT] 90% DI SCONTO: VPN Ultra Veloce",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "Basso fino a $0.02/giorno · Multi-device sincronizzazione · 11-yr zero logs · 4K AI disabilitazione",
+    "ad1.bannerText": "YongLian Pro · 180 nodi connessi · $0.02/giorno",
     "ad1.btn": "Installa Ora",
     "ad2.name": "Gruppo VIP Crypto Alpha",
     "ad2.tag": "Pubblicità ···",
-    "ad2.t1": "[ALERT] URGENT WHALE LEAK: Tonight 100X Meme Pump scheduled!",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t1": "[ALERT] URGENT WALE LEAK: Stasera 100X Meme Pump previsto!",
+    "ad2.t2": "Primo 200 richiede $1,000 USDT voucher di prova · 99.8% tasso di guadagno controllato · Iscriviti alla sala",
+    "ad2.link": "t.me/whale_insider_vip (passaggio gratuito)",
     "ad2.btn": "Unisciti al Gruppo",
     "kw.title": "Radar delle parole chiave",
     "kw.desc": "Aggiungi una parola chiave per nascondere i post corrispondenti nel feed dimostrativo.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "Aggiungi parole chiave",
+    "kw.presets": "Le parole chiave raccomandate:",
+    "kw.active": "I filtri attivi:",
+    "p.tag": "Piani e caratteristiche",
     "p.title": "Confronta Gratis e Pro",
     "p.desc": "Il piano Gratis offre i controlli del layout. Pro aggiunge il blocco degli annunci, i filtri per parole chiave e i download multimediali illimitati.",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "HORD X-Toolkit gratuito",
+    "p.free.sub": "Strumenti di lettura e layout",
     "p.free.badge": "LIVELLO GRATUITO",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "Libero per sempre",
+    "p.free.f1": "Clarificazione di centro dinamico e sidebar",
+    "p.free.f2": "Il timeline width slider (600px - 1400px)",
+    "p.free.f3": "4K Sniffer senza perdite (solo 5 tentativi)",
+    "p.free.f4": "Modalità di lettura libera",
+    "p.free.l1": "AST Ad-Shield Engine (PRO richiesto)",
+    "p.free.l2": "Keyword Vaporizer Radar (PRO richiesto)",
+    "p.free.l3": "Download 4K non limitati (PRO richiesto)",
     "p.free.cta": "Aggiungi a Chrome Gratis",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
-    "p.pro.badge": "FLAGSHIP PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.sub": "Tutte le caratteristiche Pro",
+    "p.pro.badge": "Il flagship pro",
+    "p.pro.buyout": "Un anno di accesso",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ anno (~ ¥69)",
+    "p.pro.strike": "19,9 € / anno",
+    "p.pro.save": "Risparmio del 50%",
+    "p.pro.f1": "Motore AST Ad-Shield (blocca il 100% degli annunci sponsorizzati e fraudolenti)",
+    "p.pro.f2": "Parola chiave Vaporizer Radar (Live Slice Shatter Filter)",
+    "p.pro.f3": "Scarica il video 4K Raw Media (Raw MP4/PNG)",
+    "p.pro.f4": "Centro dinamico e pulizia completa di sidebar",
+    "p.pro.f5": "Ultra wide feed scalare fino a 1400px",
+    "p.pro.f6": "Attivare fino a 2 dispositivi personali",
+    "p.pro.f7": "24/7 e-mail priorità e supporto tecnico",
+    "p.pro.storeLink": "Passo 1: Installazione di Chrome Extension",
+    "p.pro.cta": "Passo 2: Licenza di disattivazione Pro ($ 9.9)",
+    "p.pro.foot": "Instant Key Dispatch · Supporto Multi-Payment",
     "foot.buy": "Offerta limitata",
     "foot.main": "Sito principale",
     "foot.support": "Supporto",
     "nav.companion": "HORD English Companion",
-    "p.pro.buyoutDesc": "Un pagamento per un anno di accesso a Pro. Senza rinnovo automatico."
+    "p.pro.buyoutDesc": "Un pagamento per un anno di accesso a Pro. Senza rinnovo automatico.",
+    "dc.section": "La rivoluzione del layout",
+    "sim.presets": "Il presetto:",
+    "sim.stockWidth": "600 px (X standard)",
+    "sim.wide": "1050 px (Panoramico)",
+    "sim.viewport": "x.com/home // visualizzazione simulata",
+    "sim.stock": "X standard",
+    "sim.expanded": "Il widescreen esteso",
+    "sim.athlete": "Atleti verificati",
+    "sim.telescope": "Il telescopio spaziale",
+    "sim.raw": "4K Asset crudo · 3840x2160",
+    "sim.embrace": "Il patrimonio storico · 4k attivo crudo",
+    "sim.webb": "Sito web NIRCAM 4K RAW",
+    "sim.technology": "La tendenza nella tecnologia",
+    "sim.starship": "SpaceX StarShip Booster, il nuovo trailer",
+    "sim.worldwide": "Trend in tutto il mondo",
+    "sim.uefa": "L’Uefa Champions League è in alto",
+    "sim.nba": "Score sportivo NBA (Clutter)",
+    "kw.section": "Il filtro delle armi",
+    "kw.reset": "Ristrutturare tutti gli obiettivi",
+    "kw.stream": "radar live feed streaming",
+    "kw.giveawayBot": "Premio Tecnico Giveaway Bot",
+    "kw.gossipWire": "Il video di Hollywood Gossip Wire",
+    "p.free.note": "Nessuna carta di credito richiesto. Installare direttamente dal Chrome Web Store.",
+    "p.free.included": "Capacità incluse:",
+    "p.pro.included": "Tutte le capacità pro disattivate:",
+    "foot.rights": "© 2026 HORD Ecosystem · Tutti i diritti riservati",
+    "ui.language": "Cambia lingua",
+    "ui.theme": "Cambia tema",
+    "kw.placeholder": "Inserisci una parola chiave per filtrare",
+    "sim.altStarship": "Test di volo di SpaceX Starship",
+    "sim.altAd": "Esempio di un post promosso YongLian VPN",
+    "sim.altEmbrace": "Cristiano Ronaldo e Lionel Messi, l'abbraccio storico",
+    "sim.altNebula": "La scoperta della nebbia cosmica",
+    "page.title": "HORD X-Threads: blocco degli annunci, filtri di parole chiave e focalizzazione dei feed",
+    "page.description": "Bloccare i post sponsorizzati, filtrare le parole chiave e espandere il feed su X. Prova i demo interattivi e confronta Free e Pro.",
+    "dc.off": "Centratura dinamica disattivata",
+    "dc.adOff": "Blocco disattivato: annunci visibili",
+    "dc.centered": "Modalità HORD: laterali nascosti, alimentati centrati e ampliati",
+    "dc.standard": "Modalità X standard: 600px di alimentazione con bar",
+    "kw.empty": "Nessun filtro attivo",
+    "kw.count": "Post nascosti: {count}",
+    "kw.remove": "Rimuovi parola chiave: {word}",
+    "kw.matched": "Parole chiave corrispondenti: {words}",
+    "kw.clean": "Contenuti di alto segnale a rumore",
+    "kw.giveawayPost": "Rispondi e segnala tre amici per una possibilità di vincere un nuovo monitor 4K e 500 dollari in carte regalo.",
+    "kw.taylorPost": "Grazie per aver cantato ogni ponte al top dei tuoi polmoni con me!",
+    "kw.dramaPost": "Incredibile dramma di celebrità dietro le scene! Spoilers per la finale della stagione scatenato online.",
+    "sim.rustPost": "Il centro alimentare e il blocco degli annunci AST rendono X più facile da leggere riducendo il clutter.",
+    "sim.replies": "Risposte",
+    "sim.reposts": "riposti",
+    "sim.likes": "piace",
+    "sim.views": "visioni",
+    "keyword.giveaway": "concorso",
+    "keyword.scam": "truffa",
+    "keyword.spoilers": "spoiler",
+    "keyword.drama": "polemica",
+    "sim.balanced": "850 px (Bilanciato)",
+    "sim.ultrawide": "1300 px (Ultrapanoramico)",
+    "stat.raw": "Originale 4K"
   },
   "pl": {
-    "nav.ad": "AST Ad-Shield",
+    "nav.ad": "Zestaw Ad-Shield",
     "nav.kw": "Radar słów kluczowych",
     "nav.center": "Dynamiczne centrum",
     "nav.price": "Oferta ograniczona ($9.9)",
@@ -2682,90 +3437,149 @@
     "stat.kw": "Precyzja radaru",
     "stat.area": "Większy obszar czytania",
     "stat.media": "Media bez utraty jakości",
-    "dc.badge": "[ STOCK X VS HORD DYNAMIC CENTER ]",
+    "dc.badge": "Standardowy X a dynamiczne centrowanie HORD",
     "dc.title": "Wyśrodkuj kanał i ukryj panele boczne",
     "dc.desc": "Użyj poniższych elementów sterujących, by zmienić szerokość kanału i przetestować blokowanie reklam.",
-    "dc.btn": "DYNAMICZNE CENTROWANIE: WŁ",
-    "dc.adBtn": "TARCZA REKLAM: AKTYWNA",
-    "dc.adBlocked1": "1 Obnoxious Ad (YongLian VPN) Vaporized by AST Engine (Sanitized)",
-    "dc.adBlocked2": "1 High-Risk Spam Ad (Telegram VIP) Vaporized by AST Engine (Sanitized)",
-    "dc.revealRaw": "Reveal Raw Ad Comparison",
-    "dc.vaporizeAdBtn": "CLICK TO VAPORIZE WITH AST SHIELD",
+    "dc.btn": "Dynamiczne centrowanie włączone",
+    "dc.adBtn": "Blokowanie włączone: 2 reklamy zablokowane",
+    "dc.adBlocked1": "AST blokuje reklamę YongLian VPN.",
+    "dc.adBlocked2": "AST zablokował reklamę spamową Telegram VIP.",
+    "dc.revealRaw": "Porównanie Raw Ad",
+    "dc.vaporizeAdBtn": "Blok z AST Ad-Shield",
     "ad.guideHint": "Wykryto natrętną reklamę! Kliknij, aby wyczyścić feed →",
     "ad.guideBtn": "Zablokuj Reklamy · Czysty Widok",
     "ad.quickPurge": "Ukryj",
-    "sim.widthLabel": "FEED WIDTH SLIDER:",
-    "col.leftTag": "[LEFT CLUTTER COLUMN]",
-    "col.home": "Home",
-    "col.explore": "Explore",
-    "col.notif": "Notifications",
-    "col.msg": "Messages",
-    "col.postBtn": "Post",
-    "col.rightTag": "[RIGHT CLUTTER COLUMN]",
-    "col.subTitle": "Subscribe to Premium",
-    "col.subDesc": "Subscribe to unlock new features and if eligible, receive a share of ads revenue.",
-    "col.subBtn": "Subscribe",
-    "col.trends": "Trends for you",
-    "feed.prompt": "What is happening?!",
-    "elonTweet": "Starship flight test caught the booster with mechanical arms! Multiplanetary life is essential to preserve consciousness.",
-    "ronaldoTweet": "So happy to be back on the pitch, and on the score sheet!! And nice to see some old friends! Respect is timeless. #CR7 #Messi",
-    "nasaTweet": "Peering through dust and time: New infrared observations unveil early galactic structures formed just 300 million years after the Big Bang. Unfiltered universe.",
+    "sim.widthLabel": "Podręcznik width slider:",
+    "col.leftTag": "[Przekierowano lewą kolumnę]",
+    "col.home": "Domy",
+    "col.explore": "Odkryj",
+    "col.notif": "powiadomienia",
+    "col.msg": "Wiadomości",
+    "col.postBtn": "Poczta",
+    "col.rightTag": "[Przekierowano kolumnę prawej kolumny]",
+    "col.subTitle": "Zarejestruj się w Premium",
+    "col.subDesc": "Zarejestruj się, aby odblokować nowe funkcje i, jeśli kwalifikuje się, otrzymasz część przychodów reklam.",
+    "col.subBtn": "subskrypcja",
+    "col.trends": "Trendy dla Ciebie",
+    "feed.prompt": "Co się dzieje?!",
+    "elonTweet": "Test lotu statku gwiazdowego złapał wzmacniacz z mechanicznymi broniami! Życie wieloplanetowe jest niezbędne do zachowania świadomości.",
+    "ronaldoTweet": "Cieszę się z powrotu na boisko i do tabeli wyników! Miło zobaczyć starych przyjaciół. Szacunek jest ponadczasowy. #CR7 #Messi",
+    "nasaTweet": "Przechodząc przez pył i czas: Nowe obserwacje podczerwone ujawniają wczesne struktury galaktyczne powstałe zaledwie 300 milionów lat po Big Bang.",
     "ad1.name": "YongLian Ultra VPN",
     "ad1.tag": "Reklama ···",
     "ad1.t1": "[HOT] 90% ZNIŻKI: Superszybki VPN",
-    "ad1.t2": "Low as $0.02/day · Multi-device sync · 11-yr zero logs · 4K AI unblock",
-    "ad1.bannerText": "YongLian Pro · 180 Nodes Connected · $0.02/Day",
+    "ad1.t2": "Niższe niż $0.02/dni · Synchronizacja wielu urządzeń · 11-yr zero logs · Unblock 4K AI",
+    "ad1.bannerText": "YongLian Pro · 180 węzłów podłączonych · $0.02/Dzień",
     "ad1.btn": "Zainstaluj Teraz",
     "ad2.name": "Grupa VIP Krypto Insider",
     "ad2.tag": "Reklama ···",
-    "ad2.t1": "[ALERT] URGENT WHALE LEAK: Tonight 100X Meme Pump scheduled!",
-    "ad2.t2": "First 200 claim $1,000 USDT test voucher · 99.8% win rate audited · Join room",
-    "ad2.link": "t.me/whale_insider_vip (Free Pass)",
+    "ad2.t1": "[ALERT] URGENT WALE LEAK: Dziś wieczorem 100x Meme Pump zaplanowany!",
+    "ad2.t2": "Pierwsze 200 roszczeń $1,000 USDT test voucher · 99.8% ocena stopy wygranej · Dołącz do pokoju",
+    "ad2.link": "t.me/whale_insider_vip (bezpłatny paszport)",
     "ad2.btn": "Dołącz do Grupy",
     "kw.title": "Radar słów kluczowych",
     "kw.desc": "Dodaj słowo kluczowe, aby ukryć pasujące posty w kanale demonstracyjnym.",
-    "kw.addBtn": "SHATTER KEYWORD",
-    "kw.presets": "CLICK TARGETS:",
-    "kw.active": "ACTIVE RULES:",
-    "p.tag": "TRANSPARENT PLANS · CHOOSE YOUR POWER",
+    "kw.addBtn": "Dodaj słowo kluczowe",
+    "kw.presets": "Zalecane słowa kluczowe:",
+    "kw.active": "Aktywne filtry :",
+    "p.tag": "Plany i cechy",
     "p.title": "Porównaj plan darmowy i Pro",
     "p.desc": "Plan darmowy pozwala zmieniać układ. Pro zapewnia blokowanie reklam, filtry słów kluczowych i pobieranie multimediów bez limitu.",
-    "p.free.name": "HORD X-Toolkit Free",
-    "p.free.sub": "Essential Reading & Layout Freedom",
+    "p.free.name": "HORD X-Toolkit za darmo",
+    "p.free.sub": "Narzędzia do czytania i rozmieszczenia",
     "p.free.badge": "WERSJA DARMOWA",
     "p.free.price": "$0",
-    "p.free.period": "Free Forever",
-    "p.free.f1": "Dynamic Centering & Sidebar Clearance",
-    "p.free.f2": "Timeline Width Slider (600px - 1400px)",
-    "p.free.f3": "4K Lossless Media Sniffer (5 Trials Only)",
-    "p.free.f4": "Distraction-Free Reading Mode",
-    "p.free.l1": "AST Ad-Shield Engine (PRO Required)",
-    "p.free.l2": "Keyword Vaporizer Radar (PRO Required)",
-    "p.free.l3": "Unlimited 4K Media Downloads (PRO Required)",
+    "p.free.period": "Bezpłatne na zawsze",
+    "p.free.f1": "Dynamiczne centrowanie i ukrywanie paneli bocznych",
+    "p.free.f2": "Wyświetlacz czasowy szerokości (600px - 1400px)",
+    "p.free.f3": "4K Media Sniffer bez strat (tylko 5 prób)",
+    "p.free.f4": "Bezpłatny tryb czytania",
+    "p.free.l1": "AST Ad-Shield Engine (PRO wymagane)",
+    "p.free.l2": "Słowo kluczowe Vaporizer Radar (PRO wymagane)",
+    "p.free.l3": "Nieograniczone pobieranie mediów 4K (PRO wymagane)",
     "p.free.cta": "Dodaj do Chrome za Darmo",
     "p.pro.name": "HORD X-Toolkit Pro",
-    "p.pro.sub": "Full Commercial Weapon Suite",
-    "p.pro.badge": "FLAGSHIP PRO",
-    "p.pro.buyout": "1-YEAR BUYOUT",
+    "p.pro.sub": "Wszystkie funkcje Pro",
+    "p.pro.badge": "Flaga Pro",
+    "p.pro.buyout": "1 rok dostępu",
     "p.pro.price": "$9.9",
-    "p.pro.period": "/ year (~¥69)",
-    "p.pro.strike": "$19.9 / year",
-    "p.pro.save": "SAVE 50%",
-    "p.pro.f1": "AST Ad-Shield Engine (Blocks 100% Sponsored & Scam Ads)",
-    "p.pro.f2": "Keyword Vaporizer Radar (Live Slice Shatter Filter)",
-    "p.pro.f3": "Unlimited 4K Raw Media Downloads (Raw MP4/PNG)",
-    "p.pro.f4": "Dynamic Centering & Complete Sidebar Purge",
-    "p.pro.f5": "Ultrawide Feed Scaling Up to 1400px",
-    "p.pro.f6": "Activate on Up to 2 Personal Devices",
-    "p.pro.f7": "24/7 Priority Email & Technical Support",
-    "p.pro.storeLink": "Step 1: Install Chrome Extension First",
-    "p.pro.cta": "Step 2: Unlock Pro License ($9.9)",
-    "p.pro.foot": "Instant Key Dispatch · Multi-Payment Support",
+    "p.pro.period": "/ rok (~ ¥69)",
+    "p.pro.strike": "19,9 zł rocznie",
+    "p.pro.save": "oszczędność 50%",
+    "p.pro.f1": "AST Ad-Shield Engine (Block 100% Sponsored & Scam Ads)",
+    "p.pro.f2": "Słowo kluczowe Vaporizer Radar (Live Slice Shatter Filter)",
+    "p.pro.f3": "Nieograniczone pobieranie 4K Raw Media (Raw MP4/PNG)",
+    "p.pro.f4": "Dynamic Centering i kompletne oczyszczanie pasków",
+    "p.pro.f5": "Ultrawide Feed Skala do 1400px",
+    "p.pro.f6": "Aktywuj do 2 urządzeń osobistych",
+    "p.pro.f7": "24/7 priorytetowy e-mail i wsparcie techniczne",
+    "p.pro.storeLink": "Krok 1: Najpierw zainstaluj rozszerzenie Chrome",
+    "p.pro.cta": "Krok 2: Licencja Unlock Pro (9,9 USD)",
+    "p.pro.foot": "Instant Key Dispatch · Wsparcie Multi-Payment",
     "foot.buy": "Oferta ograniczona",
     "foot.main": "Strona główna",
     "foot.support": "Pomoc",
     "nav.companion": "HORD English Companion",
-    "p.pro.buyoutDesc": "Jednorazowa płatność za rok dostępu do Pro. Bez automatycznego odnowienia."
+    "p.pro.buyoutDesc": "Jednorazowa płatność za rok dostępu do Pro. Bez automatycznego odnowienia.",
+    "dc.section": "Rewolucja Layout",
+    "sim.presets": "Przedstawiamy :",
+    "sim.stockWidth": "600 px (Standardowy X)",
+    "sim.balanced": "850 px (Zrównoważony)",
+    "sim.wide": "1050 px (Szeroki)",
+    "sim.viewport": "x.com/home // symulowany widok",
+    "sim.stock": "Standardowy X",
+    "sim.expanded": "Rozszerzony widescreen",
+    "sim.athlete": "sprawdzony sportowiec",
+    "sim.telescope": "Kosmiczny teleskop",
+    "sim.raw": "Media 4K bez utraty jakości · 3840x2160",
+    "sim.embrace": "historyczne objętość · 4k surowe aktywa",
+    "sim.webb": "Strona internetowa NIRCAM 4K RAW",
+    "sim.technology": "Trendy w technologii",
+    "sim.starship": "Kosmetyki SpaceX Starship Booster",
+    "sim.worldwide": "Trendy na całym świecie",
+    "sim.uefa": "Uefa Liga Mistrzów",
+    "sim.nba": "Wyniki NBA Sports Scores (Clutter)",
+    "kw.section": "filtry filtry broń",
+    "kw.reset": "Odśwież wszystkie cele",
+    "kw.stream": "Radar na żywo feed stream",
+    "kw.giveawayBot": "Tech Nagroda Giveaway Bot",
+    "kw.gossipWire": "Nowy Hollywood Gossip Wire",
+    "p.free.note": "Nie wymagają karty kredytowej. Instaluj bezpośrednio z Chrome Web Store.",
+    "p.free.included": "Włączone zdolności:",
+    "p.pro.included": "Wszystkie zdolności odblokowane:",
+    "foot.rights": "© 2026 HORD Ecosystem · Wszystkie prawa zastrzeżone",
+    "ui.language": "Zmień język",
+    "ui.theme": "Zmień motyw",
+    "kw.placeholder": "Wprowadź słowo kluczowe do filtrowania",
+    "sim.altStarship": "Test lotu SpaceX StarShip",
+    "sim.altAd": "Przykład promocji YongLian VPN",
+    "sim.altEmbrace": "Cristiano Ronaldo i Lionel Messi historyczne objęcie",
+    "sim.altNebula": "Odkrycie głębokiej kosmicznej mgły",
+    "page.title": "HORD X-Threads: blokowanie reklam, filtry słów kluczowych i centralizacja feedów",
+    "page.description": "Blokować sponsorowane posty, filtrować słowa kluczowe i rozszerzyć feed na X. Spróbuj interaktywnych demo i porównać Free i Pro.",
+    "dc.off": "Dynamiczne centrowanie wyłączone",
+    "dc.adOff": "Blokowanie wyłączone: reklamy są widoczne",
+    "dc.centered": "W trybie HORD: ukryte krawędzi, skoncentrowane na żywieniu i rozszerzone",
+    "dc.standard": "Standardowy tryb X: 600px feed z paskami bocznymi",
+    "kw.empty": "Nie ma aktywnych filtrów",
+    "kw.count": "Ukryte posty: {count}",
+    "kw.remove": "Usuń słowo kluczowe: {word}",
+    "kw.matched": "Pasujące słowa kluczowe: {words}",
+    "kw.clean": "Wysoka zawartość sygnału do hałasu",
+    "kw.giveawayPost": "Zrejestruj i oznaj trzech przyjaciół na szansę wygrania nowego monitoru 4K i 500 dolarów w kartach prezentowych.",
+    "kw.taylorPost": "Dziękuję za śpiew każdego mostu na szczycie twoich płuc ze mną!",
+    "kw.dramaPost": "Niesamowita dramatka celebrytów za scenami! spoilers do finału sezonu wyleciał online.",
+    "sim.rustPost": "Centrum żywności i blokowanie reklam AST sprawiają, że X jest łatwiejsze do odczytu, zmniejszając skurcze.",
+    "sim.replies": "Odpowiedzi",
+    "sim.reposts": "Reposty",
+    "sim.likes": "Lubię",
+    "sim.views": "widoków",
+    "keyword.giveaway": "konkurs",
+    "keyword.scam": "oszustwo",
+    "keyword.spoilers": "spoilery",
+    "keyword.drama": "afera",
+    "sim.ultrawide": "1300 px (Ultraszeroki)",
+    "stat.raw": "Oryginał 4K"
   }
 };
 
@@ -2808,7 +3622,9 @@
     let currentSelectedLang = 'en-US';
     let isDynamicCenterActive = true;
     let isAdShieldActive = true;
+    let adShieldTimer;
     const activeRadarWords = new Set();
+    const activePresetWords = new Set();
 
     // --- Translation Helper ---
     function getTranslation(lang, key) {
@@ -2831,20 +3647,35 @@
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        el.innerHTML = getTranslation(langCode, key);
+        el.textContent = getTranslation(langCode, key);
       });
 
-      const elonEl = document.getElementById('elonTweetContent');
-      const ronaldoEl = document.getElementById('ronaldoTweetContent');
-      const nasaEl = document.getElementById('nasaTweetContent');
-      if (elonEl) elonEl.textContent = getTranslation(langCode, 'elonTweet');
-      if (ronaldoEl) ronaldoEl.textContent = getTranslation(langCode, 'ronaldoTweet');
-      if (nasaEl) nasaEl.textContent = getTranslation(langCode, 'nasaTweet');
+      document.title = getTranslation(langCode, 'page.title');
+      document.querySelector('meta[name="description"]').content = getTranslation(langCode, 'page.description');
+      for (const attribute of ['placeholder', 'title', 'alt']) {
+        document.querySelectorAll('[data-i18n-' + attribute + ']').forEach(element => {
+          const label = getTranslation(langCode, element.getAttribute('data-i18n-' + attribute));
+          element.setAttribute(attribute, label);
+          if (attribute === 'title' && element.tagName === 'BUTTON') element.setAttribute('aria-label', label);
+        });
+      }
+      const relativeTime = new Intl.RelativeTimeFormat(langCode, { style: 'short' });
+      document.querySelectorAll('[data-demo-age]').forEach(element => {
+        element.textContent = relativeTime.format(Number(element.dataset.demoAge), element.dataset.demoUnit);
+      });
+      document.querySelectorAll('[data-keyword]').forEach(element => {
+        element.textContent = getTranslation(langCode, 'keyword.' + element.dataset.keyword);
+      });
+      document.querySelectorAll('[data-keyword-match]').forEach(element => {
+        const keywords = element.dataset.keywordMatch.split(' ').map(word => getTranslation(langCode, 'keyword.' + word));
+        element.textContent = getTranslation(langCode, 'kw.matched').replace('{words}', () => new Intl.ListFormat(langCode).format(keywords));
+      });
 
       localStorage.setItem('xtoolkit_lang', langCode);
 
       updateLayoutState();
       updateAdShieldState();
+      renderActiveRadarRules();
     }
 
     function initLanguageSelector() {
@@ -2867,7 +3698,7 @@
     function detectUserBrowserLang() {
       const raw = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
       const clean = raw.toLowerCase();
-      if (clean.startsWith('zh-tw') || clean.startsWith('zh-hk') || clean.startsWith('zh-mo') || clean === 'zh-hant') return 'zh-TW';
+      if (clean.startsWith('zh-tw') || clean.startsWith('zh-hk') || clean.startsWith('zh-mo') || clean.startsWith('zh-hant')) return 'zh-TW';
       if (clean.startsWith('zh')) return 'zh-CN';
       if (clean.startsWith('ja')) return 'ja';
       if (clean.startsWith('ko')) return 'ko';
@@ -2944,10 +3775,10 @@
         if (dynamicCenterBtn) dynamicCenterBtn.className = activeCls;
         if (bottomDynamicCenterBtn) bottomDynamicCenterBtn.className = bottomActiveCls;
 
-        const lbl = (currentSelectedLang === 'zh-CN') ? '动态居中: 开启' : (currentSelectedLang.startsWith('zh') ? '動態居中: 開啟' : (currentSelectedLang === 'ja' ? 'ダイナミック中央配置: ON' : (currentSelectedLang === 'ar' ? 'التوسيط الديناميكي: مفعل' : 'DYNAMIC CENTER: ON')));
+        const lbl = getTranslation(currentSelectedLang, 'dc.btn');
         if (centerBtnLabel) centerBtnLabel.textContent = lbl;
         if (bottomCenterBtnLabel) bottomCenterBtnLabel.textContent = lbl;
-        if (layoutStatusPill) layoutStatusPill.textContent = 'HORD MODE: SIDEBARS COLLAPSED · FEED CENTERED & EXPANDED';
+        if (layoutStatusPill) layoutStatusPill.textContent = getTranslation(currentSelectedLang, 'dc.centered');
       } else {
         if (leftSidebar) {
           leftSidebar.style.width = '240px';
@@ -2974,10 +3805,10 @@
         if (dynamicCenterBtn) dynamicCenterBtn.className = inactiveCls;
         if (bottomDynamicCenterBtn) bottomDynamicCenterBtn.className = bottomInactiveCls;
 
-        const lbl = (currentSelectedLang === 'zh-CN') ? '动态居中: 已关闭' : (currentSelectedLang.startsWith('zh') ? '動態居中: 關閉' : (currentSelectedLang === 'ja' ? 'ダイナミック中央配置: OFF' : (currentSelectedLang === 'ar' ? 'التوسيط الديناميكي: معطل' : 'DYNAMIC CENTER: OFF')));
+        const lbl = getTranslation(currentSelectedLang, 'dc.off');
         if (centerBtnLabel) centerBtnLabel.textContent = lbl;
         if (bottomCenterBtnLabel) bottomCenterBtnLabel.textContent = lbl;
-        if (layoutStatusPill) layoutStatusPill.textContent = 'STOCK X MODE: CRAMPED 600PX WITH UGLY CLUTTER BARS';
+        if (layoutStatusPill) layoutStatusPill.textContent = getTranslation(currentSelectedLang, 'dc.standard');
       }
     }
 
@@ -2985,7 +3816,8 @@
       if (isAdShieldActive) {
         if (sponsorAd1) sponsorAd1.classList.add('is-shattering');
         if (sponsorAd2) sponsorAd2.classList.add('is-shattering');
-        setTimeout(() => {
+        clearTimeout(adShieldTimer);
+        adShieldTimer = setTimeout(() => {
           if (sponsorAd1) sponsorAd1.classList.add('hidden');
           if (sponsorAd2) sponsorAd2.classList.add('hidden');
           if (adStub1) adStub1.classList.remove('hidden');
@@ -2997,10 +3829,11 @@
         if (adShieldToggleBtn) adShieldToggleBtn.className = activeCls;
         if (bottomAdShieldToggleBtn) bottomAdShieldToggleBtn.className = bottomActiveCls;
 
-        const lbl = (currentSelectedLang === 'zh-CN') ? '广告盾牌: 生效中 (已粉碎 2 条广告)' : (currentSelectedLang.startsWith('zh') ? '廣告盾牌: 生效中 (已粉碎 2 條廣告)' : (currentSelectedLang === 'ja' ? '広告シールド: 有効 (2件広告を粉砕)' : (currentSelectedLang === 'ar' ? 'درع الإعلانات: نشط (تم حظر إعلانين)' : 'AD-SHIELD: ACTIVE (2 ADS VAPORIZED)')));
+        const lbl = getTranslation(currentSelectedLang, 'dc.adBtn');
         if (adShieldBtnLabel) adShieldBtnLabel.textContent = lbl;
         if (bottomAdShieldBtnLabel) bottomAdShieldBtnLabel.textContent = lbl;
       } else {
+        clearTimeout(adShieldTimer);
         if (adStub1) adStub1.classList.add('hidden');
         if (adStub2) adStub2.classList.add('hidden');
         if (sponsorAd1) sponsorAd1.classList.remove('is-shattering', 'hidden');
@@ -3011,7 +3844,7 @@
         if (adShieldToggleBtn) adShieldToggleBtn.className = inactiveCls;
         if (bottomAdShieldToggleBtn) bottomAdShieldToggleBtn.className = bottomInactiveCls;
 
-        const lbl = (currentSelectedLang === 'zh-CN') ? '广告盾牌: 已关闭 (广告已暴露)' : (currentSelectedLang.startsWith('zh') ? '廣告盾牌: 已關閉 (廣告已暴露)' : (currentSelectedLang === 'ja' ? '広告シールド: OFF (広告表示中)' : (currentSelectedLang === 'ar' ? 'درع الإعلانات: معطل' : 'AD-SHIELD: OFF (RAW ADS EXPOSED)')));
+        const lbl = getTranslation(currentSelectedLang, 'dc.adOff');
         if (adShieldBtnLabel) adShieldBtnLabel.textContent = lbl;
         if (bottomAdShieldBtnLabel) bottomAdShieldBtnLabel.textContent = lbl;
       }
@@ -3045,12 +3878,23 @@
       if (!activeRulesContainer) return;
       activeRulesContainer.innerHTML = '';
       if (activeRadarWords.size === 0) {
-        activeRulesContainer.innerHTML = '<span class="text-slate-500 italic">No target active</span>';
+        const empty = document.createElement('span');
+        empty.className = 'text-slate-500 italic';
+        empty.textContent = getTranslation(currentSelectedLang, 'kw.empty');
+        activeRulesContainer.appendChild(empty);
       } else {
         activeRadarWords.forEach(w => {
           const chip = document.createElement('span');
           chip.className = 'px-2 py-0.5 rounded-md bg-brand-crimson/20 text-brand-crimson border border-brand-crimson/30 flex items-center gap-1 font-bold';
-          chip.innerHTML = `<span class="flex items-center gap-1"><svg class="w-3 h-3 text-brand-crimson shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>${w}</span> <button onclick="removeRadarWord('${w}')" class="hover:text-white ml-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>`;
+          const label = activePresetWords.has(w) ? getTranslation(currentSelectedLang, 'keyword.' + w) : w;
+          chip.textContent = label;
+          const removeButton = document.createElement('button');
+          removeButton.type = 'button';
+          removeButton.className = 'hover:text-white';
+          removeButton.setAttribute('aria-label', getTranslation(currentSelectedLang, 'kw.remove').replace('{word}', () => label));
+          removeButton.textContent = '×';
+          removeButton.addEventListener('click', () => removeRadarWord(w));
+          chip.appendChild(removeButton);
           activeRulesContainer.appendChild(chip);
         });
       }
@@ -3058,7 +3902,7 @@
     }
 
     function addRadarWord(w) {
-      const clean = w.trim().toLowerCase();
+      const clean = w.trim().toLocaleLowerCase(currentSelectedLang);
       if (!clean) return;
       activeRadarWords.add(clean);
       renderActiveRadarRules();
@@ -3067,15 +3911,18 @@
 
     function removeRadarWord(w) {
       activeRadarWords.delete(w);
+      activePresetWords.delete(w);
       renderActiveRadarRules();
     }
 
     function applyPresetWord(w) {
+      activePresetWords.add(w);
       addRadarWord(w);
     }
 
     function resetRadarKeywords() {
       activeRadarWords.clear();
+      activePresetWords.clear();
       renderActiveRadarRules();
     }
 
@@ -3084,10 +3931,13 @@
       let shatteredCount = 0;
 
       items.forEach(item => {
-        const text = item.getAttribute('data-content') || '';
+        const original = item.dataset.content || '';
+        const visible = item.querySelector('p').textContent.toLocaleLowerCase(currentSelectedLang);
+        const aliases = (item.querySelector('[data-keyword-match]')?.dataset.keywordMatch || '').split(' ')
+          .filter(Boolean).map(word => getTranslation(currentSelectedLang, 'keyword.' + word).toLocaleLowerCase(currentSelectedLang));
         let hit = false;
         for (const word of activeRadarWords) {
-          if (text.includes(word)) {
+          if (original.includes(word) || visible.includes(word) || aliases.includes(word)) {
             hit = true;
             break;
           }
@@ -3102,7 +3952,7 @@
       });
 
       if (feedCounter) {
-        feedCounter.textContent = `${shatteredCount} TWEETS MUTED`;
+        feedCounter.textContent = getTranslation(currentSelectedLang, 'kw.count').replace('{count}', new Intl.NumberFormat(currentSelectedLang).format(shatteredCount));
         feedCounter.className = shatteredCount > 0 ? 'text-brand-crimson font-bold' : 'text-slate-400';
       }
     }
@@ -3192,9 +4042,6 @@
     applyTheme(savedTheme === 'light' ? 'light' : 'dark');
     const savedLang = localStorage.getItem('xtoolkit_lang');
     switchLanguage(savedLang || detectUserBrowserLang());
-    updateLayoutState();
-    updateAdShieldState();
-    renderActiveRadarRules();
 
   </script>
 
