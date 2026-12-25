@@ -5,7 +5,9 @@
   const clientToken = 'live_66ae862b9de7696d837eee1f85d';
   const prices = {
     hord: 'pri_01m79gpba5csndsar6z7t9vt2f',
-    toolkit: 'pri_01m79grfwd3kk2cmpzb75ej50n'
+    toolkit: 'pri_01m79grfwd3kk2cmpzb75ej50n',
+    'exporter-pro': 'pri_01magg8aeys104r5w8by1sghxp',
+    'exporter-lifetime': 'pri_01magga69adsnjvge4z2dzy848'
   };
   const messages = {
     en: {

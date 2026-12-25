@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>购买 Comment Exporter by HORD Pro / Lifetime</title>
+<meta name="description" content="Comment Exporter by HORD paid plans: Pro ¥69/$9.90 one year (500 comments/export), Lifetime ¥429/$59.90 (50,000 comments/export). One-time payment, no auto-renewal.">
+<script src="/assets/paddle-checkout.js" defer></script>
+<style>
+:root{--bg:#07070b;--card:#0e0e17;--line:rgba(255,255,255,.08);--text:#e8e8f2;--muted:#9a9ab0;--brand:#8b5cf6;--brand2:#7c3aed;--cyan:#06b6d4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--text)}
+.lang button{background:none;border:1px solid var(--line);color:var(--muted);padding:4px 12px;cursor:pointer;font-size:13px}
+.lang button.active{color:#fff;background:rgba(139,92,246,.25)}
+.lang button:first-child{border-radius:999px 0 0 999px}.lang button:last-child{border-radius:0 999px 999px 0}
+h1{font-size:34px;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 32px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:680px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;position:relative}
+.plan.hot{border-color:rgba(139,92,246,.55);box-shadow:0 0 44px -12px rgba(139,92,246,.5)}
+.plan h2{margin:0 0 4px;font-size:20px}.plan .limit{color:var(--cyan);font-weight:700;font-size:15px}
+.price{font-size:36px;font-weight:800;margin:16px 0 4px}.price small{font-size:14px;color:var(--muted);font-weight:400}
+.plan ul{color:var(--muted);padding-left:18px;margin:14px 0 22px;font-size:14px}
+.buy{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.buy:disabled{opacity:.6;cursor:wait}
+#paddleCheckoutStatus{color:var(--cyan);font-size:14px;min-height:22px;margin:18px 0 0}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin-top:28px;color:var(--muted);font-size:14px}
+.note h3{color:var(--text);margin:0 0 10px;font-size:16px}
+.qr{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px}
+.qr figure{margin:0;text-align:center}.qr img{width:180px;height:180px;object-fit:contain;background:#fff;border-radius:12px;padding:8px}
+.qr figcaption{font-size:13px;margin-top:6px}
+footer{color:var(--muted);font-size:13px;margin-top:40px;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a href="/comment-exporter/" data-i="back">← 返回 Comment Exporter</a>
+  <span class="lang"><button id="langZh" class="active" type="button">中文</button><button id="langEn" type="button">EN</button></span>
+</nav>
+<h1 data-i="h1">升级 Comment Exporter</h1>
+<p class="lead" data-i="lead">一次性付款，不自动续费。付款核验后，激活码发送到结账邮箱，在扩展侧边栏输入即可激活。每个激活码最多绑定 2 台浏览器设备，7 天内可退款。</p>
+
+<div class="plans">
+  <section class="plan">
+    <h2>Pro</h2>
+    <div class="limit" data-i="proLimit">单次导出最多 500 条评论</div>
+    <div class="price">¥69 <small>/ $9.90</small></div>
+    <ul>
+      <li data-i="pro1">一年授权（首次激活起 365 天）</li>
+      <li data-i="pro2">四平台全部评论与嵌套回复</li>
+      <li data-i="pro3">最多 2 台浏览器设备</li>
+      <li data-i="pro4">一次性付款，不自动续费</li>
+    </ul>
+    <button type="button" class="buy" data-paddle-product="exporter-pro" aria-describedby="paddleCheckoutStatus" data-i="buyPro">用 Paddle 购买 Pro — ¥69 / $9.90</button>
+  </section>
+  <section class="plan hot">
+    <h2>Lifetime</h2>
+    <div class="limit" data-i="lifeLimit">单次导出最多 50,000 条评论</div>
+    <div class="price">¥429 <small>/ $59.90</small></div>
+    <ul>
+      <li data-i="life1">永久授权，不到期</li>
+      <li data-i="life2">四平台全部评论与嵌套回复</li>
+      <li data-i="life3">最多 2 台浏览器设备</li>
+      <li data-i="life4">一次性付款，不自动续费</li>
+    </ul>
+    <button type="button" class="buy" data-paddle-product="exporter-lifetime" aria-describedby="paddleCheckoutStatus" data-i="buyLife">用 Paddle 购买 Lifetime — ¥429 / $59.90</button>
+  </section>
+</div>
+<p id="paddleCheckoutStatus" role="status" aria-live="polite"></p>
+
+<section class="note">
+  <h3 data-i="qrTitle">支付宝 / 微信扫码（人工核验）</h3>
+  <p data-i="qrDesc">扫码支付对应金额（Pro ¥69 / Lifetime ¥429），备注你的邮箱；或付款后邮件 support@hord.asia 附付款截图与接收邮箱，我们人工核验后发送激活码。Paddle 结账为自动发码，更快。</p>
+  <div class="qr">
+    <figure><img src="/收款码/收款码支付宝-HORD.PNG" alt="Alipay QR"><figcaption data-i="ali">支付宝</figcaption></figure>
+    <figure><img src="/收款码/收款码微信-HORD.PNG" alt="WeChat Pay QR"><figcaption data-i="wx">微信支付</figcaption></figure>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 HORD</span>
+  <a href="/comment-exporter/" data-i="footProduct">产品页</a>
+  <a href="/terms" data-i="footTerms">服务条款</a>
+  <a href="/refund" data-i="footRefund">退款政策</a>
+  <a href="/privacy" data-i="footPrivacy">隐私政策</a>
+  <a href="mailto:support@hord.asia">support@hord.asia</a>
+</footer>
+</div>
+<script>
+var STR = {
+ zh: {back:'← 返回 Comment Exporter',h1:'升级 Comment Exporter',
+  lead:'一次性付款，不自动续费。付款核验后，激活码发送到结账邮箱，在扩展侧边栏输入即可激活。每个激活码最多绑定 2 台浏览器设备，7 天内可退款。',
+  proLimit:'单次导出最多 500 条评论',pro1:'一年授权（首次激活起 365 天）',pro2:'四平台全部评论与嵌套回复',pro3:'最多 2 台浏览器设备',pro4:'一次性付款，不自动续费',
+  buyPro:'用 Paddle 购买 Pro — ¥69 / $9.90',
+  lifeLimit:'单次导出最多 50,000 条评论',life1:'永久授权，不到期',life2:'四平台全部评论与嵌套回复',life3:'最多 2 台浏览器设备',life4:'一次性付款，不自动续费',
+  buyLife:'用 Paddle 购买 Lifetime — ¥429 / $59.90',
+  qrTitle:'支付宝 / 微信扫码（人工核验）',
+  qrDesc:'扫码支付对应金额（Pro ¥69 / Lifetime ¥429），备注你的邮箱；或付款后邮件 support@hord.asia 附付款截图与接收邮箱，我们人工核验后发送激活码。Paddle 结账为自动发码，更快。',
+  ali:'支付宝',wx:'微信支付',footProduct:'产品页',footTerms:'服务条款',footRefund:'退款政策',footPrivacy:'隐私政策'},
+ en: {back:'← Back to Comment Exporter',h1:'Upgrade Comment Exporter',
+  lead:'One-time payment, no auto-renewal. After payment verification your license key is emailed to your checkout address — enter it in the extension side panel to activate. Each key covers up to 2 browser devices. 7-day refunds.',
+  proLimit:'Up to 500 comments per export',pro1:'One-year license (365 days from first activation)',pro2:'All comments & nested replies, 4 platforms',pro3:'Up to 2 browser devices',pro4:'One-time payment, no auto-renewal',
+  buyPro:'Buy Pro with Paddle — ¥69 / $9.90',
+  lifeLimit:'Up to 50,000 comments per export',life1:'Lifetime license, never expires',life2:'All comments & nested replies, 4 platforms',life3:'Up to 2 browser devices',life4:'One-time payment, no auto-renewal',
+  buyLife:'Buy Lifetime with Paddle — ¥429 / $59.90',
+  qrTitle:'Alipay / WeChat QR (manual verification)',
+  qrDesc:'Scan and pay the plan amount (Pro ¥69 / Lifetime ¥429) with your email in the note, or email support@hord.asia with your payment screenshot and delivery email after paying. We verify manually and send your key. Paddle checkout delivers automatically and is faster.',
+  ali:'Alipay',wx:'WeChat Pay',footProduct:'Product',footTerms:'Terms',footRefund:'Refunds',footPrivacy:'Privacy'}
+};
+function setLang(l){
+  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i]').forEach(function(el){
+    var v = STR[l][el.dataset.i]; if (v) el.textContent = v;
+  });
+  document.getElementById('langZh').classList.toggle('active', l === 'zh');
+  document.getElementById('langEn').classList.toggle('active', l === 'en');
+}
+document.getElementById('langZh').addEventListener('click', function(){ setLang('zh'); });
+document.getElementById('langEn').addEventListener('click', function(){ setLang('en'); });
+if (!/^zh/i.test(navigator.language || '')) setLang('en');
+</script>
+</body>
+</html>
