@@ -15,8 +15,6 @@ html.light .glow::after{background:rgba(6,182,212,.08)}
 html.light .brand{color:var(--text)}
 html.light nav a{color:#475569}
 html.light nav a:hover{color:#0f172a}
-html.light .badge{background:#ede9fe;border-color:#8b5cf6;color:#5b21b6}
-html.light .pf,.light .btn-ghost{background:rgba(255,255,255,.72)}
 html.light footer{border-color:var(--line)}
 html.light footer a{color:#475569}
 html.light .lang-switch,.light .theme-toggle{border-color:rgba(15,23,42,.16)}
@@ -25,6 +23,7 @@ html.light .lang-switch button.active{background:rgba(124,58,237,.14);color:#4c1
 html.light .theme-icon-moon{display:none}
 html:not(.light) .theme-icon-sun{display:none}
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+.mouse-wave{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .glow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .glow::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:760px;height:440px;background:rgba(124,58,237,.22);filter:blur(130px);border-radius:50%}
 .glow::after{content:"";position:absolute;top:60%;left:-200px;width:480px;height:480px;background:rgba(6,182,212,.10);filter:blur(130px);border-radius:50%}
@@ -38,19 +37,30 @@ header{display:flex;align-items:center;justify-content:space-between;min-height:
 nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:14px}
 nav a:hover{color:var(--text)}
 .hero{text-align:center;padding:72px 0 40px}
-.badge{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);color:#c4b5fd;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.18;margin:22px 0 16px}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.18;margin:0 0 16px}
 h1 .grad{background:linear-gradient(92deg,#a78bfa,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.sub{max-width:640px;margin:0 auto;color:var(--muted);font-size:17px}
-.platforms{display:flex;justify-content:center;gap:14px;margin:36px 0 8px;flex-wrap:wrap}
-.pf{display:flex;align-items:center;gap:9px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-weight:600;font-size:15px}
+.platforms{display:flex;justify-content:center;gap:12px 22px;margin:22px 0 8px;flex-wrap:wrap}
+.pf{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:600;font-size:15px}
 .pf svg,.pf img{width:22px;height:22px;object-fit:contain}
 .cta{margin:34px 0 10px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.install-label{margin:32px auto 14px;font-size:17px;font-weight:700;text-wrap:balance}
+.install-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:660px;margin:auto}
+.install-actions .btn{justify-content:center;padding:14px 8px;background:var(--card);color:var(--text);border:1px solid rgba(139,92,246,.48);box-shadow:0 4px 16px rgba(91,33,182,.1)}
+.install-actions .btn:is(:hover,:focus-visible){border-color:var(--brand);box-shadow:0 6px 24px rgba(124,58,237,.22)}
+.install-actions .btn::before{content:"";width:24px;height:24px;background-size:contain;flex:none}
+.browser-chrome::before{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAMJUlEQVR4Ab3aBZAc17al4W9nZrPIMgjNbMseyx6Z7XjvMjMzMzMzMzMzg/EyM5mZ2WJuqszco+iYinGFWn0t+877I04xrHX22qcqIdxJrj72sAgKEYEGaQb6+qpAKSKDFulOEDedcpQ7wvj4RBEUqKFLUZZzsSDCfGI4AmI0wjqsxMbe1xdViBatO0AVEXaGsdGxggg0SRtFzAr+S8Q9g+OwH3a1PYl1Iq4K/irip8FvpK0pRRElkTtrpLITBka3jFaoSVHEoSGeg4djwQ4EJyAQ2HVqcCyej1uF74T4hHQZKSIq1Le/Av49W7ZsLSIQ6hBLibfhiSQCGmRSBKF3TGeqRWAhXjA1wheJ1yU3hygiJPJOR2jzpi0lmkwi4rkZ3hcMAmqUKN0+AoECkGhQ4cl4ZPBS8lOZpmKFxswRmkH8xi0V6rZoB8osvo0HAmpUqNw5AhWgxrDwSdytbKtHa3TaspnBxAwCNm3cXKGOjD2KtviNcCi6M175z1Mh0RAPbYvmXwr/jTVyx5WoiO3Fb9hUoha5h4i/Yy900Of/L4EKHWGZ9PcQK7BGmNZEFaGHjes3FWi0BhTxG9Ej/n+KPnSwD35d9DkanbYWyBkjdN0eg2DvVePfxqF3WHwEgoAgEgg7vA4ISESf0MGytvFNPKx/2frtDMT6F+yvy7V/66tQD020zyv4KOqIqCACgiB0rxGhex1FQVHQNDQ1TSsCUYmiz9R1JNn2vi+A+H83hCAIUQuVifLZ+FTfgRt7fieqdt0AuPaqthDqfW8ZW7p2bv972yIE5e2e7aLQjm6l01HMmq3cbY+M2XNEQdQb6awU9aZQDohyNpFkbj8h0H0MEQpClPn+ao/x03CzvqZAC1W1YAx8+pADAq5ZMPSWV3/7msH9bx2rx/uLKpiZspTj47IzaXD5CsP3fkAO/u/jDC5dEoaGIbVbNVuv067/bcbKb7Dhj6HooxwiazIBt71OErIgaxnDWu/CE7KNAIjJs/uduPH+Bdp5W+uDb9xt4JK7/WttvPo719o8XCmTHUaoLLWbN+vfcy/zXvJas+9+T106ycatCeYOh76CLvXK74srXy7HrqGaQ9ZAJqYxk0kgEw7HxSjQFtHXylRksmG4evas0Tp+u2yX+h8HzjEy3mjDtEyJ37jB8Emn5sJvn2lKvHTav7Z6yhfWO/ntq530zqnh5G3jKV9c57RztiJVCx7KinPE/LvT2UT0IYhAgegdUZBRE4jnEoggVMevfkCQtTCc6RFF0obya/+1wBHXbRE5fWyaTRuNnPJfucenvxIlzr9u3Eu/t9Wfr+4ogoGKsgiwbmvrklsa3/nHpBP2G/eBRww7Ys+5muU/E+fcQ677OdVcsiYAqZdQgvQw8lXYTEQc882HlGhwH+nMlG3RZrF5qPLi027wwL+vtXG4UmUiRBFyclK1cJHF3zlL35zZfn7BqMd/abPxyTR3KCTa3v+iiiCwcSwN9oWvPnW2ux8+rJncwN+PkRM3EQNot48PSGSDknwgTkNZZWYA7gFSm6Lo7zS+ddLuTrpsk+GJRluEgJgyYJeXvnZK/LaZnxKfyZyhULe2J2kSTL1moubxn9/s5y+ObZWYp97/PVz4MKohMvXQU5FIsqv1NCKKTE0mOE6SsmgjDUy2bpw/4LvH72Z4op0y0F0qB49eYc7d74Wcis34ZBqoaFr/lqY19drxTnrJd0aRqoUPZd5JtFspSiLQO8TUKAjEcQSKpvjbwp9mMCfT/ilJIWmCkfHaacfMd/niIUOTrfy/8dm2VILT/jk6lfm5QzGD+OlNbHvP1HtPO3cU5B6PpumgoCvYdk0dIhD7EfPIrEgp95B2hSRkgrJJmwdLXzl5d2/5/g2yaRWzZhlacTz40XkTiiDtPIki+NE5Ex5w1Ihil1NlNZtsUSCna+gAYT4WYEMhgjQ/KTIzZYJMmmDWeOP3B8/xx4PmGNk6zm67G1q6RCe56ObGQEWbdpo2GahMfUanpRzem4EFaFBMFx8EIikQuxIKQmYOy4RMZCa6RlK06cun7G6spG9kNsMjNo6mDWOpvBMlKIuwYTSnPks5QjmXbPUK7o6i+3gSiGFCRYCu/C6ZkDIYmmxcvGjI6UfN84S1bSKk/zAFUSYRBIJA2p7Qu1ciM0cB0RUOkkSLoYnGN4/fzV1+Om7+lq3mzJpl3lBM/UhV5R2oQtC0ad5wMbW0arfQbCYqvfHJ6fuA0a5tWJepzcwgSTJJSaYWfZ3GqvlDvnpAyzU36Mfhi0sTNUXYaYpgojb1Gf0lzegNaXJ1KPoJO1pGUQSBWHubHrCKXAuZMiVdIyBNNXSH0/aJ+Oct5yc84KgBbRJ2nkCbPGj5AGjX/6GnAtP3QaQIItYRKwnlD//rHpFpAg/BUjKlSJAkkCiSsTKtzFEPWnafOGRRv19dOuGaNY2h/pDpdlEWbBpLx+3b5+0PmYOQV706TK6k6EdOt5kGSQQuEvFRyigisoxI5F9lytQmZJIkMpNMTbZml0N+tf7COPuq3ye89xEjhvrCRE1Z3D7xEzWDfeH9jxhGqFednjb9hWo2cob4REsg/koQWVaZEvAzvFBmMdOq1GoNFH3e8ZdPxolLjrZ8zxFffEp68hc22TR2u/7MTRn+0lNnO3LPIVsmtqSr3mSoGJSpd9Yz9RACpJ8BkZXMFoTfSLcki5Ayg14j3WoMlgOu23iT5/38TfmV+7037rVsyFkvDi//zlZ/mebvdNOmiZo2OX6/Pu99+Ijlew3aUHP+P5+bp9ZXF3Uxl6wRO/gjJ4mSXKXwa5DRRue3ezjqqhUVanxI5gtRJ5WEBNl7WxmFDeOb/Nfex+XH7v7mmDc4gvTDc0b9+NxJF99c2zCaYN5wOGxR5YHL+z14+TDCqrFR7/jlK9tXDX4rFg7PirptBHK7rbIEMmtU5CfwXJRothlY4KgrjynQ4uDk0u2FQ253u4zSxonN9pm72KtPeI77HnBqzx+2roFdhkNR0OXsK37jpb/9ZL5q/j88YUkbk5OpjF7RmXZkpGeTcpuBheB/XbG8RIPP4ymZuo5JEiCz53YRhfF6wkQzacWiIz3gwLs5Yclye89bYLgaAqOdMdduuNWfbjzHGVf83C+vv8Bdd6nzR4evjbpphSS3F3sbIzVZ4at4ArpaVaIASULw+kyPIoeRmaL3w3qNNG2rv+wzUPb75y0X+vM2kbP6h+02NN/s/pFEbJrYYvXoOlsmt04tAPMHR7xhr5vJVmaIoDfvgQQRElWmcbwWkADR+d0SXY687IhuLzwr0ycx5XymCkBCUkQgNG2j09ZT11BGoSoq/RHWdApP2H1jvm//1TFZF0q5o90pSLoaeD4+RnY1gqh/v9RtOeLSwwu0mb4nPTTpoK9XOKTE9P0Cel+bqU5GisxfLLvFov466owZ4yOzgz7yx3gQWaCdce9020qIbB+dUfxL5jJ0kr4e4TM0t2mqVUqb6sLL995o0VATE51SFQk72hPREdFHXqLxSFCEXqYqsDd6OfziQ0o0MndL/o59urOR2FkjIY014cChOn+2bLUqMtpMAdNHqEP24XqRK7BKmyWaaQzsYzoOv+igEk2m3chfJ8ukmiyTsAOx2XtHosSGOnz54PV5n93GYrIOZeR0e+MSDVnJvET6L6wSbU/uew38YV874rALDizR1PSXmd8kH5JJt7F2FBdJSlBiY83dd5nMrx+2PjpNKLabdWR3qYT8sdIjMaFudiS+a2A/M3HoBft3SyfbfBben5nDgFpmmUSv8N6Y1S1nH7khl83qRKcNhSQTkmxQkchx6WX4ODDz8TGI+o8HwMwmzts3MgXazGYx8TbyyZm6NDIzKRBSpFRibSc8Z8l4vv2ALSY7oYxMskWQpUxAfpl8HW6UTQFowcwGDnR7OeTcvbvl1LbtwXiOzEckC+mtQKScTDm3bPO3R2+O3fraom6J3visJL8r8xO4BOTMkZnGwMF2hoPPWVog0EDT1iOh+C/pnimPk/bH/JCxuQ7vP2DME5ZOmOhQhbXk1TL/Sv4Uv8EWkHVJJlo7QdR/OsQd4aB/Li5Mc7JHW7dzRS5oWvMHC8N/X7HF3Kod7aR1xTQne8jJSmY7s/AZDRzmznDgPxYECikU2SDNwBXHrA0RJd1ekO4E/wccPWXUIiPyQwAAAABJRU5ErkJggg==)}
+.browser-edge::before{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAANvUlEQVR4AbWYA5ScW9qFn33OKaQ7vrbGtm3btm3btm3btmeuzT9zo4k6SadR9Z13/1nJt2pVtHr4rLX7PeX99PmK4j/kar+6UKYmsES3AmYBrPMzDIWaAIL/AF31N9/k3yHVaySwgMoYQ21dJvkwaFZCMyEq0MxBMwXNxqWcvGFvyZl8YilpvpX/19B1/vBp/hXq/K0TxKh4k3YsxrqlidtDXM/EieCDUAUq0KB2QjMNdY1ozoL6G9T8DDiZlsnelpL/RRHd+K8f4J9ldvoeBWgAKnNXAj/J8n0gDjMGgtEkDHYrIhhKNNBmtFZzek6Dz2bNfRJYBzDZ394+zsLoZie/l4WY2Xb/ZACIYP5o49dCPAyMMUC1wuBkQhAysYcQaoDGojEM3a6LNCDnOUqa37FT5INJg9cBm/rd+VTSwAvtRul3ZjgwsHnTozJQBQTNk0V6C7gPAtyA864YwCAB4wkM4AKSDBIAYCCriUQKSZNJPCslHpXT8Nk10sdq9FnU3ZGBekCBlCoHYuOGx7Xl3Qv8BZHuMVa8mCjCGCPYPW0sEGBgvCwGZAwIIwWSUhI7g1Oi5sTyJH90p8SdoXlQUzXf6wwPeEiVnBr2x/r1T27NfajRzwVXAjXGWbi0pWF0zCeEMYGc9pCA8XUGjAmShARKkIQkSpKdk2tKvleWT5GaW9qs6+S6X4lS9rMDq9c+rS3PoaA/g48FDcEdIUCj0hBAQgQGhDAgC0uA2vMECJxACUhIkMRoJhnJSskly8OU4gpJ8RepXtewtqRoex14B1i1+tkJqJB7UH8xXn7v/6kw3s8EA3uXBwGGUXlhNCq+OymZtGtGJycPk+KolOLnol4DmJM0XoKSUrAnBgDqF4ErAkOgA4A9qojGKhnAGECjc/dC+5ySQDKiLd9GinbdSqS4vPBngXvnHHsKdEqlhfMvfl4BN6CngO8ONNgdY5QSqWSUhCOIqNhGEqSMlDGBa0NUAIMYsY+SAhFAQFtaGBGMJNKudJKi2TnvJfwI4BOSC9AAlKQKwLkXvTC1Zx4NfjMAdlbJ5JQYzs4ys24rs1u2MZyeoQ4GOIwS5F6hM9Gju3xiZybJS/og4WaIHSDvpRCAQUaMAgrUlm9DUpBTpJQCKd7k4GvANoQAFykAMCEAodfZ7iulJnVKmdu8lS0XrmZ63WaauSFIKGeUEkoCQB6ApxEbyAV6KxYxedxB9I9cDiSiGYICiNEUFY2dhkB4JNceWu1OOOUUjRSHkHg28HIgA00pOTjtvBckqFXSlSL80FQyMRyUdadewtRF6wmL3OuRJhehlCEJSUiAQIAIsHE0zG4eMLthFf2D1rP0ykdQVk4QgwoyEEDdY4qA8R2gjcZFnHMKQE8aNOltwNaSQkUYuwogwk/O3cLc1Lbm0t+dX+a2zVEmJiidDqS8K04JpQQSlpAMgAnkABdSpwvRZ27rHIPfXMzSqxzCohNX4GEFhkDDSMLjO2NsYwxtMLRrSTTYB+cU9wY+hsjl5HOfJWjqzIbpJYuPXHafmc1bWfWL83OtoixZCqmDc0a54J1RStBGosWjMrhCNEY50kQ2TYepUzcq6jBNXm6pPGiQGnADrkDFBLgNZiRiMBBAsoiQDNjcC/hYkl2cIgF18TFLbjnYPnvoql9dVGstOU8swqmg0oGdIReUS1teIIEA0eK2fK24ycTO1CEokZZktp89TZmM2j+ymz0cghpMxYwk2tLtNNgmDClEAEZJmDDXHjZMgGZKjYEAksrt1p+6lsEs7iyZIFKH1OmNyjtlEAhh06LRkAS5VHB2Hc4pBt8C/RVIgmvQm7zrtjPnJrorak3dyHaDaYDalo4xCY/Ky1ADQMiWJGwfLnwMcG454xbvqQDHf+5h19+6eo40OZki91Dp4dKBVECATbvY96+BTqd6OJ+Z2fbtfNChj4dFa2kx0Gn+fsT86vjQ9IWDuyy/WlNj0GTc4F2pYwliV4wMCqMEBEggbGPZHLJL4P6XyLPHPXf5L19/4YlBl1J6IvegdEEJ2xAgCe/z+VJgo16vxtTGXM/5yzeBewyB7hWuWlKvC3UAzRxDWJsmy13nN9VvNtOzdyuLhtUeZo9LRBAKkr1bIAIBYCzvJeA+QKkRnPzZiw6b385Kdfs496TcxRaE2+IARowkEGAHdHv2pvW5+eOPtg9/84PHAvTv9/gyvOTChjH6xx1egGbqzOWPWXHVqYs0Mb/YUe1oZDWEK0EluRJREaN35pFAUgAWBLbnAEpEsPm8WBnRhdKzU1eYMYzYj4RBpeDpqah//HFmMPxG53q33uA6KM2FZzXsxfTO80544WXLIddng5K+5jr/MFHDNDkYkjzE0RCqyLtDVCAwQVIQCkQIHHasbXegMj/bm1DpQu7YRgDCeO/DZVxCQK3Eyb8yTYWJZWcAKCoHojOxg5ZTIB6Gqu0GR8PuXWhQNIi6K6QKsVvAu8sHigRx4WCw7SKAMjc/Bbkbzl1ACGPDaA2A9hRyoF6fuOBk2LIRJpYjBACpcCCU5gDABARQgYpdiWgQbfk2EJACYiQQIhL4OyVPGihl5wKX7rSUAGSDBPbYsY73FEoZprfBqvOgP9l+vChHAmBzIOQpAEy5PgSiCqIVqEgNciBXcIUIYFTekouoBr8fABSlRgOkzTYhSAjbaFwCAFoJG5cC6y5GgwGaWCpSRrlzDQA3g2A/XO65axLQmM7RYv6eUIGaWhFMJVx3C0QAFRTYo4/XQym64DcB50spg2sJBzb/kNho+1AhAAy0Ens8iZGgGaCNq2lfahOpQMrXQzpKuazGFmDGsGYNIA/fBdGXokLNEEBFBI5KUJECMKiCjFMMBF2Z3wIvABi9veWXnCnANr+TuCEQiCQEAgkA1C6UM5rbTjrlpyh1UOmh3G1IuWC/AHgjogANLZd7xikZqKC7g78BMQ/RaQ8hQWUkQiUpSCmcEjWJLCFJfwTdGtiRkxIQAMUmAw3wJ5sbSgQmWUYWBgQYI8BKaGYb1AaVPu0HuwwAPAfzAcxW5NGDiEEAmPwbMTgZ6jUhgECEIWIkQWCcwsih4t3t33PR6g1PA3z54w7LYVdapBedkYEK3Enou4iQSAAIhNoJYOj0yGvPI190KuovgdJFqQPQYBfwp4GHAVl2AAa43LP+2AqtKWLFE6E+GOpVICYlA2YvNgI/TNLbgL8B9DolAcEYBQgA418C62QdbrCEMIx2YiQBrg0IkBACBLgAFXgocDLwdkORowI+763Xjcs9+y8JjmoM72ZnktYfAekE0BHAUiABO4BVwJnA1rDplpxTUhjHvr+N/vV+/PqrLytAg3kn4mlCDaIASGM7gaHTJa8+h7LqTNRfikoXVACDbbBkAzyN3UXBox+luOwz/ySlQRaTC/4KnbQh50Xh0596Q+f+rIBgL8ppL7gyXIcAAN6PeZrlIgsENgjanQAMLj0QgNkLAQYEfhdweeApKDU4ErYufOu1YyTz3J9KsgCxJx5snPD/ffjGpqmpLKGBCbMftOJObwZg6up3zEA1fEzwSEQjVBAASABGuYO2b6R77u9QZxEqPUgFAGzAyO3CTuBzwM8Cvk+Lak3gBDY2gGUDFqPJaIcY7FiC4wjgPPaieDgLgI0BgJcY7i+YsGyMJGHDrhkV+ktwp4eiYhuxD2rTAFfAfA/8G+D9Cn8ftAUUAAgALPZBzeyJsu/tlJ9N0wynTvvwsYCXXfVRAgxQHEMAlv35i7H1uvcvwBrg2TbvF1REsc1IwoE7fWLJQaTNa6DTAwcosR8KEADATXZFbAH/AfuP4LOx1wEzsgVein0M+GqYGwLXARccgJ+5/GqPMcoZqLQUpQ4tLP/r15qpa98rAR8AbmNzb8EQ0RlJALKpK4+mbFoNUUH5QAIACQAIwMAK4I5tFqJxVHB8g1TeAbDPj7tI7IUBEA/E/M3mKoIh0DGtRG2IpYdSd+5C3jGFlZESIICFRDwmo7EAuA1Ag93DcTbN4IEAlO5+3gf2Yvnfvu6pa90zY4bALYE/2xwvMcStBGDE8Kgrkc/7LcQQSygVFgYBmf2jdgwheriuctRbUnpzkjJQ2YuCEvtInPzNOnXNu2dgI3Bd4Oc2V0E0MtlCqg2x+CAGR16e7t/Pgn4CBCkDAObfwEAFd3CcHdHcgpT+kdDofWRBgZHEKd+uU9e4624JcS3M5zH3tkCmsShqBjSHXw7Nz9L9x8W4txhhUAb0r0o0QAEKjm/EYOYBwHwqvQOWB9DyO76RA9C+P9x5fOueALwVMSEA0QhlclZn9Vl01l0ApYtKHymNJLBHUzB+njEVXGSDY46ozwHeC2DX9rEPjJbd6U0sxNar3UmAgACOBF6DeKQABELVpeOy+dLUXX2W0vyMVHqQu5BGIsg2tsGBLXCmPSnHJ4n6EuBSSi8xnAMIFkDL23fihYGpq91xfDsvj3iS4H6IwwW4dEjDecrGS+hsutSan7FsUBIpS0ogAIENxHrsL+N4H3A2gPY+3hcUuMvb+FeYusrtEiCgAggmEbdA3F7m+uR0ErmsVDNQmpkiz2xFc9OomSc1w03U4UWqwz/QND9kOPNLYBogdxdnohoIgP+ZwLiIRAIaxkiuy4h6GL1FK6O/eIJOFynNOKfNXrlyPbCVMZZ99Z0FIoDg30DL7vo2/hO2XeV2AhJCKaUFPyKf+Jpra/2dX5NJyTgCMP8B/w9uOyzRr8S9FgAAAABJRU5ErkJggg==)}
+.browser-firefox::before{background-image:url(data:image/png;base64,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)}
+.pricing-link{display:inline-block;margin-top:14px;font-size:14px;color:#c4b5fd;text-underline-offset:4px}
+html.light .pricing-link,html.light .fmt .ext{color:#6131b6}
+@media(max-width:660px){.install-actions{grid-template-columns:1fr;max-width:330px;gap:9px}.install-actions .btn{padding:11px}.install-actions span{width:150px;text-align:left}}
+@media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+
 .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:14px;font-size:16px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 0 44px -10px rgba(139,92,246,.6)}
-.btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
-.hero .note{color:var(--muted);font-size:13px;margin-top:14px}
+.hero .note{color:var(--muted);font-size:13px;margin:14px auto 0;max-width:560px;text-wrap:balance}
 section{padding:56px 0 8px}
 h2{font-size:30px;font-weight:800;letter-spacing:-.01em;text-align:center;margin-bottom:10px}
 .lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 36px}
@@ -74,6 +84,7 @@ table{width:100%;border-collapse:collapse;background:var(--card);border:1px soli
 th,td{padding:17px 22px;text-align:left;font-size:15px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 tr:last-child td{border-bottom:none}
+td.price small{display:block;color:var(--muted);font-weight:400}
 td.price{font-weight:700}
 .free{color:var(--green);font-weight:700}
 .faq details{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
@@ -99,10 +110,11 @@ footer a:hover{color:var(--text)}
 .lang-switch button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer}
 .lang-switch button.active{background:rgba(139,92,246,.22);color:#fff}
 @media(max-width:900px){header nav{gap:6px}header nav>a{display:none}.product-nav{margin-left:0;padding-left:0;border-left:0}}
-@media(max-width:640px){header{padding:12px 0}.wrap{padding:0 16px}nav{display:none}.hero{padding-top:44px}th,td{padding:14px}.brand b{font-size:15px}.product-nav{display:none}}
+@media(max-width:640px){header{padding:12px 0}.wrap{padding:0 16px}header{flex-wrap:wrap}.lang-switch button{padding:6px 8px}.brand{gap:6px}.hero{padding-top:44px}th,td{padding:10px 6px;font-size:13px}.brand b{font-size:15px}.product-nav{display:none}}
 </style>
 </head>
 <body>
+<canvas id="cyberCanvas" class="mouse-wave" aria-hidden="true"></canvas>
 <div class="glow"></div>
 <div class="wrap">
 <header>
@@ -122,36 +134,36 @@ footer a:hover{color:var(--text)}
 </header>
 
 <div class="hero">
-  <span class="badge" data-i18n="badge">Chrome 扩展 · 纯本地运行</span>
-  <h1 data-i18n="h1">一个帖子的全部评论<br><span class="grad">一键导出带走</span></h1>
-  <p class="sub" data-i18n="heroSub">YouTube、Reddit、X、TikTok 的评论与嵌套回复，含折叠展开、帖子原文与媒体链接。导出成 Excel、Markdown、CSV 或 JSON，直接喂给 AI 或存进你的资料库。</p>
+  <h1 data-i18n="h1">一键导出评论和回复<br><span class="grad">保留对话层级</span></h1>
+  <p class="sub" data-i18n="heroSub">自动展开折叠回复，连同帖子原文和媒体链接，保存为 Excel、Markdown、CSV 或 JSON。</p>
   <div class="platforms">
     <span class="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0033"/><path d="M10 9.2v5.6L15 12z" fill="#fff"/></svg>YouTube</span>
     <span class="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.8 15.4 3.6" stroke="#ff4500" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="3.2" r="1.7" fill="#ff4500"/><circle cx="12" cy="13.5" r="7.5" fill="#ff4500"/><circle cx="9.3" cy="12.8" r="1.25" fill="#fff"/><circle cx="14.7" cy="12.8" r="1.25" fill="#fff"/><path d="M8.8 16.2c1 1 5.4 1 6.4 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>Reddit</span>
-    <span class="pf"><svg class="x-site-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg><span data-i18n="platformX">X（原 Twitter）</span></span>
+    <span class="pf"><svg class="x-site-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg><span data-i18n="platformX">X</span></span>
     <span class="pf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3c.4 2.3 1.9 3.8 4.2 4.2v3c-1.6 0-3-.5-4.2-1.3v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.6 2.4V3z" fill="#25f4ee" transform="translate(-.8 .8)"/><path d="M15 3c.4 2.3 1.9 3.8 4.2 4.2v3c-1.6 0-3-.5-4.2-1.3v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.6 2.4V3z" fill="#fe2c55" transform="translate(.8 -.8)"/><path d="M15 3c.4 2.3 1.9 3.8 4.2 4.2v3c-1.6 0-3-.5-4.2-1.3v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .7 0 1 .1v3.1a2.6 2.6 0 1 0 1.6 2.4V3z" fill="currentColor"/></svg>TikTok</span>
   </div>
-  <div class="cta">
-    <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/lonjkkhnbioieiilmbcljnhcgleimcon" target="_blank" rel="noopener" data-i18n="ctaInstall">免费安装</a>
-    <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/detail/lgkccpenaieimcilioieiplhpcddlmgl" target="_blank" rel="noopener" data-i18n="ctaEdge">Edge</a>
-    <a class="btn btn-ghost" href="https://addons.mozilla.org/firefox/addon/comment-exporter-by-hord/" target="_blank" rel="noopener" data-i18n="ctaFirefox">Firefox</a>
-    <a class="btn btn-ghost" href="#pricing" data-i18n="ctaPricing">查看价格</a>
+  <p class="install-label" data-i18n="installLabel">免费安装 · 每次最多导出 100 条 · 无需注册</p>
+  <div class="install-actions">
+    <a class="btn browser-chrome" href="https://chromewebstore.google.com/detail/lonjkkhnbioieiilmbcljnhcgleimcon" target="_blank" rel="noopener"><span data-i18n="ctaChrome">添加到 Chrome</span></a>
+    <a class="btn browser-edge" href="https://microsoftedge.microsoft.com/addons/detail/lgkccpenaieimcilioieiplhpcddlmgl" target="_blank" rel="noopener"><span data-i18n="ctaEdge">添加到 Edge</span></a>
+    <a class="btn browser-firefox" href="https://addons.mozilla.org/firefox/addon/comment-exporter-by-hord/" target="_blank" rel="noopener"><span data-i18n="ctaFirefox">添加到 Firefox</span></a>
   </div>
-  <p class="note" data-i18n="heroNote">免费版单次导出 100 条 · 无需注册 · 评论数据不经过服务器；付费版仅激活码发送到授权服务验证</p>
+  <p class="note" data-i18n="heroNote">评论数据在浏览器内处理，不经过我们的服务器。付费版仅将激活码发送到授权服务验证。</p>
+  <a class="pricing-link" href="#pricing" data-i18n="ctaPricing">需要更多条数？查看价格</a>
 </div>
 
 <section id="features">
-  <h2 data-i18n="featTitle">为什么用它</h2>
-  <p class="lead" data-i18n="featLead">评论区是互联网最真实的声音。把它完整带走，而不是截图、复制、或者靠记忆。</p>
+  <h2 data-i18n="featTitle">导出与数据处理</h2>
+  <p class="lead" data-i18n="featLead">保留原帖和回复关系，方便回看讨论或分析评论。</p>
   <div class="grid">
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div>
-      <h3 data-i18n="f1t">四平台全评论</h3>
+      <h3 data-i18n="f1t">原帖与嵌套回复</h3>
       <p data-i18n="f1d">YouTube、Reddit、X、TikTok 的评论与嵌套回复，折叠的楼中楼自动展开，附带帖子原文、原帖链接与媒体链接。实测单帖导出 1,900+ 条。</p>
     </div>
     <div class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <h3 data-i18n="f2t">纯本地运行</h3>
+      <h3 data-i18n="f2t">本地处理</h3>
       <p data-i18n="f2d">用你自己的登录态在浏览器里抓取，评论数据不经过服务器，不上传、不留存；付费版仅激活码发送到授权服务验证。</p>
     </div>
     <div class="card">
@@ -194,8 +206,8 @@ footer a:hover{color:var(--text)}
   <table>
     <tr><th data-i18n="thPlan">版本</th><th data-i18n="thLimit">单次抓取上限</th><th data-i18n="thPrice">价格</th></tr>
     <tr><td data-i18n="planFree">免费版</td><td data-i18n="limFree">100 条</td><td class="free" data-i18n="priceFree">免费</td></tr>
-    <tr><td>Pro 500</td><td data-i18n="limPro">500 条</td><td class="price" data-i18n="pricePro">¥69 / $9.90 一年</td></tr>
-    <tr><td data-i18n="planLife">永久买断</td><td data-i18n="limLife">50,000 条</td><td class="price" data-i18n="priceLife">¥399 / $59.90 一次性</td></tr>
+    <tr><td>Pro 500</td><td data-i18n="limPro">500 条</td><td class="price" data-i18n="pricePro">¥69 / $9.90 一年<small>原价 <s>¥140 / $20</s></small></td></tr>
+    <tr><td data-i18n="planLife">永久买断</td><td data-i18n="limLife">50,000 条</td><td class="price" data-i18n="priceLife">¥399 / $59.90 一次性<small>原价 <s>¥700 / $120</s></small></td></tr>
   </table>
   <p class="cta"><a class="btn btn-primary" href="/comment-exporter/buy/" data-i18n="ctaBuy">购买 Pro / 永久买断</a></p>
 </section>
@@ -211,9 +223,13 @@ footer a:hover{color:var(--text)}
 </section>
 
 <div class="final">
-  <h2 data-i18n="finalTitle">把评论区，变成你的资料</h2>
-  <p class="lead" data-i18n="finalLead">免费安装，打开任意帖子试一次。</p>
-  <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/lonjkkhnbioieiilmbcljnhcgleimcon" target="_blank" rel="noopener" data-i18n="ctaInstall">免费安装</a>
+  <h2 data-i18n="finalTitle">免费安装 Comment Exporter</h2>
+  <p class="lead" data-i18n="finalLead">选择浏览器，打开帖子即可导出。</p>
+  <div class="install-actions">
+    <a class="btn browser-chrome" href="https://chromewebstore.google.com/detail/lonjkkhnbioieiilmbcljnhcgleimcon" target="_blank" rel="noopener"><span data-i18n="ctaChrome">添加到 Chrome</span></a>
+    <a class="btn browser-edge" href="https://microsoftedge.microsoft.com/addons/detail/lgkccpenaieimcilioieiplhpcddlmgl" target="_blank" rel="noopener"><span data-i18n="ctaEdge">添加到 Edge</span></a>
+    <a class="btn browser-firefox" href="https://addons.mozilla.org/firefox/addon/comment-exporter-by-hord/" target="_blank" rel="noopener"><span data-i18n="ctaFirefox">添加到 Firefox</span></a>
+  </div>
 </div>
 
 <footer>
@@ -226,8 +242,304 @@ footer a:hover{color:var(--text)}
 </div>
 
 <script>
+    (function initCyberGrid() {
+      const canvas = document.getElementById('cyberCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let frame = 0;
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(render);
+      }
+      let width, height;
+      let mouse = { x: -1000, y: -1000, active: false };
+      let lastMouse = { x: 0, y: 0, time: 0 };
+      const ripples = [];
+      const GRID_SIZE = 38;
+
+      function resize() {
+        const scale = Math.min(devicePixelRatio, 2);
+        width = innerWidth;
+        height = innerHeight;
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        schedule();
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // 仅当光标在纯背景上移动时，才激活动态涟漪波纹（绝不影响按钮与卡片！）
+      window.addEventListener('mousemove', (e) => {
+        if (reduced.matches) return;
+        schedule();
+        const isOverUI = e.target.closest('button, a, input, header, nav, footer, details, .card, .step, .f, table');
+        if (isOverUI) {
+          mouse.active = false;
+          return;
+        }
+
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+
+        const now = Date.now();
+        const dt = now - lastMouse.time;
+        const dx = e.clientX - lastMouse.x;
+        const dy = e.clientY - lastMouse.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist > 25 && dt > 40) {
+          ripples.push({
+            x: e.clientX,
+            y: e.clientY,
+            radius: 4,
+            maxRadius: Math.min(160, 45 + dist * 1.3),
+            strength: Math.min(0.85, dist / 65),
+            speed: 3 + dist * 0.04
+          });
+          if (ripples.length > 6) ripples.shift();
+          lastMouse = { x: e.clientX, y: e.clientY, time: now };
+        }
+      });
+
+      function reset() {
+        ripples.length = 0;
+        schedule();
+        mouse.x = -1000;
+        mouse.y = -1000;
+        mouse.active = false;
+      }
+      document.addEventListener('mouseleave', reset);
+      reduced.addEventListener('change', reset);
+      new MutationObserver(schedule).observe(document.documentElement, { attributeFilter: ['class'] });
+
+      function render() {
+        frame = 0;
+        ctx.clearRect(0, 0, width, height);
+        const isDark = !document.documentElement.classList.contains('light');
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rip = ripples[i];
+          rip.radius += rip.speed;
+          rip.strength *= 0.955;
+          if (rip.radius > rip.maxRadius || rip.strength < 0.02) {
+            ripples.splice(i, 1);
+          }
+        }
+
+        const cols = Math.ceil(width / GRID_SIZE) + 1;
+        const rows = Math.ceil(height / GRID_SIZE) + 1;
+
+        for (let c = 0; c < cols; c++) {
+          for (let r = 0; r < rows; r++) {
+            const originX = c * GRID_SIZE;
+            const originY = r * GRID_SIZE;
+
+            let extraAlpha = 0;
+            let warpX = 0, warpY = 0;
+
+            // 涟漪波形扰动运算
+            for (let i = 0; i < ripples.length; i++) {
+              const rip = ripples[i];
+              const dist = Math.hypot(originX - rip.x, originY - rip.y);
+              const diff = Math.abs(dist - rip.radius);
+              if (diff < 32) {
+                const wave = Math.cos((diff / 32) * Math.PI * 0.5);
+                extraAlpha += wave * rip.strength * 0.7;
+                const angle = Math.atan2(originY - rip.y, originX - rip.x);
+                warpX += Math.cos(angle) * wave * rip.strength * 6;
+                warpY += Math.sin(angle) * wave * rip.strength * 6;
+              }
+            }
+
+            // 鼠标仅在背景区域时产生微点激活
+            if (mouse.active) {
+              const dMouse = Math.hypot(originX - mouse.x, originY - mouse.y);
+              if (dMouse < 140) {
+                const mFactor = 1 - dMouse / 140;
+                extraAlpha += mFactor * 0.4;
+              }
+            }
+
+            const finalX = originX + warpX;
+            const finalY = originY + warpY;
+
+            const baseAlpha = isDark ? 0.06 : 0.09;
+            const finalAlpha = Math.min(0.8, baseAlpha + extraAlpha);
+
+            ctx.fillStyle = isDark
+              ? `rgba(167, 139, 250, ${finalAlpha})`
+              : `rgba(124, 58, 237, ${finalAlpha})`;
+
+            ctx.beginPath();
+            ctx.arc(finalX, finalY, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 仅在背景波纹波峰时绘制细微激光十字星
+            if (extraAlpha > 0.25) {
+              ctx.strokeStyle = isDark
+                ? `rgba(6, 182, 212, ${extraAlpha * 0.5})`
+                : `rgba(139, 92, 246, ${extraAlpha * 0.45})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(finalX - 3, finalY);
+              ctx.lineTo(finalX + 3, finalY);
+              ctx.moveTo(finalX, finalY - 3);
+              ctx.lineTo(finalX, finalY + 3);
+              ctx.stroke();
+            }
+          }
+        }
+
+        if (ripples.length) schedule();
+      }
+    })();
+</script>
+<script>
 (function(){
-  var STR = { zh: {"navFeatures": "功能", "navFormats": "格式", "navPricing": "价格", "navFaq": "常见问题", "faqTitle": "常见问题", "navHome": "HORD 官网", "companionName": "HORD 英语学习管家", "toolkitName": "X-Threads", "platformX": "X（原 Twitter）", "badge": "Chrome 扩展 · 纯本地运行", "h1": "一个帖子的全部评论<br><span class=\"grad\">一键导出带走</span>", "heroSub": "YouTube、Reddit、X、TikTok 的评论与嵌套回复，含折叠展开、帖子原文与媒体链接。导出成 Excel、Markdown、CSV 或 JSON，直接喂给 AI 或存进你的资料库。", "ctaInstall": "免费安装", "ctaEdge": "Edge 安装", "ctaFirefox": "Firefox 安装", "ctaPricing": "查看价格", "ctaBuy": "购买 Pro / 永久买断", "heroNote": "免费版单次导出 100 条 · 无需注册 · 评论数据不经过服务器；付费版仅激活码发送到授权服务验证", "featTitle": "为什么用它", "featLead": "评论区是互联网最真实的声音。把它完整带走，而不是截图、复制、或者靠记忆。", "f1t": "四平台全评论", "f1d": "YouTube、Reddit、X、TikTok 的评论与嵌套回复，折叠的楼中楼自动展开，附带帖子原文、原帖链接与媒体链接。实测单帖导出 1,900+ 条。", "f2t": "纯本地运行", "f2d": "用你自己的登录态在浏览器里抓取，评论数据不经过服务器，不上传、不留存；付费版仅激活码发送到授权服务验证。", "f3t": "历史与缓存重导", "f3d": "每次导出自动进历史记录；抓过的数据有缓存，换个格式重新导出不用重新抓取，秒出文件。", "f4t": "8 种界面语言", "f4d": "中文、繁體中文、English、日本語、한국어、Español、Português、العربية，自动跟随浏览器语言。", "stepsTitle": "三步导出", "stepsLead": "不用学，不用配。", "s1t": "打开帖子", "s1d": "打开任意 YouTube 视频、Reddit 帖子、X 推文或 TikTok 视频页面。", "s2t": "点图标选格式", "s2d": "点击工具栏里的 Comment Exporter 图标，选择导出格式和最多抓取条数。", "s3t": "导出完成", "s3d": "进度实时可见，抓完自动下载文件。粘贴链接也能直接打开目标页面。", "fmtTitle": "四种格式，各取所需", "fmtLead": "同一份数据，想怎么用就怎么导。", "fmtXlsx": "Excel 表格<br>筛选、统计、做图表", "fmtMd": "Markdown<br>阅读，或直接喂给 AI", "fmtCsv": "CSV<br>导入数据库与分析工具", "fmtJson": "JSON<br>给程序和脚本用", "priceTitle": "免费与付费", "priceLead": "免费版够日常用；需要大批量时再升级，一次性付款不自动续费。", "thPlan": "版本", "thLimit": "单次抓取上限", "thPrice": "价格", "planFree": "免费版", "limFree": "100 条", "priceFree": "免费", "limPro": "500 条", "pricePro": "¥69 / $9.90 一年（原价 ¥140 / $20）", "planLife": "永久买断", "limLife": "50,000 条", "priceLife": "¥399 / $59.90 一次性（原价 ¥700 / $120）", "q1": "需要注册账号吗？", "a1": "不需要。安装后打开帖子就能导出；付费版用激活码开通，同样不需要注册。", "q2": "我的数据会被上传吗？", "a2": "评论抓取在你的浏览器里用你自己的登录态完成，评论数据不经过服务器；付费版仅将激活码发送到授权服务验证，导出文件直接下载到你的电脑。", "q3": "为什么有些平台要先登录？", "a3": "X 和 Reddit 的完整评论需要登录态才能读取。扩展使用你浏览器里已有的登录状态，不会索取你的密码。", "q4": "免费版 100 条是什么意思？", "a4": "单次导出最多抓取 100 条评论（含回复）。帖子评论更多时，免费版导出前 100 条并提示升级；Pro 单次 500 条，永久买断单次 50,000 条。", "q5": "退款政策？", "a5": "付费后 7 天内，如激活码无法正常使用，联系 support@hord.asia 可申请退款。", "finalTitle": "把评论区，变成你的资料", "finalLead": "免费安装，打开任意帖子试一次。", "footPrivacy": "隐私政策", "footTerms": "服务条款"}, en: {"navFeatures": "Features", "navFormats": "Formats", "navPricing": "Pricing", "navFaq": "FAQ", "faqTitle": "Frequently asked questions", "navHome": "HORD home", "companionName": "HORD English Companion", "toolkitName": "X-Threads", "platformX": "X (formerly Twitter)", "badge": "Chrome extension · Fully local", "h1": "Every comment on a post,<br><span class=\"grad\">exported in one click</span>", "heroSub": "Comments and nested replies from YouTube, Reddit, X and TikTok — folded threads expanded, post text and media links included. Export to Excel, Markdown, CSV or JSON, ready to feed an AI or file in your library.", "ctaInstall": "Install free", "ctaEdge": "Install on Edge", "ctaFirefox": "Install on Firefox", "ctaPricing": "See pricing", "ctaBuy": "Buy Pro / Lifetime", "heroNote": "Free plan: 100 comments per export · No sign-up · Comment data does not pass through our servers; paid plans send only the license key to the authorization service for verification", "featTitle": "Why use it", "featLead": "Comment sections are the internet at its most honest. Take them home whole — not screenshots, not copy-paste, not memory.", "f1t": "All comments, 4 platforms", "f1d": "Comments and nested replies from YouTube, Reddit, X and TikTok, folded threads auto-expanded, with post text, source link and media links. Tested at 1,900+ comments from a single post.", "f2t": "Fully local", "f2d": "Fetches in your browser with your own login. Comment data does not pass through our servers; paid plans send only the license key to the authorization service for verification.", "f3t": "History & cached re-export", "f3d": "Every export lands in your history, and fetched data is cached — re-export in another format in seconds, no re-fetching.", "f4t": "8 interface languages", "f4d": "中文、繁體中文、English、日本語、한국어、Español、Português、العربية — follows your browser language automatically.", "stepsTitle": "Export in 3 steps", "stepsLead": "Nothing to learn, nothing to configure.", "s1t": "Open the post", "s1d": "Open any YouTube video, Reddit post, X post or TikTok video page.", "s2t": "Click the icon, pick a format", "s2d": "Click the Comment Exporter icon in your toolbar, choose a format and a fetch limit.", "s3t": "Done", "s3d": "Live progress while it fetches; the file downloads automatically. Pasting a link opens the target page too.", "fmtTitle": "Four formats, your pick", "fmtLead": "The same data, exported however you work.", "fmtXlsx": "Excel spreadsheet<br>Filter, count, chart", "fmtMd": "Markdown<br>Read it, or feed it to an AI", "fmtCsv": "CSV<br>Into databases and analysis tools", "fmtJson": "JSON<br>For code and scripts", "priceTitle": "Free & paid", "priceLead": "The free plan covers everyday use. Upgrade when you need volume — one-time payment, no auto-renewal.", "thPlan": "Plan", "thLimit": "Per-export limit", "thPrice": "Price", "planFree": "Free", "limFree": "100 comments", "priceFree": "Free", "limPro": "500 comments", "pricePro": "¥69 / $9.90 per year (list price ¥140 / $20)", "planLife": "Lifetime", "limLife": "50,000 comments", "priceLife": "¥399 / $59.90 one-time (list price ¥700 / $120)", "q1": "Do I need an account?", "a1": "No. Install, open a post, export. Paid plans unlock with a license key — still no sign-up.", "q2": "Is my data uploaded anywhere?", "a2": "Comment fetching happens in your browser with your own login. Comment data does not pass through our servers; paid plans send only the license key to the authorization service for verification.", "q3": "Why do some platforms require login?", "a3": "Full comment threads on X and Reddit are only readable when signed in. The extension uses the login already in your browser and never asks for your password.", "q4": "What does the free 100-comment limit mean?", "a4": "Each export fetches up to 100 comments including replies. On bigger threads the free plan exports the first 100 and offers an upgrade; Pro raises it to 500, Lifetime to 50,000.", "q5": "Refund policy?", "a5": "Within 7 days of purchase, if your license key does not work, contact support@hord.asia for a refund.", "finalTitle": "Turn comment sections into your archive", "finalLead": "Install free and try it on any post.", "footPrivacy": "Privacy", "footTerms": "Terms"} };
+  var STR = { zh: {
+    "navFeatures": "功能",
+    "navFormats": "格式",
+    "navPricing": "价格",
+    "navFaq": "常见问题",
+    "faqTitle": "常见问题",
+    "navHome": "HORD 官网",
+    "companionName": "HORD 英语学习管家",
+    "toolkitName": "X-Threads",
+    "platformX": "X",
+    "h1": "一键导出评论和回复<br><span class=\"grad\">保留对话层级</span>",
+    "heroSub": "自动展开折叠回复，连同帖子原文和媒体链接，保存为 Excel、Markdown、CSV 或 JSON。",
+    "installLabel": "免费安装 · 每次最多导出 100 条 · 无需注册",
+    "ctaBuy": "购买 Pro / 永久买断",
+    "heroNote": "评论数据在浏览器内处理，不经过我们的服务器。付费版仅将激活码发送到授权服务验证。",
+    "featTitle": "导出与数据处理",
+    "featLead": "保留原帖和回复关系，方便回看讨论或分析评论。",
+    "f1t": "原帖与嵌套回复",
+    "f1d": "YouTube、Reddit、X、TikTok 的评论与嵌套回复，折叠的楼中楼自动展开，附带帖子原文、原帖链接与媒体链接。实测单帖导出 1,900+ 条。",
+    "f2t": "本地处理",
+    "f2d": "用你自己的登录态在浏览器里抓取，评论数据不经过服务器，不上传、不留存；付费版仅激活码发送到授权服务验证。",
+    "f3t": "历史与缓存重导",
+    "f3d": "每次导出自动进历史记录；抓过的数据有缓存，换个格式重新导出不用重新抓取，秒出文件。",
+    "f4t": "8 种界面语言",
+    "f4d": "中文、繁體中文、English、日本語、한국어、Español、Português、العربية，自动跟随浏览器语言。",
+    "stepsTitle": "三步导出",
+    "stepsLead": "不用学，不用配。",
+    "s1t": "打开帖子",
+    "s1d": "打开任意 YouTube 视频、Reddit 帖子、X 推文或 TikTok 视频页面。",
+    "s2t": "点图标选格式",
+    "s2d": "点击工具栏里的 Comment Exporter 图标，选择导出格式和最多抓取条数。",
+    "s3t": "导出完成",
+    "s3d": "进度实时可见，抓完自动下载文件。粘贴链接也能直接打开目标页面。",
+    "fmtTitle": "四种格式，各取所需",
+    "fmtLead": "同一份数据，想怎么用就怎么导。",
+    "fmtXlsx": "Excel 表格<br>筛选、统计、做图表",
+    "fmtMd": "Markdown<br>阅读，或直接喂给 AI",
+    "fmtCsv": "CSV<br>导入数据库与分析工具",
+    "fmtJson": "JSON<br>给程序和脚本用",
+    "priceTitle": "免费与付费",
+    "priceLead": "免费版够日常用；需要大批量时再升级，一次性付款不自动续费。",
+    "thPlan": "版本",
+    "thLimit": "单次抓取上限",
+    "thPrice": "价格",
+    "planFree": "免费版",
+    "limFree": "100 条",
+    "priceFree": "免费",
+    "limPro": "500 条",
+    "pricePro": "¥69 / $9.90 一年<small>原价 <s>¥140 / $20</s></small>",
+    "planLife": "永久买断",
+    "limLife": "50,000 条",
+    "priceLife": "¥399 / $59.90 一次性<small>原价 <s>¥700 / $120</s></small>",
+    "q1": "需要注册账号吗？",
+    "a1": "不需要。安装后打开帖子就能导出；付费版用激活码开通，同样不需要注册。",
+    "q2": "我的数据会被上传吗？",
+    "a2": "评论抓取在你的浏览器里用你自己的登录态完成，评论数据不经过服务器；付费版仅将激活码发送到授权服务验证，导出文件直接下载到你的电脑。",
+    "q3": "为什么有些平台要先登录？",
+    "a3": "X 和 Reddit 的完整评论需要登录态才能读取。扩展使用你浏览器里已有的登录状态，不会索取你的密码。",
+    "q4": "免费版 100 条是什么意思？",
+    "a4": "单次导出最多抓取 100 条评论（含回复）。帖子评论更多时，免费版导出前 100 条并提示升级；Pro 单次 500 条，永久买断单次 50,000 条。",
+    "q5": "退款政策？",
+    "a5": "付费后 7 天内，如激活码无法正常使用，联系 support@hord.asia 可申请退款。",
+    "finalTitle": "免费安装 Comment Exporter",
+    "finalLead": "选择浏览器，打开帖子即可导出。",
+    "footPrivacy": "隐私政策",
+    "footTerms": "服务条款",
+    "ctaChrome": "添加到 Chrome",
+    "ctaEdge": "添加到 Edge",
+    "ctaFirefox": "添加到 Firefox",
+    "ctaPricing": "需要更多条数？查看价格"
+}, en: {
+    "navFeatures": "Features",
+    "navFormats": "Formats",
+    "navPricing": "Pricing",
+    "navFaq": "FAQ",
+    "faqTitle": "Frequently asked questions",
+    "navHome": "HORD home",
+    "companionName": "HORD English Companion",
+    "toolkitName": "X-Threads",
+    "platformX": "X",
+    "h1": "Export comments and replies<br><span class=\"grad\">in one click</span>",
+    "heroSub": "Keep nested replies, post text and media links together in an Excel, Markdown, CSV or JSON file.",
+    "installLabel": "Install for free · Up to 100 comments per export · No sign-up",
+    "ctaBuy": "Buy Pro / Lifetime",
+    "heroNote": "Comments stay in your browser. Paid plans send only your license key to the authorization service for verification.",
+    "featTitle": "How exports work",
+    "featLead": "Keep the original post and see who replied to whom when you review the discussion.",
+    "f1t": "Posts and nested replies",
+    "f1d": "Comments and nested replies from YouTube, Reddit, X and TikTok, folded threads auto-expanded, with post text, source link and media links. Tested at 1,900+ comments from a single post.",
+    "f2t": "Local processing",
+    "f2d": "Fetches in your browser with your own login. Comment data does not pass through our servers; paid plans send only the license key to the authorization service for verification.",
+    "f3t": "History & cached re-export",
+    "f3d": "Every export lands in your history, and fetched data is cached — re-export in another format in seconds, no re-fetching.",
+    "f4t": "8 interface languages",
+    "f4d": "中文、繁體中文、English、日本語、한국어、Español、Português、العربية — follows your browser language automatically.",
+    "stepsTitle": "Export in 3 steps",
+    "stepsLead": "Nothing to learn, nothing to configure.",
+    "s1t": "Open the post",
+    "s1d": "Open any YouTube video, Reddit post, X post or TikTok video page.",
+    "s2t": "Click the icon, pick a format",
+    "s2d": "Click the Comment Exporter icon in your toolbar, choose a format and a fetch limit.",
+    "s3t": "Done",
+    "s3d": "Live progress while it fetches; the file downloads automatically. Pasting a link opens the target page too.",
+    "fmtTitle": "Four formats, your pick",
+    "fmtLead": "The same data, exported however you work.",
+    "fmtXlsx": "Excel spreadsheet<br>Filter, count, chart",
+    "fmtMd": "Markdown<br>Read it, or feed it to an AI",
+    "fmtCsv": "CSV<br>Into databases and analysis tools",
+    "fmtJson": "JSON<br>For code and scripts",
+    "priceTitle": "Free & paid",
+    "priceLead": "The free plan covers everyday use. Upgrade when you need volume — one-time payment, no auto-renewal.",
+    "thPlan": "Plan",
+    "thLimit": "Per-export limit",
+    "thPrice": "Price",
+    "planFree": "Free",
+    "limFree": "100 comments",
+    "priceFree": "Free",
+    "limPro": "500 comments",
+    "pricePro": "¥69 / $9.90 per year<small>List price <s>¥140 / $20</s></small>",
+    "planLife": "Lifetime",
+    "limLife": "50,000 comments",
+    "priceLife": "¥399 / $59.90 one-time<small>List price <s>¥700 / $120</s></small>",
+    "q1": "Do I need an account?",
+    "a1": "No. Install, open a post, export. Paid plans unlock with a license key — still no sign-up.",
+    "q2": "Is my data uploaded anywhere?",
+    "a2": "Comment fetching happens in your browser with your own login. Comment data does not pass through our servers; paid plans send only the license key to the authorization service for verification.",
+    "q3": "Why do some platforms require login?",
+    "a3": "Full comment threads on X and Reddit are only readable when signed in. The extension uses the login already in your browser and never asks for your password.",
+    "q4": "What does the free 100-comment limit mean?",
+    "a4": "Each export fetches up to 100 comments including replies. On bigger threads the free plan exports the first 100 and offers an upgrade; Pro raises it to 500, Lifetime to 50,000.",
+    "q5": "Refund policy?",
+    "a5": "Within 7 days of purchase, if your license key does not work, contact support@hord.asia for a refund.",
+    "finalTitle": "Install Comment Exporter for free",
+    "finalLead": "Choose your browser, then open a post to get started.",
+    "footPrivacy": "Privacy",
+    "footTerms": "Terms",
+    "ctaChrome": "Add to Chrome",
+    "ctaEdge": "Add to Edge",
+    "ctaFirefox": "Add to Firefox",
+    "ctaPricing": "Need a higher limit? Compare plans"
+} };
   var META = {
     zh: { lang:'zh-CN', title:'Comment Exporter by HORD — YouTube / Reddit / X / TikTok 评论导出',
           desc:'一键导出 YouTube、Reddit、X、TikTok 的全部评论与嵌套回复，支持 Excel、Markdown、CSV、JSON。评论数据不经过服务器；付费版仅激活码发送到授权服务验证。' },
